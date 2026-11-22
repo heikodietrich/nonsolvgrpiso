@@ -1,0 +1,59 @@
+  
+  [1X1 [33X[0;0YIntroduction[133X[101X
+  
+  
+  [1X1.1 [33X[0;0YOverview[133X[101X
+  
+  [33X[0;0YThis  package  will  contain functions for constructive and non-constructive
+  isomorphism  testing  of  finite  non-solvable  groups. Groups whose perfect
+  residuum  lies in the class 𝒫 defined in Section [14X1.2[114X are treated differently
+  from  other  non-solvable  groups, because this class of groups allows us to
+  use  particularly  effective algorithms. Currently, the functionality of the
+  package includes:[133X
+  
+  [31X1[131X   [33X[0;6Y[13XIdentification  of  perfect groups[113X (Chapter [14X2[114X): [2XPerfectId[102X ([14X2.3-1[114X) is a
+        non-constructive identification test for perfect groups; it identifies
+        every  perfect  group  of  order  less than [22X245760[122X with a group in the
+        library of perfect groups [HP89], [Hul22].[133X
+  
+  [31X2[131X   [33X[0;6Y[13XNon-constructive isomorphism testing for perfect residua in 𝒫[113X (Chapter
+        [14X3[114X):  [2XIsIsomorphicNonsolvableGroups_inP[102X  ([14X3.1-1[114X)  decides  whether  two
+        non-solvable  groups  whose  perfect  residua  lie  in  the class 𝒫 of
+        Section [14X1.2[114X are isomorphic. This requires that the perfect residua can
+        be identified, either as [22XPSL(2,p)[122X or [22XSL(2,p)[122X, or by (1).[133X
+  
+  [31X3[131X   [33X[0;6Y[13XConstructive isomorphism testing for perfect residua in 𝒫[113X (Chapter [14X4[114X):
+        [2XIsomorphismNonsolvableGroups_inP[102X  ([14X4.1-1[114X)  constructs  an  isomorphism
+        between two non-solvable groups whose perfect residua lie in 𝒫, if the
+        groups are isomorphic.[133X
+  
+  [33X[0;0YFuture versions will deal with groups whose perfect residuum lies outside 𝒫.
+  The algorithms are described in [AD].[133X
+  
+  [33X[0;0YAll  other  functions and variables of the package are internal; their names
+  start with [10Xnsgi_[110X.[133X
+  
+  [33X[0;0YThe  final  code  has been refactored, improved, and tested with Claude Pro;
+  this manual has also been created with the assistance of Claude Pro.[133X
+  
+  
+  [1X1.2 [33X[0;0YThe class of perfect groups[133X[101X
+  
+  [33X[0;0YAn  [13Xouter  involution[113X  of  a group [22XP[122X is an involution in [22XAut(P)∖ Inn(P)[122X. The
+  class  𝒫  consists  of  the  perfect groups [22XP≠ 1[122X with [22X|Z(P)|≤ 2[122X and [22XAut(P)=⟨
+  Inn(P),t⟩[122X  for an outer involution [22Xt[122X or [22Xt=1[122X, such that all outer involutions
+  of [22XP[122X are conjugate under [22XInn(P)[122X; see [AD].[133X
+  
+  [33X[0;0YFor  every prime [22Xp>3[122X, the groups [22XPSL(2,p)[122X and [22XSL(2,p)[122X lie in 𝒫. By a theorem
+  of  Herzog  [Her69],  they  are  the  only  perfect  groups  of their orders
+  [22Xp(p^2-1)/2[122X  and  [22Xp(p^2-1)[122X,  so they are identified by their order, for every
+  prime  [22Xp>3[122X.  Moreover,  they  can  be identified constructively, that is, an
+  isomorphism  to  [22XPSL(2,p)[122X  or  [22XSL(2,p)[122X  can  be  constructed, with the [5Xrecog[105X
+  package  [NS+25].  For  the perfect groups covered by [2XPerfectId[102X ([14X2.3-1[114X), the
+  package stores whether they lie in 𝒫: 74 of the 1064 perfect groups of order
+  [22X1<n<245760[122X lie in 𝒫, and 35 of these are isomorphic to [22XPSL(2,p)[122X or [22XSL(2,p)[122X.[133X
+  
+  [33X[0;0YThe  vast  majority  of  non-solvable groups of a given order have a perfect
+  residuum  in  𝒫;  for  example,  more than [22X97[122X% of the non-solvable groups of
+  order [22X60⋅ 2^k[122X for [22Xk=4,...,9[122X have perfect residuum [22XA_5≅ PSL(2,5)[122X or [22XSL(2,5)[122X.[133X
+  

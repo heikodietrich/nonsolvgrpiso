@@ -1,0 +1,53 @@
+  
+  
+                                [1X NonsolvGrpIso [101X
+  
+  
+           [1X Identification and isomorphisms for non-solvable groups [101X
+  
+  
+                                     1.0.0
+  
+  
+                                22 November 2026
+  
+  
+                                 Claude Archer
+  
+                                 Heiko Dietrich
+  
+  
+  
+  Claude Archer
+      Email:    [7Xmailto:claudearcher@yahoo.fr[107X
+  Heiko Dietrich
+      Email:    [7Xmailto:heiko.dietrich@monash.edu[107X
+  
+  -------------------------------------------------------
+  
+  
+  [1XContents (NonsolvGrpIso)[101X
+  
+  1 [33X[0;0YIntroduction[133X
+    1.1 [33X[0;0YOverview[133X
+    1.2 [33X[0;0YThe class of perfect groups[133X
+  2 [33X[0;0YIdentification of perfect groups[133X
+    2.1 [33X[0;0YOverview[133X
+    2.2 [33X[0;0YHow PerfectId works[133X
+    2.3 [33X[0;0YThe functions PerfectId and PerfectIdRange[133X
+      2.3-1 PerfectId
+      2.3-2 PerfectIdRange
+    2.4 [33X[0;0YA new method for PerfectIdentification[133X
+  3 [33X[0;0YNon-constructive isomorphism testing for perfect residua in 𝒫[133X
+    3.1 [33X[0;0YThe non-constructive isomorphism test[133X
+      3.1-1 IsIsomorphicNonsolvableGroups_inP
+  4 [33X[0;0YConstructive isomorphism testing for perfect residua in 𝒫[133X
+    4.1 [33X[0;0YThe constructive isomorphism test[133X
+      4.1-1 IsomorphismNonsolvableGroups_inP
+  5 [33X[0;0YTesting the package[133X
+    5.1 [33X[0;0YThe test files[133X
+    5.2 [33X[0;0YTesting PerfectId[133X
+      5.2-1 PerfectId_DatabaseTest
+  
+  
+  [32X

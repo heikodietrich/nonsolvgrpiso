@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+         "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en">
+<head>
+<title>GAP (NonsolvGrpIso) - Chapter 3: Non-constructive isomorphism testing for perfect residua in 𝒫</title>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="generator" content="GAPDoc2HTML" />
+<link rel="stylesheet" type="text/css" href="manual.css" />
+<script src="manual.js" type="text/javascript"></script>
+<script type="text/javascript">overwriteStyle();</script>
+</head>
+<body class="chap3"  onload="jscontent()">
+
+
+<div class="chlinktop"><span class="chlink1">Goto Chapter: </span><a href="chap0.html">Top</a>  <a href="chap1.html">1</a>  <a href="chap2.html">2</a>  <a href="chap3.html">3</a>  <a href="chap4.html">4</a>  <a href="chap5.html">5</a>  <a href="chapBib.html">Bib</a>  <a href="chapInd.html">Ind</a>  </div>
+
+<div class="chlinkprevnexttop">&nbsp;<a href="chap0.html">[Top of Book]</a>&nbsp;  <a href="chap0.html#contents">[Contents]</a>&nbsp;  &nbsp;<a href="chap2.html">[Previous Chapter]</a>&nbsp;  &nbsp;<a href="chap4.html">[Next Chapter]</a>&nbsp;  </div>
+
+<p id="mathjaxlink" class="pcenter"></p>
+<p><a id="X78B406597B878750" name="X78B406597B878750"></a></p>
+<div class="ChapSects"><a href="chap3.html#X78B406597B878750">3 <span class="Heading">Non-constructive isomorphism testing for perfect residua in 𝒫</span></a>
+<div class="ContSect"><span class="tocline"><span class="nocss">&nbsp;</span><a href="chap3.html#X7A8C5BFA7AF5A74A">3.1 <span class="Heading">The non-constructive isomorphism test</span></a>
+</span>
+<div class="ContSSBlock">
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap3.html#X809E05667D8E7736">3.1-1 IsIsomorphicNonsolvableGroups_inP</a></span>
+</div></div>
+</div>
+
+<h3>3 <span class="Heading">Non-constructive isomorphism testing for perfect residua in 𝒫</span></h3>
+
+<p>This chapter describes item (2) of Section <a href="chap1.html#X8389AD927B74BA4A"><span class="RefLink">1.1</span></a>.</p>
+
+<p><a id="X7A8C5BFA7AF5A74A" name="X7A8C5BFA7AF5A74A"></a></p>
+
+<h4>3.1 <span class="Heading">The non-constructive isomorphism test</span></h4>
+
+<p><a id="X809E05667D8E7736" name="X809E05667D8E7736"></a></p>
+
+<h5>3.1-1 IsIsomorphicNonsolvableGroups_inP</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; IsIsomorphicNonsolvableGroups_inP</code>( <var class="Arg">G1</var>, <var class="Arg">G2</var> )</td><td class="tdright">(&nbsp;function&nbsp;)</td></tr></table></div>
+<p>Returns: <code class="keyw">true</code> or <code class="keyw">false</code>, or <code class="keyw">fail</code></p>
+
+<p>For non-solvable groups <var class="Arg">G1</var> and <var class="Arg">G2</var>, this function returns <code class="keyw">true</code> if <var class="Arg">G1</var> and <var class="Arg">G2</var> are isomorphic and <code class="keyw">false</code> otherwise. It returns <code class="keyw">fail</code> (unsupported) if a perfect residuum of <var class="Arg">G1</var> or <var class="Arg">G2</var> cannot be identified (that is, it is neither <span class="SimpleMath">PSL(2,p)</span> nor <span class="SimpleMath">SL(2,p)</span>, and its order is not in <code class="func">PerfectIdRange</code> (<a href="chap2.html#X7BA9BA8A8409E4B5"><span class="RefLink">2.3-2</span></a>)), or if it does not lie in the class 𝒫 of Section <a href="chap1.html#X814C2E6E7CF6C0DC"><span class="RefLink">1.2</span></a>.</p>
+
+<p>This is the non-constructive isomorphism test of <a href="chapBib.html#biBAD">[AD]</a>: no isomorphism between <var class="Arg">G1</var> and <var class="Arg">G2</var> or between their perfect residua is constructed. The groups can be given in any representation for which <strong class="pkg">GAP</strong> can compute <code class="code">IsomorphismPermGroup</code>.</p>
+
+<p>The following groups of order <span class="SimpleMath">7680</span> have perfect residuum <span class="SimpleMath">A_5</span> (on the points <span class="SimpleMath">1,...,5</span>). The test takes a few milliseconds, whereas <code class="code">IsomorphismGroups(G1, G3)</code> did not finish within ten minutes.</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">grp := v -&gt; Group( (4,5)^v[1] * (8,9,10,11),</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">       (4,5)^v[2] * (12,13,14,15), (4,5)^v[3] * (16,17,18,19),</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">       (4,5)^v[4] * (6,7), (8,10)(9,11), (12,14)(13,15),</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">       (16,18)(17,19), (1,2,3,4,5), (3,4,5) );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">G1 := grp( [0,0,1,0] );; G2 := grp( [0,0,1,1] );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">G3 := grp( [0,1,0,0] );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Size( G1 );</span>
+7680
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">PerfectResiduum( G1 ) = AlternatingGroup( 5 );</span>
+true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">IsIsomorphicNonsolvableGroups_inP( G1, G2 );</span>
+false
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">IsIsomorphicNonsolvableGroups_inP( G1, G3 );</span>
+true
+</pre></div>
+
+
+<div class="chlinkprevnextbot">&nbsp;<a href="chap0.html">[Top of Book]</a>&nbsp;  <a href="chap0.html#contents">[Contents]</a>&nbsp;  &nbsp;<a href="chap2.html">[Previous Chapter]</a>&nbsp;  &nbsp;<a href="chap4.html">[Next Chapter]</a>&nbsp;  </div>
+
+
+<div class="chlinkbot"><span class="chlink1">Goto Chapter: </span><a href="chap0.html">Top</a>  <a href="chap1.html">1</a>  <a href="chap2.html">2</a>  <a href="chap3.html">3</a>  <a href="chap4.html">4</a>  <a href="chap5.html">5</a>  <a href="chapBib.html">Bib</a>  <a href="chapInd.html">Ind</a>  </div>
+
+<hr />
+<p class="foot">generated by <a href="https://www.math.rwth-aachen.de/~Frank.Luebeck/GAPDoc">GAPDoc2HTML</a></p>
+</body>
+</html>

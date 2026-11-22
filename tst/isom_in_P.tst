@@ -1,0 +1,122 @@
+#############################################################################
+##
+##  isom_in_P.tst                                      nonsolvgrpiso package
+##
+##  Tests of IsIsomorphicNonsolvableGroups_inP (non-constructive) and
+##  IsomorphismNonsolvableGroups_inP (constructive).  Every map returned by
+##  the constructive test is checked to be an isomorphism.
+##
+gap> START_TEST("isom_in_P.tst");
+
+# IsIso(G, H, iso): is the map iso: G -> H an isomorphism?  The images of the
+# generators define a homomorphism if and only if GroupHomomorphismByImages
+# does not return fail.
+gap> IsIso := function( G, H, iso )
+>   local gens, hom;
+>   gens := GeneratorsOfGroup( G );
+>   hom := GroupHomomorphismByImages( G, H, gens,
+>                                     List( gens, g -> Image( iso, g ) ) );
+>   return hom <> fail and IsBijective( hom );
+> end;;
+
+# Check(G, H): the results [nc, c] of the non-constructive test and of the
+# constructive test, where c is true if the constructive test returns an
+# isomorphism (verified with IsIso), and false or fail otherwise
+gap> Check := function( G, H )
+>   local nc, c;
+>   nc := IsIsomorphicNonsolvableGroups_inP( G, H );
+>   c := IsomorphismNonsolvableGroups_inP( G, H );
+>   if c = false or c = fail then
+>     return [ nc, c ];
+>   fi;
+>   return [ nc, IsIso( G, H, c ) ];
+> end;;
+
+# Relabel(G): an isomorphic copy of G, as a permutation group on other points
+gap> Relabel := function( G )
+>   local H;
+>   H := Image( IsomorphismPermGroup( G ) );
+>   H := H^Random( SymmetricGroup( Maximum( 2, LargestMovedPoint( H ) ) ) );
+>   return Group( GeneratorsOfGroup( H ) );
+> end;;
+
+# 15 groups of order 7680 with perfect residuum A5 and [G : PC] = 2;
+# grps[1] is isomorphic to grps[i] if and only if i in [4,5,8,9,10,11]
+gap> grps := List( [ [0,0,1,0], [0,0,1,1], [0,0,0,1], [0,1,0,0], [0,1,1,0],
+>                    [0,1,0,1], [0,1,1,1], [1,0,0,0], [1,1,0,0], [1,0,1,0],
+>                    [1,1,1,0], [1,0,0,1], [1,1,0,1], [1,0,1,1], [1,1,1,1] ],
+>        v -> Group( (4,5)^v[1] * (8,9,10,11), (4,5)^v[2] * (12,13,14,15),
+>                    (4,5)^v[3] * (16,17,18,19), (4,5)^v[4] * (6,7),
+>                    (8,10)(9,11), (12,14)(13,15), (16,18)(17,19),
+>                    (1,2,3,4,5), (3,4,5) ) );;
+gap> res := List( [ 2 .. 15 ], i -> Check( grps[1], grps[i] ) );;
+gap> ForAll( res, r -> r[1] = r[2] );
+true
+gap> Filtered( [ 2 .. 15 ], i -> res[i-1][1] = true );
+[ 4, 5, 8, 9, 10, 11 ]
+gap> Check( grps[1], Relabel( grps[5] ) );
+[ true, true ]
+
+# G = P C_G(P) with P = SL(2,5), so |Z(P)| = 2 and S = C
+gap> G := DirectProduct( SL(2,5), CyclicGroup( IsPermGroup, 4 ) );;
+gap> Check( G, Relabel( G ) );
+[ true, true ]
+
+# P = SL(2,5) with [G : PC] = 2, and two non-isomorphic such groups
+gap> Check( SmallGroup( 240, 89 ), Relabel( SmallGroup( 240, 89 ) ) );
+[ true, true ]
+gap> Check( SmallGroup( 240, 90 ), Relabel( SmallGroup( 240, 90 ) ) );
+[ true, true ]
+gap> Check( SmallGroup( 240, 89 ), SmallGroup( 240, 90 ) );
+[ false, false ]
+
+# P = PSL(2,7), and groups of the same order with different [G : PC]
+gap> G := DirectProduct( PGL(2,7), CyclicGroup( IsPermGroup, 2 ) );;
+gap> Check( G, Relabel( G ) );
+[ true, true ]
+gap> H := DirectProduct( PSL(2,7), CyclicGroup( IsPermGroup, 2 ),
+>                        CyclicGroup( IsPermGroup, 2 ) );;
+gap> Check( G, H );
+[ false, false ]
+
+# matrix groups: SL(2,13).2 in GL(2,13), and PGL(2,31)
+gap> G := Group( Concatenation( GeneratorsOfGroup( SL(2,13) ),
+>                               [ DiagonalMat( [ Z(13), Z(13)^0 ] ) ] ) );;
+gap> Check( G, Relabel( G ) );
+[ true, true ]
+gap> Check( PGL(2,31), Relabel( PGL(2,31) ) );
+[ true, true ]
+
+# groups of different orders
+gap> Check( PGL(2,7), PGL(2,11) );
+[ false, false ]
+
+# P = A6 does not lie in \mathcal{P}, since |Out(A6)| = 4
+gap> Check( SymmetricGroup( 6 ), Relabel( SymmetricGroup( 6 ) ) );
+[ fail, fail ]
+
+# perfect residua that cannot be identified: the non-constructive test
+# returns fail, the constructive test uses the fallback branch
+gap> M := DirectProduct( MathieuGroup( 23 ), CyclicGroup( IsPermGroup, 2 ) );;
+gap> Check( M, Relabel( M ) );
+warning: fallback branch, likely to be slow
+[ fail, true ]
+gap> Check( SymmetricGroup( 10 ), Relabel( SymmetricGroup( 10 ) ) );
+warning: fallback branch, likely to be slow
+[ fail, fail ]
+gap> A := DirectProduct( PSp(6,3), CyclicGroup( IsPermGroup, 2 ) );;
+gap> B := Image( IsomorphismPermGroup( Omega(7,3) ) );;
+gap> B := Image( SmallerDegreePermutationRepresentation( B ) );;
+gap> B := DirectProduct( B, CyclicGroup( IsPermGroup, 2 ) );;
+gap> Size( A ) = Size( B );
+true
+gap> Check( A, B );
+warning: fallback branch, likely to be slow
+[ fail, false ]
+
+# the groups must be non-solvable
+gap> IsIsomorphicNonsolvableGroups_inP( SymmetricGroup( 4 ), SymmetricGroup( 4 ) );
+Error, IsIsomorphicNonsolvableGroups_inP: the groups must be non-solvable
+gap> IsomorphismNonsolvableGroups_inP( SymmetricGroup( 4 ), SymmetricGroup( 4 ) );
+Error, IsomorphismNonsolvableGroups_inP: the groups must be non-solvable
+gap> STOP_TEST("isom_in_P.tst");

@@ -1,0 +1,338 @@
+# NonsolvGrpIso
+
+*Identification and isomorphisms for non-solvable groups*
+
+This GAP package will contain functions for constructive and non-constructive
+isomorphism testing of finite non-solvable groups. Groups whose perfect
+residuum lies in the class 𝒫 defined below are treated differently from
+other non-solvable groups, because this class of groups allows us to use
+particularly effective algorithms. Currently, the functionality of the
+package includes:
+
+1. **Identification of perfect groups:** `PerfectId` is a non-constructive
+   identification test for perfect groups; it identifies every perfect group
+   of order less than 245760 with a group in GAP's library of perfect groups
+   [HP89, Hul22].
+2. **Non-constructive isomorphism testing for perfect residua in 𝒫:**
+   `IsIsomorphicNonsolvableGroups_inP` decides whether two non-solvable groups
+   whose perfect residua lie in 𝒫 are isomorphic. This requires that the
+   perfect residua can be identified, either as PSL(2,p) or SL(2,p), or by (1).
+3. **Constructive isomorphism testing for perfect residua in 𝒫:**
+   `IsomorphismNonsolvableGroups_inP` constructs an isomorphism between two
+   non-solvable groups whose perfect residua lie in 𝒫, if the groups are
+   isomorphic.
+
+Future versions will deal with groups whose perfect residuum lies outside 𝒫.
+The algorithms are described in [AD].
+
+The final code has been improved, streamlined, and tested with Claude Pro.
+
+## Main functions
+
+| function | returns |
+|---|---|
+| **`IsIsomorphicNonsolvableGroups_inP(G1, G2)`** | `true` or `false` if the non-solvable groups `G1` and `G2` are isomorphic or not, without constructing an isomorphism; `fail` (unsupported) if a perfect residuum cannot be identified or does not lie in the class 𝒫 |
+| **`IsomorphismNonsolvableGroups_inP(G1, G2)`** | an isomorphism `G1 -> G2`, or `false` if the groups are not isomorphic; `fail` (unsupported) if a perfect residuum does not lie in 𝒫. Fast if the perfect residua are PSL(2,p) or SL(2,p), slower otherwise |
+| **`PerfectId(P)`** | `[n,k]` such that the perfect group `P` is isomorphic to `PerfectGroup(n,k)`, for all orders `n < 245760`, or `fail` |
+
+```gap
+gap> LoadPackage("nonsolvgrpiso");;
+gap> grp := v -> Group( (4,5)^v[1] * (8,9,10,11),
+>        (4,5)^v[2] * (12,13,14,15), (4,5)^v[3] * (16,17,18,19),
+>        (4,5)^v[4] * (6,7), (8,10)(9,11), (12,14)(13,15),
+>        (16,18)(17,19), (1,2,3,4,5), (3,4,5) );;
+gap> G1 := grp( [0,0,1,0] );; G2 := grp( [0,0,1,1] );;
+gap> G3 := grp( [0,1,0,0] );;
+gap> IsIsomorphicNonsolvableGroups_inP( G1, G2 );
+false
+gap> IsIsomorphicNonsolvableGroups_inP( G1, G3 );
+true
+gap> iso := IsomorphismNonsolvableGroups_inP( G1, G3 );;
+gap> G := Group(GeneratorsOfGroup(PerfectGroup(122880, 100)));;
+gap> IsPerfectGroup(G);;
+gap> PerfectId(G);
+[ 122880, 100 ]
+```
+
+The groups `G1`, `G2`, `G3` have order 7680 and perfect residuum A5; both
+isomorphism tests take a few milliseconds, whereas `IsomorphismGroups(G1, G3)`
+did not finish within ten minutes.
+
+Further public functions: `PerfectIdRange()` (the orders covered by
+`PerfectId`) and `PerfectId_DatabaseTest()` (see *Tests*). The package also
+installs a method for GAP's attribute `PerfectIdentification`, which uses
+`PerfectId` for the covered orders. All other functions and variables are
+internal and start with `nsgi_`.
+
+Needed packages: autpgrp, CRISP, and recog. ANUPQ is optional (see
+*How PerfectId works*).
+
+## The class 𝒫
+
+An *outer involution* of a group P is an involution in Aut(P) \ Inn(P).
+The class 𝒫 consists of the perfect groups P ≠ 1 with |Z(P)| ≤ 2 and
+Aut(P) = ⟨Inn(P), t⟩ for an outer involution t or t = 1, such that all outer
+involutions of P are conjugate under Inn(P); see [AD].
+
+For every prime p > 3, PSL(2,p) and SL(2,p) lie in 𝒫. By a theorem of
+Herzog [Her69], they are the only perfect groups of their orders
+p(p²−1)/2 and p(p²−1), so they are identified by their order, for every prime
+p > 3. Moreover, they can be identified constructively, that is, an
+isomorphism to PSL(2,p) or SL(2,p) can be constructed, with the recog
+package [recog]. For the perfect groups covered by `PerfectId`, the package
+stores |Z(P)|, |Out(P)| and the number of Aut(P)-classes of outer
+involutions (`gap/isom_in_P/perfect_db.gi`): 74 of the 1064 perfect groups
+of order 1 < n < 245760 lie in 𝒫, and 35 of these are PSL(2,p) or SL(2,p).
+More than 97% of the non-solvable groups of order 60·2^k for k = 4, ..., 9
+have perfect residuum A5 = PSL(2,5) or SL(2,5).
+
+## (1) Identification of perfect groups
+
+`PerfectId(P)` returns `[n,k]` such that the perfect group `P` is isomorphic
+to `PerfectGroup(n,k)`, quickly and without isomorphism tests. It currently
+identifies every perfect group of order less than 245760, that is, all 1065
+groups of the 178 orders returned by `PerfectIdRange()`; for groups of other
+orders it returns `fail`. Extending the functionality to further orders is
+work in progress.
+
+* GAP must already know that `P` is perfect; call `IsPerfectGroup(P)` first.
+  The option `rec(IsPerfect := true)` skips this check, and
+  `rec(return_record := true)` returns a record with the invariants used and
+  their runtimes (wall-clock time in ms).
+* A successful identification is stored in the attribute
+  `PerfectIdentification(P)`; if this attribute is already known,
+  `PerfectId(P)` returns it immediately.
+* The package installs a method for `PerfectIdentification`, so
+  `PerfectIdentification(P)` uses `PerfectId` for the covered orders and
+  GAP's own methods otherwise.
+* `PerfectId_DatabaseTest()` identifies a random conjugate of every group
+  `PerfectGroup(n,k)` with `n` in `PerfectIdRange()`, and prints the average
+  runtime per group and the 30 slowest groups.
+
+### How PerfectId works
+
+Let `G` be a perfect group of order `n` covered by the catalogue.
+
+1. **Single group.** If the library contains only one perfect group of order
+   `n` (109 of the 178 orders), the answer is `[n,1]`.
+
+2. **Representation.** If `G` is not a permutation group, it is first
+   converted with `IsomorphismPermGroup`. Permutation groups of degree more
+   than 10000 (for example regular representations) are first reduced with
+   `SmallerDegreePermutationRepresentation`.
+
+3. **Decision tree.** If there are several groups, the package has a decision
+   tree for order `n`. It was computed in advance from the groups
+   `PerfectGroup(n,1)`, ..., `PerfectGroup(n,N)`. Each inner node names an
+   isomorphism invariant and stores the values of that invariant on the
+   library groups below the node. These values are pairwise different, and
+   there is one child per value. Each leaf is a catalogue number `k`.
+
+4. **Walking the tree.** Starting at the root, `PerfectId` evaluates the
+   node's invariant on `G`, looks up the result among the stored values and
+   moves to the corresponding child. When it reaches a leaf `k`, it returns
+   `[n,k]`.
+
+**Why this is correct.** The library is complete for order `n`, so `G` is
+isomorphic to exactly one `PerfectGroup(n,k)`. Every invariant has the same
+value on isomorphic groups. So at each node the value of `G` equals the value
+stored for `PerfectGroup(n,k)`, and the walk follows the path of that group
+to its leaf. No isomorphism test is needed. If a value is ever not found,
+the walk continues in the `fallback` subtree of the node if there is one
+(see below); otherwise `PerfectId` reports `no_match` and returns `fail`. This
+cannot happen for a correct input; the full values are stored rather than
+hashes, so such a mismatch is always detected.
+
+**The invariants** (`gap/perfectid/invariants.gi`) are cheap structural
+data. The most frequently used, by number of tree nodes, are:
+
+| invariant | nodes | what it is |
+|---|---|---|
+| `class_profile` | 71 | sorted pairs (element order, class size) over all conjugacy classes |
+| `sylow2_class_centralizer_profile` | 54 | for the classes of a Sylow 2-subgroup S: element order, class size, abelian invariants of the centraliser in S |
+| `centre` | 33 | order and `IdGroup` of Z(G) |
+| `aut_sylow2` | 28 | the order of Aut(S) for a Sylow 2-subgroup S |
+| `central_quotient_class_profiles` | 24 | class profiles of G/N for the characteristic subgroups N of Z(G) |
+| `sylow2_frattini_profile` | 13 | orders and abelian invariants along the Frattini series of S |
+| `normal_subgroup_order_profile` | 12 | the orders of all normal subgroups |
+| `maximal_subgroup_abelian_profile` | 12 | order and abelian invariants of the maximal subgroups (up to conjugacy) |
+| `involution_class_sizes` | 11 | the class sizes of the involutions, computed from the classes of a Sylow 2-subgroup |
+| `sylow2_class_size_profile_orders_2_4` | 10 | the class sizes in S of the elements of order 2 and of order 4 |
+
+Twenty-six further invariants (36 in total) are used at most 9 times each.
+Most trees are very shallow: 33 trees have depth 1, 27 have depth 2, and the
+deepest (order 122880) has depth 5.
+
+**ANUPQ.** Seven nodes (the packets {1,2} of order 7200, {58,59} of order
+61440, {79,80}, {86,87}, {138,139} of order 122880, and {56,59},
+{64,76,90,91} of order 172032) use `sylow2_standard_code`: the code of the
+standard presentation of a Sylow 2-subgroup, computed by ANUPQ's
+`EpimorphismStandardPresentation`. If ANUPQ is not loaded or its `pq`
+program fails, the invariant returns `fail`, and the walk continues in the
+`fallback` subtree of the node, which holds the invariants used before.
+
+The trees are cost-sensitive: at every node the invariant was chosen to keep
+the expected runtime low, so expensive invariants are only evaluated on the
+small sets of groups that the cheap ones cannot separate.
+
+## (2) Non-constructive isomorphism testing for perfect residua in 𝒫
+
+`IsIsomorphicNonsolvableGroups_inP(G1, G2)` returns `true` or `false` if the
+non-solvable groups `G1` and `G2` are isomorphic or not, without
+constructing an isomorphism between them or between their perfect residua.
+It returns `fail` (unsupported) if a perfect residuum cannot be identified
+(it is neither PSL(2,p) nor SL(2,p), and its order is not in
+`PerfectIdRange()`) or does not lie in 𝒫. The groups can be given in any
+representation for which GAP can compute `IsomorphismPermGroup`. This is the
+non-constructive isomorphism test of [AD]; see the example under
+*Main functions*.
+
+## (3) Constructive isomorphism testing for perfect residua in 𝒫
+
+`IsomorphismNonsolvableGroups_inP(G1, G2)` returns an isomorphism
+`G1 -> G2` if the non-solvable groups `G1` and `G2` are isomorphic, and
+`false` otherwise; it returns `fail` (unsupported) if a perfect residuum does
+not lie in 𝒫. This is the constructive isomorphism test of [AD]. It is fast
+if the perfect residua are PSL(2,p) or SL(2,p), and can be slow otherwise.
+If a perfect residuum cannot be identified, the function prints
+`warning: fallback branch, likely to be slow` and continues with a slower
+method. For example, the result can be checked as follows:
+
+```gap
+gap> iso := IsomorphismNonsolvableGroups_inP( G1, G3 );;
+gap> gens := GeneratorsOfGroup( G1 );;
+gap> hom := GroupHomomorphismByImages( G1, G3, gens,
+>              List( gens, g -> Image( iso, g ) ) );;
+gap> hom <> fail and IsBijective( hom );
+true
+gap> M := DirectProduct( MathieuGroup( 23 ), CyclicGroup( IsPermGroup, 2 ) );;
+gap> IsIsomorphicNonsolvableGroups_inP( M, M^(1,2) );   # |M23| not covered
+fail
+gap> iso := IsomorphismNonsolvableGroups_inP( M, M^(1,2) );;
+warning: fallback branch, likely to be slow
+```
+
+## Files
+
+```
+PackageInfo.g, init.g, read.g
+gap/isom_in_P/nonsolviso_in_P.gd   declarations of the isomorphism tests;
+                                   chapters 1, 3, 4 and 5.1 of the manual
+gap/isom_in_P/nonsolviso_in_P.gi   IsIsomorphicNonsolvableGroups_inP,
+                                   IsomorphismNonsolvableGroups_inP
+gap/isom_in_P/perfect_db.gi        |Z(P)|, |Out(P)| and the classes of outer
+                                   involutions of the perfect groups covered
+                                   by PerfectId (nsgi_PerfectDatabase)
+gap/perfectid/perfectid.gd         declarations of PerfectId, PerfectIdRange,
+                                   PerfectId_DatabaseTest; chapter 2 and
+                                   Section 5.2 of the manual
+gap/perfectid/perfectid.gi         PerfectId, PerfectIdRange,
+                                   PerfectId_DatabaseTest, method for
+                                   PerfectIdentification
+gap/perfectid/trees.gi             loading and walking the decision trees
+gap/perfectid/invariants.gi        the invariants (record nsgi_Invariants)
+gap/perfectid/build.gi             maintenance: nsgi_BuildTree,
+                                   nsgi_ReplaceSubtree, nsgi_WriteTree
+gap/perfectid/trees_data.g         the decision trees (one per order, about
+                                   0.8 MB)
+tst/testall.g                      quick test of the whole package
+tst/isom_in_P.tst                  tests of the isomorphism tests
+tst/perfectid.tst                  tests of PerfectId
+tst/nonsolvgrpiso0*.tst            the examples of the manual (extracted by
+                                   makedoc.g)
+tst/benchmarks.g                   benchmarking functions for PerfectId (not
+                                   part of the package interface)
+makedoc.g                          builds the manual in doc/ (gap makedoc.g)
+doc/                               the manual (PDF, HTML, text);
+                                   doc/nonsolvgrpiso.bib holds the references
+```
+
+## Tests
+
+```gap
+gap> Read(Filename(DirectoriesPackageLibrary("nonsolvgrpiso", "tst"), "testall.g"));
+```
+
+runs the quick test: `isom_in_P.tst`, `perfectid.tst`, and the examples of
+the manual. `isom_in_P.tst` compares both isomorphism tests on pairs of
+isomorphic and non-isomorphic groups (residua PSL(2,p) and SL(2,p), groups
+with `G = PC` and `G > PC`, residua outside 𝒫, the fallback branch), and
+checks that every map returned by `IsomorphismNonsolvableGroups_inP` is an
+isomorphism: the images of the generators must define a homomorphism
+(`GroupHomomorphismByImages` does not return `fail`), which must be bijective.
+
+The full test of `PerfectId` identifies a random conjugate of every catalogue
+group (about 3.2 minutes):
+
+```gap
+gap> LoadPackage("nonsolvgrpiso");;
+gap> PerfectId_DatabaseTest();
+```
+
+`PerfectId_DatabaseTest([960, 7680])` tests only the given orders. The file
+`tst/benchmarks.g` contains further benchmarking functions for `PerfectId`;
+see the comments at the top of the file:
+
+```gap
+gap> Read(Filename(DirectoriesPackageLibrary("nonsolvgrpiso", "tst"), "benchmarks.g"));
+gap> PerfectId_MedianRuntimeTable(1);  # median runtimes, as in the manual
+gap> Compare_PerfectId(15360, 4);     # PerfectId vs. PerfectIdentification
+```
+
+## Extending the catalogue of PerfectId
+
+To add an order `n`, choose a list of invariants (names of components of
+`nsgi_Invariants`, cheap ones first), build the tree, save it and test it:
+
+```gap
+gap> t := nsgi_BuildTree(n, ["centre", "class_profile",
+>        "sylow2_class_centralizer_profile", "aut_sylow2", "power_maps"]);;
+gap> nsgi_WriteTree(t);
+gap> PerfectId_DatabaseTest([n]);
+```
+
+`nsgi_BuildTree` uses, at each node, the first invariant in the list that
+splits the remaining groups. It raises an error if the invariants do not
+separate all groups. `nsgi_WriteTree` adds the tree to
+`gap/perfectid/trees_data.g`, replacing an older tree for the same order.
+New invariants can be added as further components of `nsgi_Invariants`.
+Their values must not depend on the representation of the group, for example
+because they are sorted or `Collected`.
+
+To change a single node of an existing tree, rebuild it from the library
+groups with other invariants and save all trees:
+
+```gap
+gap> nsgi_ReplaceSubtree(122880, [153, 157],
+>        ["sylow2_characteristic_subgroup_count"]);;
+gap> nsgi_ReplaceSubtree(61440, [58, 59], ["sylow2_standard_code"], true);;
+gap> nsgi_WriteTrees(nsgi_Trees());
+```
+
+The last argument `true` keeps the old node as the `fallback` of the new one;
+this is needed for `sylow2_standard_code`, which returns `fail` if ANUPQ is
+not available.
+
+New orders in `PerfectIdRange()` also need entries in
+`gap/isom_in_P/perfect_db.gi`, so that the isomorphism tests can decide
+whether the perfect residua lie in 𝒫: an identified perfect group without
+an entry is only supported if it is PSL(2,p) or SL(2,p), and otherwise the
+tests return `fail`.
+
+## References
+
+* [AD] C. Archer and H. Dietrich, *Effective isomorphism testing for
+  non-solvable groups I*, in preparation.
+* [ANUPQ] G. Gamble, W. Nickel, E. O'Brien and M. Horn, *ANUPQ, ANU
+  p-Quotient*, GAP package, https://gap-packages.github.io/anupq/.
+* [GAP] The GAP Group, *GAP -- Groups, Algorithms, and Programming*,
+  Version 4.15.1, 2025, https://www.gap-system.org.
+* [Her69] M. Herzog, *On finite groups with independent cyclic Sylow
+  subgroups*, Pacific J. Math. 29 (1969), 285–293.
+* [HP89] D. F. Holt and W. Plesken, *Perfect groups*, Oxford Mathematical
+  Monographs, The Clarendon Press, Oxford University Press, New York, 1989.
+* [Hul22] A. Hulpke, *The perfect groups of order up to two million*,
+  Math. Comp. 91 (2022), 1007–1017.
+* [recog] M. Neunhöffer, Á. Seress et al., *recog, A package for constructive
+  recognition of permutation and matrix groups*, GAP package,
+  https://gap-packages.github.io/recog/.

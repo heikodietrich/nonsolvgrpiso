@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+         "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en">
+<head>
+<title>GAP (NonsolvGrpIso) - Chapter 1: Introduction</title>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="generator" content="GAPDoc2HTML" />
+<link rel="stylesheet" type="text/css" href="manual.css" />
+<script src="manual.js" type="text/javascript"></script>
+<script type="text/javascript">overwriteStyle();</script>
+</head>
+<body class="chap1"  onload="jscontent()">
+
+
+<div class="chlinktop"><span class="chlink1">Goto Chapter: </span><a href="chap0.html">Top</a>  <a href="chap1.html">1</a>  <a href="chap2.html">2</a>  <a href="chap3.html">3</a>  <a href="chap4.html">4</a>  <a href="chap5.html">5</a>  <a href="chapBib.html">Bib</a>  <a href="chapInd.html">Ind</a>  </div>
+
+<div class="chlinkprevnexttop">&nbsp;<a href="chap0.html">[Top of Book]</a>&nbsp;  <a href="chap0.html#contents">[Contents]</a>&nbsp;  &nbsp;<a href="chap0.html">[Previous Chapter]</a>&nbsp;  &nbsp;<a href="chap2.html">[Next Chapter]</a>&nbsp;  </div>
+
+<p id="mathjaxlink" class="pcenter"></p>
+<p><a id="X7DFB63A97E67C0A1" name="X7DFB63A97E67C0A1"></a></p>
+<div class="ChapSects"><a href="chap1.html#X7DFB63A97E67C0A1">1 <span class="Heading">Introduction</span></a>
+<div class="ContSect"><span class="tocline"><span class="nocss">&nbsp;</span><a href="chap1.html#X8389AD927B74BA4A">1.1 <span class="Heading">Overview</span></a>
+</span>
+</div>
+<div class="ContSect"><span class="tocline"><span class="nocss">&nbsp;</span><a href="chap1.html#X814C2E6E7CF6C0DC">1.2 <span class="Heading">The class of perfect groups</span></a>
+</span>
+</div>
+</div>
+
+<h3>1 <span class="Heading">Introduction</span></h3>
+
+<p><a id="X8389AD927B74BA4A" name="X8389AD927B74BA4A"></a></p>
+
+<h4>1.1 <span class="Heading">Overview</span></h4>
+
+<p>This package will contain functions for constructive and non-constructive isomorphism testing of finite non-solvable groups. Groups whose perfect residuum lies in the class 𝒫 defined in Section <a href="chap1.html#X814C2E6E7CF6C0DC"><span class="RefLink">1.2</span></a> are treated differently from other non-solvable groups, because this class of groups allows us to use particularly effective algorithms. Currently, the functionality of the package includes:</p>
+
+<ol>
+<li><p><em>Identification of perfect groups</em> (Chapter <a href="chap2.html#X8389D20487BB6D0B"><span class="RefLink">2</span></a>): <code class="func">PerfectId</code> (<a href="chap2.html#X7D2ABECE7C20959A"><span class="RefLink">2.3-1</span></a>) is a non-constructive identification test for perfect groups; it identifies every perfect group of order less than <span class="SimpleMath">245760</span> with a group in the library of perfect groups <a href="chapBib.html#biBHP89">[HP89]</a>, <a href="chapBib.html#biBHul22">[Hul22]</a>.</p>
+
+</li>
+<li><p><em>Non-constructive isomorphism testing for perfect residua in 𝒫</em> (Chapter <a href="chap3.html#X78B406597B878750"><span class="RefLink">3</span></a>): <code class="func">IsIsomorphicNonsolvableGroups_inP</code> (<a href="chap3.html#X809E05667D8E7736"><span class="RefLink">3.1-1</span></a>) decides whether two non-solvable groups whose perfect residua lie in the class 𝒫 of Section <a href="chap1.html#X814C2E6E7CF6C0DC"><span class="RefLink">1.2</span></a> are isomorphic. This requires that the perfect residua can be identified, either as <span class="SimpleMath">PSL(2,p)</span> or <span class="SimpleMath">SL(2,p)</span>, or by (1).</p>
+
+</li>
+<li><p><em>Constructive isomorphism testing for perfect residua in 𝒫</em> (Chapter <a href="chap4.html#X848ADB567A215A77"><span class="RefLink">4</span></a>): <code class="func">IsomorphismNonsolvableGroups_inP</code> (<a href="chap4.html#X821EA956790EA7D0"><span class="RefLink">4.1-1</span></a>) constructs an isomorphism between two non-solvable groups whose perfect residua lie in 𝒫, if the groups are isomorphic.</p>
+
+</li>
+</ol>
+<p>Future versions will deal with groups whose perfect residuum lies outside 𝒫. The algorithms are described in <a href="chapBib.html#biBAD">[AD]</a>.</p>
+
+<p>All other functions and variables of the package are internal; their names start with <code class="code">nsgi_</code>.</p>
+
+<p>The final code has been refactored, improved, and tested with Claude Pro; this manual has also been created with the assistance of Claude Pro.</p>
+
+<p><a id="X814C2E6E7CF6C0DC" name="X814C2E6E7CF6C0DC"></a></p>
+
+<h4>1.2 <span class="Heading">The class of perfect groups</span></h4>
+
+<p>An <em>outer involution</em> of a group <span class="SimpleMath">P</span> is an involution in <span class="SimpleMath">Aut(P)∖ Inn(P)</span>. The class 𝒫 consists of the perfect groups <span class="SimpleMath">P≠ 1</span> with <span class="SimpleMath">|Z(P)|≤ 2</span> and <span class="SimpleMath">Aut(P)=⟨ Inn(P),t⟩</span> for an outer involution <span class="SimpleMath">t</span> or <span class="SimpleMath">t=1</span>, such that all outer involutions of <span class="SimpleMath">P</span> are conjugate under <span class="SimpleMath">Inn(P)</span>; see <a href="chapBib.html#biBAD">[AD]</a>.</p>
+
+<p>For every prime <span class="SimpleMath">p&gt;3</span>, the groups <span class="SimpleMath">PSL(2,p)</span> and <span class="SimpleMath">SL(2,p)</span> lie in 𝒫. By a theorem of Herzog <a href="chapBib.html#biBHer69">[Her69]</a>, they are the only perfect groups of their orders <span class="SimpleMath">p(p^2-1)/2</span> and <span class="SimpleMath">p(p^2-1)</span>, so they are identified by their order, for every prime <span class="SimpleMath">p&gt;3</span>. Moreover, they can be identified constructively, that is, an isomorphism to <span class="SimpleMath">PSL(2,p)</span> or <span class="SimpleMath">SL(2,p)</span> can be constructed, with the <strong class="pkg">recog</strong> package <a href="chapBib.html#biBrecog">[NS+25]</a>. For the perfect groups covered by <code class="func">PerfectId</code> (<a href="chap2.html#X7D2ABECE7C20959A"><span class="RefLink">2.3-1</span></a>), the package stores whether they lie in 𝒫: 74 of the 1064 perfect groups of order <span class="SimpleMath">1&lt;n&lt;245760</span> lie in 𝒫, and 35 of these are isomorphic to <span class="SimpleMath">PSL(2,p)</span> or <span class="SimpleMath">SL(2,p)</span>.</p>
+
+<p>The vast majority of non-solvable groups of a given order have a perfect residuum in 𝒫; for example, more than <span class="SimpleMath">97</span>% of the non-solvable groups of order <span class="SimpleMath">60⋅ 2^k</span> for <span class="SimpleMath">k=4,...,9</span> have perfect residuum <span class="SimpleMath">A_5≅ PSL(2,5)</span> or <span class="SimpleMath">SL(2,5)</span>.</p>
+
+
+<div class="chlinkprevnextbot">&nbsp;<a href="chap0.html">[Top of Book]</a>&nbsp;  <a href="chap0.html#contents">[Contents]</a>&nbsp;  &nbsp;<a href="chap0.html">[Previous Chapter]</a>&nbsp;  &nbsp;<a href="chap2.html">[Next Chapter]</a>&nbsp;  </div>
+
+
+<div class="chlinkbot"><span class="chlink1">Goto Chapter: </span><a href="chap0.html">Top</a>  <a href="chap1.html">1</a>  <a href="chap2.html">2</a>  <a href="chap3.html">3</a>  <a href="chap4.html">4</a>  <a href="chap5.html">5</a>  <a href="chapBib.html">Bib</a>  <a href="chapInd.html">Ind</a>  </div>
+
+<hr />
+<p class="foot">generated by <a href="https://www.math.rwth-aachen.de/~Frank.Luebeck/GAPDoc">GAPDoc2HTML</a></p>
+</body>
+</html>

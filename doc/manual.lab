@@ -1,0 +1,26 @@
+\GAPDocLabFile{nonsolvgrpiso}
+\makelabel{nonsolvgrpiso:Title page}{}{X7D2C85EC87DD46E5}
+\makelabel{nonsolvgrpiso:Table of Contents}{}{X8537FEB07AF2BEC8}
+\makelabel{nonsolvgrpiso:Introduction}{1}{X7DFB63A97E67C0A1}
+\makelabel{nonsolvgrpiso:Overview}{1.1}{X8389AD927B74BA4A}
+\makelabel{nonsolvgrpiso:The class of perfect groups}{1.2}{X814C2E6E7CF6C0DC}
+\makelabel{nonsolvgrpiso:Identification of perfect groups}{2}{X8389D20487BB6D0B}
+\makelabel{nonsolvgrpiso:Overview}{2.1}{X8389AD927B74BA4A}
+\makelabel{nonsolvgrpiso:How PerfectId works}{2.2}{X7C20F9627D3A8DB7}
+\makelabel{nonsolvgrpiso:The functions PerfectId and PerfectIdRange}{2.3}{X8262A33D839E82D5}
+\makelabel{nonsolvgrpiso:A new method for PerfectIdentification}{2.4}{X872E157386C0EAE2}
+\makelabel{nonsolvgrpiso:Non-constructive isomorphism testing for perfect residua in 𝒫}{3}{X78B406597B878750}
+\makelabel{nonsolvgrpiso:The non-constructive isomorphism test}{3.1}{X7A8C5BFA7AF5A74A}
+\makelabel{nonsolvgrpiso:Constructive isomorphism testing for perfect residua in 𝒫}{4}{X848ADB567A215A77}
+\makelabel{nonsolvgrpiso:The constructive isomorphism test}{4.1}{X81E285AE7E2248C1}
+\makelabel{nonsolvgrpiso:Testing the package}{5}{X8565820884661FE8}
+\makelabel{nonsolvgrpiso:The test files}{5.1}{X814A7A537F964CA9}
+\makelabel{nonsolvgrpiso:Testing PerfectId}{5.2}{X80E3193C819031DE}
+\makelabel{nonsolvgrpiso:Bibliography}{Bib}{X7A6F98FD85F02BFE}
+\makelabel{nonsolvgrpiso:References}{Bib}{X7A6F98FD85F02BFE}
+\makelabel{nonsolvgrpiso:Index}{Ind}{X83A0356F839C696F}
+\makelabel{nonsolvgrpiso:PerfectId}{2.3.1}{X7D2ABECE7C20959A}
+\makelabel{nonsolvgrpiso:PerfectIdRange}{2.3.2}{X7BA9BA8A8409E4B5}
+\makelabel{nonsolvgrpiso:IsIsomorphicNonsolvableGroupsinP}{3.1.1}{X809E05667D8E7736}
+\makelabel{nonsolvgrpiso:IsomorphismNonsolvableGroupsinP}{4.1.1}{X821EA956790EA7D0}
+\makelabel{nonsolvgrpiso:PerfectIdDatabaseTest}{5.2.1}{X80D3680C788FDE22}

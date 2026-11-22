@@ -1,0 +1,45 @@
+  
+  [1X3 [33X[0;0YNon-constructive isomorphism testing for perfect residua in 𝒫[133X[101X
+  
+  [33X[0;0YThis chapter describes item (2) of Section [14X1.1[114X.[133X
+  
+  
+  [1X3.1 [33X[0;0YThe non-constructive isomorphism test[133X[101X
+  
+  [1X3.1-1 IsIsomorphicNonsolvableGroups_inP[101X
+  
+  [33X[1;0Y[29X[2XIsIsomorphicNonsolvableGroups_inP[102X( [3XG1[103X, [3XG2[103X ) [32X function[133X
+  [6XReturns:[106X  [33X[0;10Y[9Xtrue[109X or [9Xfalse[109X, or [9Xfail[109X[133X
+  
+  [33X[0;0YFor  non-solvable  groups [3XG1[103X and [3XG2[103X, this function returns [9Xtrue[109X if [3XG1[103X and [3XG2[103X
+  are  isomorphic  and  [9Xfalse[109X  otherwise.  It  returns [9Xfail[109X (unsupported) if a
+  perfect  residuum  of  [3XG1[103X or [3XG2[103X cannot be identified (that is, it is neither
+  [22XPSL(2,p)[122X nor [22XSL(2,p)[122X, and its order is not in [2XPerfectIdRange[102X ([14X2.3-2[114X)), or if
+  it does not lie in the class 𝒫 of Section [14X1.2[114X.[133X
+  
+  [33X[0;0YThis  is  the  non-constructive  isomorphism  test  of  [AD]: no isomorphism
+  between  [3XG1[103X  and  [3XG2[103X  or  between  their perfect residua is constructed. The
+  groups  can  be  given  in  any  representation  for  which  [5XGAP[105X can compute
+  [10XIsomorphismPermGroup[110X.[133X
+  
+  [33X[0;0YThe  following groups of order [22X7680[122X have perfect residuum [22XA_5[122X (on the points
+  [22X1,...,5[122X).  The  test takes a few milliseconds, whereas [10XIsomorphismGroups(G1,
+  G3)[110X did not finish within ten minutes.[133X
+  
+  [4X[32X  Example  [32X[104X
+    [4X[25Xgap>[125X [27Xgrp := v -> Group( (4,5)^v[1] * (8,9,10,11),[127X[104X
+    [4X[25X>[125X [27X       (4,5)^v[2] * (12,13,14,15), (4,5)^v[3] * (16,17,18,19),[127X[104X
+    [4X[25X>[125X [27X       (4,5)^v[4] * (6,7), (8,10)(9,11), (12,14)(13,15),[127X[104X
+    [4X[25X>[125X [27X       (16,18)(17,19), (1,2,3,4,5), (3,4,5) );;[127X[104X
+    [4X[25Xgap>[125X [27XG1 := grp( [0,0,1,0] );; G2 := grp( [0,0,1,1] );;[127X[104X
+    [4X[25Xgap>[125X [27XG3 := grp( [0,1,0,0] );;[127X[104X
+    [4X[25Xgap>[125X [27XSize( G1 );[127X[104X
+    [4X[28X7680[128X[104X
+    [4X[25Xgap>[125X [27XPerfectResiduum( G1 ) = AlternatingGroup( 5 );[127X[104X
+    [4X[28Xtrue[128X[104X
+    [4X[25Xgap>[125X [27XIsIsomorphicNonsolvableGroups_inP( G1, G2 );[127X[104X
+    [4X[28Xfalse[128X[104X
+    [4X[25Xgap>[125X [27XIsIsomorphicNonsolvableGroups_inP( G1, G3 );[127X[104X
+    [4X[28Xtrue[128X[104X
+  [4X[32X[104X
+  
