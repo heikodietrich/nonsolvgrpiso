@@ -38,13 +38,7 @@
 
 <h4>5.1 <span class="Heading">The test files</span></h4>
 
-<p>The folder <code class="file">tst</code> of the package contains the following tests. The quick test of the whole package runs all of them (about 15 seconds):</p>
-
-
-<div class="example"><pre>
-<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Read(Filename(DirectoriesPackageLibrary("nonsolvgrpiso", "tst"),</span>
-<span class="GAPprompt">&gt;</span> <span class="GAPinput">                 "testall.g"));</span>
-</pre></div>
+<p>The folder <code class="file">tst</code> of the package contains the following test files.</p>
 
 
 <dl>
@@ -61,6 +55,25 @@
 
 </dd>
 </dl>
+<p>A single test file is run with <strong class="pkg">GAP</strong>'s function <code class="code">Test</code>, for example the tests of the isomorphism tests (about 3 seconds):</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">LoadPackage("nonsolvgrpiso");;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Test(Filename(DirectoriesPackageLibrary("nonsolvgrpiso", "tst"),</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">                 "isom_in_P.tst"));</span>
+true
+</pre></div>
+
+<p><code class="code">Test</code> returns <code class="keyw">true</code> if every input in the file produces the stored output; otherwise it prints the differences and returns <code class="keyw">false</code>. All test files are run with <code class="code">TestDirectory</code> (about 15 seconds):</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">TestDirectory(DirectoriesPackageLibrary("nonsolvgrpiso", "tst"));</span>
+</pre></div>
+
+<p>The file <code class="file">tst/testall.g</code> also runs all test files, but it is meant for automatic testing and quits <strong class="pkg">GAP</strong> afterwards; so reading it, or calling <code class="code">TestPackage("nonsolvgrpiso")</code>, ends the <strong class="pkg">GAP</strong> session. It can be started from a terminal in the folder of the package with <code class="code">gap -q tst/testall.g</code>. For the full test of <code class="func">PerfectId</code> (<a href="chap2.html#X7D2ABECE7C20959A"><span class="RefLink">2.3-1</span></a>), see Section <a href="chap5.html#X80E3193C819031DE"><span class="RefLink">5.2</span></a>.</p>
+
 <p><a id="X80E3193C819031DE" name="X80E3193C819031DE"></a></p>
 
 <h4>5.2 <span class="Heading">Testing PerfectId</span></h4>

@@ -4,13 +4,7 @@
   
   [1X5.1 [33X[0;0YThe test files[133X[101X
   
-  [33X[0;0YThe  folder  [11Xtst[111X of the package contains the following tests. The quick test
-  of the whole package runs all of them (about 15 seconds):[133X
-  
-  [4X[32X  Example  [32X[104X
-    [4X[25Xgap>[125X [27XRead(Filename(DirectoriesPackageLibrary("nonsolvgrpiso", "tst"),[127X[104X
-    [4X[25X>[125X [27X                 "testall.g"));[127X[104X
-  [4X[32X[104X
+  [33X[0;0YThe folder [11Xtst[111X of the package contains the following test files.[133X
   
   [8X[11Xisom_in_P.tst[111X[108X
         [33X[0;6YTests     of     [2XIsIsomorphicNonsolvableGroups_inP[102X     ([14X3.1-1[114X)     and
@@ -29,6 +23,30 @@
   
   [8X[11Xnonsolvgrpiso*.tst[111X[108X
         [33X[0;6YThe examples of this manual, extracted by [11Xmakedoc.g[111X.[133X
+  
+  [33X[0;0YA single test file is run with [5XGAP[105X's function [10XTest[110X, for example the tests of
+  the isomorphism tests (about 3 seconds):[133X
+  
+  [4X[32X  Example  [32X[104X
+    [4X[25Xgap>[125X [27XLoadPackage("nonsolvgrpiso");;[127X[104X
+    [4X[25Xgap>[125X [27XTest(Filename(DirectoriesPackageLibrary("nonsolvgrpiso", "tst"),[127X[104X
+    [4X[25X>[125X [27X                 "isom_in_P.tst"));[127X[104X
+    [4X[28Xtrue[128X[104X
+  [4X[32X[104X
+  
+  [33X[0;0Y[10XTest[110X  returns  [9Xtrue[109X  if  every input in the file produces the stored output;
+  otherwise  it  prints  the differences and returns [9Xfalse[109X. All test files are
+  run with [10XTestDirectory[110X (about 15 seconds):[133X
+  
+  [4X[32X  Example  [32X[104X
+    [4X[25Xgap>[125X [27XTestDirectory(DirectoriesPackageLibrary("nonsolvgrpiso", "tst"));[127X[104X
+  [4X[32X[104X
+  
+  [33X[0;0YThe  file  [11Xtst/testall.g[111X  also  runs  all  test  files,  but it is meant for
+  automatic  testing  and  quits  [5XGAP[105X  afterwards;  so  reading it, or calling
+  [10XTestPackage("nonsolvgrpiso")[110X, ends the [5XGAP[105X session. It can be started from a
+  terminal  in  the  folder  of the package with [10Xgap -q tst/testall.g[110X. For the
+  full test of [2XPerfectId[102X ([14X2.3-1[114X), see Section [14X5.2[114X.[133X
   
   
   [1X5.2 [33X[0;0YTesting PerfectId[133X[101X

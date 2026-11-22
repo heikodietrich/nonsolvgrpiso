@@ -208,12 +208,7 @@ DeclareGlobalFunction( "IsomorphismNonsolvableGroups_inP" );
 #! @ChapterLabel testing
 
 #! @Section The test files
-#!   The folder <F>tst</F> of the package contains the following tests.  The
-#!   quick test of the whole package runs all of them (about 15 seconds):
-#! @BeginLog
-#! gap> Read(Filename(DirectoriesPackageLibrary("nonsolvgrpiso", "tst"),
-#! >                  "testall.g"));
-#! @EndLog
+#!   The folder <F>tst</F> of the package contains the following test files.
 #!   <List>
 #!   <Mark><F>isom_in_P.tst</F></Mark>
 #!   <Item>
@@ -237,3 +232,24 @@ DeclareGlobalFunction( "IsomorphismNonsolvableGroups_inP" );
 #!     The examples of this manual, extracted by <F>makedoc.g</F>.
 #!   </Item>
 #!   </List>
+#!   A single test file is run with &GAP;'s function <C>Test</C>, for
+#!   example the tests of the isomorphism tests (about 3 seconds):
+#! @BeginLog
+#! gap> LoadPackage("nonsolvgrpiso");;
+#! gap> Test(Filename(DirectoriesPackageLibrary("nonsolvgrpiso", "tst"),
+#! >                  "isom_in_P.tst"));
+#! true
+#! @EndLog
+#!   <C>Test</C> returns <K>true</K> if every input in the file produces the
+#!   stored output; otherwise it prints the differences and returns
+#!   <K>false</K>.  All test files are run with <C>TestDirectory</C> (about
+#!   15 seconds):
+#! @BeginLog
+#! gap> TestDirectory(DirectoriesPackageLibrary("nonsolvgrpiso", "tst"));
+#! @EndLog
+#!   The file <F>tst/testall.g</F> also runs all test files, but it is meant
+#!   for automatic testing and quits &GAP; afterwards; so reading it, or
+#!   calling <C>TestPackage("nonsolvgrpiso")</C>, ends the &GAP; session.  It
+#!   can be started from a terminal in the folder of the package with
+#!   <C>gap -q tst/testall.g</C>.  For the full test of
+#!   <Ref Func="PerfectId"/>, see Section <Ref Sect="Section_Testing"/>.

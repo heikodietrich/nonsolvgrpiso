@@ -251,12 +251,35 @@ doc/                               the manual (PDF, HTML, text);
 
 ## Tests
 
+The folder `tst` contains the test files `isom_in_P.tst` (the isomorphism
+tests), `perfectid.tst` (`PerfectId` and `PerfectIdRange`), and
+`nonsolvgrpiso0*.tst` (the examples of the manual, extracted by `makedoc.g`).
+A single test file is run with GAP's function `Test`, which returns `true`
+if every input in the file produces the stored output, and otherwise prints
+the differences and returns `false`:
+
 ```gap
-gap> Read(Filename(DirectoriesPackageLibrary("nonsolvgrpiso", "tst"), "testall.g"));
+gap> LoadPackage("nonsolvgrpiso");;
+gap> Test(Filename(DirectoriesPackageLibrary("nonsolvgrpiso", "tst"), "isom_in_P.tst"));
+true
 ```
 
-runs the quick test: `isom_in_P.tst`, `perfectid.tst`, and the examples of
-the manual. `isom_in_P.tst` compares both isomorphism tests on pairs of
+All test files are run with `TestDirectory` (about 15 seconds):
+
+```gap
+gap> TestDirectory(DirectoriesPackageLibrary("nonsolvgrpiso", "tst"));
+```
+
+The file `tst/testall.g` also runs all test files, but it is meant for
+automatic testing and quits GAP afterwards; so reading it, or calling
+`TestPackage("nonsolvgrpiso")`, ends the GAP session. From a terminal, in the
+folder of the package:
+
+```sh
+gap -q tst/testall.g
+```
+
+`isom_in_P.tst` compares both isomorphism tests on pairs of
 isomorphic and non-isomorphic groups (residua PSL(2,p) and SL(2,p), groups
 with `G = PC` and `G > PC`, residua outside 𝒫, the fallback branch), and
 checks that every map returned by `IsomorphismNonsolvableGroups_inP` is an
