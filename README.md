@@ -2,6 +2,8 @@
 
 *Identification and isomorphisms for non-solvable groups*
 
+By Claude Archer and Heiko Dietrich, based on [AD].
+
 This GAP package will contain functions for constructive and non-constructive
 isomorphism testing of finite non-solvable groups. Groups whose perfect
 residuum lies in the class 𝒫 defined below are treated differently from
