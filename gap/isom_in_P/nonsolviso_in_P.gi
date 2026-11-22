@@ -134,8 +134,7 @@ BindGlobal( "nsgi_IsomorphismFlags", function( F1, F2 )
     S := F2.S;
     if Size( S ) <= 2000 and IdGroupsAvailable( Size( S ) ) then
         sigma := IsomorphismSolvableSmallGroups( F1.S, S );
-    elif IsPGroup( S ) and IsPackageMarkedForLoading( "anupq", "" ) = true then
-        sigma := IsomorphismPGroups( F1.S, S );
+   
     else
         sigma := IsomorphismGroups( F1.S, S );
     fi;
