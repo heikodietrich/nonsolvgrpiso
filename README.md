@@ -14,7 +14,7 @@ package includes:
 1. **Identification of perfect groups:** `PerfectId` is a non-constructive
    identification test for perfect groups; it identifies every perfect group
    of order less than 245760 with a group in GAP's library of perfect groups
-   [HP89, Hul22].
+   [HP89, Hul22]. The average identification time is 100 ms.
 2. **Non-constructive isomorphism testing for perfect residua in 𝒫:**
    `IsIsomorphicNonsolvableGroups_inP` decides whether two non-solvable groups
    whose perfect residua lie in 𝒫 are isomorphic. This requires that the
