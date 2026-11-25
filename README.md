@@ -13,7 +13,9 @@ package includes:
 
 1. **Identification of perfect groups:** `PerfectId` is a non-constructive
    identification test for perfect groups; it identifies every perfect group
-   of order less than 245760 with a group in GAP's library of perfect groups
+   of order less than 2000000, except for the ten orders 245760, 344064,
+   491520, 688128, 737280, 983040, 1290240, 1376256, 1843200 and 1966080,
+   with a group in GAP's library of perfect groups
    [HP89, Hul22]. The average identification time is 100 ms.
 2. **Non-constructive isomorphism testing for perfect residua in 𝒫:**
    `IsIsomorphicNonsolvableGroups_inP` decides whether two non-solvable groups
@@ -35,7 +37,7 @@ The final code has been improved, streamlined, and tested with Claude Pro.
 |---|---|
 | **`IsIsomorphicNonsolvableGroups_inP(G1, G2)`** | `true` or `false` if the non-solvable groups `G1` and `G2` are isomorphic or not, without constructing an isomorphism; `fail` (unsupported) if a perfect residuum cannot be identified or does not lie in the class 𝒫 |
 | **`IsomorphismNonsolvableGroups_inP(G1, G2)`** | an isomorphism `G1 -> G2`, or `false` if the groups are not isomorphic; `fail` (unsupported) if a perfect residuum does not lie in 𝒫. Fast if the perfect residua are PSL(2,p) or SL(2,p), slower otherwise |
-| **`PerfectId(P)`** | `[n,k]` such that the perfect group `P` is isomorphic to `PerfectGroup(n,k)`, for all orders `n < 245760`, or `fail` |
+| **`PerfectId(P)`** | `[n,k]` such that the perfect group `P` is isomorphic to `PerfectGroup(n,k)`, for all orders `n < 2000000` except ten orders (see below), or `fail` |
 
 ```gap
 gap> LoadPackage("nonsolvgrpiso");;
@@ -81,7 +83,7 @@ Herzog [Her69], they are the only perfect groups of their orders
 p(p²−1)/2 and p(p²−1), so they are identified by their order, for every prime
 p > 3. Moreover, they can be identified constructively, that is, an
 isomorphism to PSL(2,p) or SL(2,p) can be constructed, with the recog
-package [recog]. For the perfect groups covered by `PerfectId`, the package
+package [recog]. For the perfect groups of order less than 245760, the package
 stores |Z(P)|, |Out(P)| and the number of Aut(P)-classes of outer
 involutions (`gap/isom_in_P/perfect_db.gi`): 74 of the 1064 perfect groups
 of order 1 < n < 245760 lie in 𝒫, and 35 of these are PSL(2,p) or SL(2,p).
@@ -92,10 +94,11 @@ have perfect residuum A5 = PSL(2,5) or SL(2,5).
 
 `PerfectId(P)` returns `[n,k]` such that the perfect group `P` is isomorphic
 to `PerfectGroup(n,k)`, quickly and without isomorphism tests. It currently
-identifies every perfect group of order less than 245760, that is, all 1065
-groups of the 178 orders returned by `PerfectIdRange()`; for groups of other
-orders it returns `fail`. Extending the functionality to further orders is
-work in progress.
+identifies every perfect group of order less than 2000000, except for the ten
+orders 245760, 344064, 491520, 688128, 737280, 983040, 1290240, 1376256,
+1843200 and 1966080, that is, all 2265 groups of the 443 orders returned by
+`PerfectIdRange()`; for groups of other orders it returns `fail`. Extending
+the functionality to further orders is work in progress.
 
 * GAP must already know that `P` is perfect; call `IsPerfectGroup(P)` first.
   The option `rec(IsPerfect := true)` skips this check, and
@@ -116,7 +119,7 @@ work in progress.
 Let `G` be a perfect group of order `n` covered by the catalogue.
 
 1. **Single group.** If the library contains only one perfect group of order
-   `n` (109 of the 178 orders), the answer is `[n,1]`.
+   `n` (238 of the 443 orders), the answer is `[n,1]`.
 
 2. **Representation.** If `G` is not a permutation group, it is first
    converted with `IsomorphismPermGroup`. Permutation groups of degree more
@@ -150,19 +153,19 @@ data. The most frequently used, by number of tree nodes, are:
 
 | invariant | nodes | what it is |
 |---|---|---|
-| `class_profile` | 71 | sorted pairs (element order, class size) over all conjugacy classes |
-| `sylow2_class_centralizer_profile` | 54 | for the classes of a Sylow 2-subgroup S: element order, class size, abelian invariants of the centraliser in S |
-| `centre` | 33 | order and `IdGroup` of Z(G) |
-| `aut_sylow2` | 28 | the order of Aut(S) for a Sylow 2-subgroup S |
-| `central_quotient_class_profiles` | 24 | class profiles of G/N for the characteristic subgroups N of Z(G) |
-| `sylow2_frattini_profile` | 13 | orders and abelian invariants along the Frattini series of S |
-| `normal_subgroup_order_profile` | 12 | the orders of all normal subgroups |
-| `maximal_subgroup_abelian_profile` | 12 | order and abelian invariants of the maximal subgroups (up to conjugacy) |
-| `involution_class_sizes` | 11 | the class sizes of the involutions, computed from the classes of a Sylow 2-subgroup |
-| `sylow2_class_size_profile_orders_2_4` | 10 | the class sizes in S of the elements of order 2 and of order 4 |
+| `sylow2_class_centralizer_profile` | 109 | for the classes of a Sylow 2-subgroup S: element order, class size, abelian invariants of the centraliser in S |
+| `centre` | 98 | order and `IdGroup` of Z(G) |
+| `class_profile` | 73 | sorted pairs (element order, class size) over all conjugacy classes |
+| `sylow_odd_profile` | 66 | for every odd prime p with p² dividing \|G\|: abelian invariants and the pairs (element order, class size) of a Sylow p-subgroup |
+| `sylow2_frattini_profile` | 51 | orders and abelian invariants along the Frattini series of S |
+| `sylow2_series_profile` | 37 | orders and abelian invariants along the derived, lower central and upper central series of S |
+| `sylow2_maximal_abelian_profile` | 34 | the abelian invariants of the maximal subgroups of S |
+| `normal_subgroup_order_profile` | 34 | the orders of all normal subgroups |
+| `aut_sylow2` | 32 | the order of Aut(S) for a Sylow 2-subgroup S |
+| `involution_class_sizes` | 26 | the class sizes of the involutions, computed from the classes of a Sylow 2-subgroup |
 
-Twenty-six further invariants (36 in total) are used at most 9 times each.
-Most trees are very shallow: 33 trees have depth 1, 27 have depth 2, and the
+Thirty-six further invariants (46 in total) are used at most 24 times each.
+Most trees are very shallow: 93 trees have depth 1, 71 have depth 2, and the
 deepest (order 122880) has depth 5.
 
 **ANUPQ.** Seven nodes (the packets {1,2} of order 7200, {58,59} of order
@@ -223,8 +226,8 @@ gap/isom_in_P/nonsolviso_in_P.gd   declarations of the isomorphism tests;
 gap/isom_in_P/nonsolviso_in_P.gi   IsIsomorphicNonsolvableGroups_inP,
                                    IsomorphismNonsolvableGroups_inP
 gap/isom_in_P/perfect_db.gi        |Z(P)|, |Out(P)| and the classes of outer
-                                   involutions of the perfect groups covered
-                                   by PerfectId (nsgi_PerfectDatabase)
+                                   involutions of the perfect groups of
+                                   order < 245760 (nsgi_PerfectDatabase)
 gap/perfectid/perfectid.gd         declarations of PerfectId, PerfectIdRange,
                                    PerfectId_DatabaseTest; chapter 2 and
                                    Section 5.2 of the manual
@@ -236,7 +239,7 @@ gap/perfectid/invariants.gi        the invariants (record nsgi_Invariants)
 gap/perfectid/build.gi             maintenance: nsgi_BuildTree,
                                    nsgi_ReplaceSubtree, nsgi_WriteTree
 gap/perfectid/trees_data.g         the decision trees (one per order, about
-                                   0.8 MB)
+                                   1.4 MB)
 tst/testall.g                      quick test of the whole package
 tst/isom_in_P.tst                  tests of the isomorphism tests
 tst/perfectid.tst                  tests of PerfectId
@@ -287,7 +290,7 @@ isomorphism: the images of the generators must define a homomorphism
 (`GroupHomomorphismByImages` does not return `fail`), which must be bijective.
 
 The full test of `PerfectId` identifies a random conjugate of every catalogue
-group (about 3.2 minutes):
+group (about 4 minutes):
 
 ```gap
 gap> LoadPackage("nonsolvgrpiso");;

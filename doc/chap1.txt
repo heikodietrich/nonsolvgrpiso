@@ -13,8 +13,10 @@
   
   [31X1[131X   [33X[0;6Y[13XIdentification  of  perfect groups[113X (Chapter [14X2[114X): [2XPerfectId[102X ([14X2.3-1[114X) is a
         non-constructive identification test for perfect groups; it identifies
-        every  perfect  group  of  order  less than [22X245760[122X with a group in the
-        library of perfect groups [HP89], [Hul22].[133X
+        every  perfect  group  of  order less than [22X2000000[122X, except for the ten
+        orders  245760,  344064,  491520,  688128,  737280,  983040,  1290240,
+        1376256,  1843200  and 1966080, with a group in the library of perfect
+        groups [HP89], [Hul22].[133X
   
   [31X2[131X   [33X[0;6Y[13XNon-constructive isomorphism testing for perfect residua in 𝒫[113X (Chapter
         [14X3[114X):  [2XIsIsomorphicNonsolvableGroups_inP[102X  ([14X3.1-1[114X)  decides  whether  two
@@ -49,7 +51,7 @@
   [22Xp(p^2-1)/2[122X  and  [22Xp(p^2-1)[122X,  so they are identified by their order, for every
   prime  [22Xp>3[122X.  Moreover,  they  can  be identified constructively, that is, an
   isomorphism  to  [22XPSL(2,p)[122X  or  [22XSL(2,p)[122X  can  be  constructed, with the [5Xrecog[105X
-  package  [NS+25].  For  the perfect groups covered by [2XPerfectId[102X ([14X2.3-1[114X), the
+  package  [NS+25].  For  the  perfect  groups  of order less than 245760, the
   package stores whether they lie in 𝒫: 74 of the 1064 perfect groups of order
   [22X1<n<245760[122X lie in 𝒫, and 35 of these are isomorphic to [22XPSL(2,p)[122X or [22XSL(2,p)[122X.[133X
   

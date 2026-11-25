@@ -45,7 +45,7 @@ end);
 
 InstallGlobalFunction(PerfectIdRange, function()
   if nsgi_Cache.orders = fail then
-    nsgi_Cache.orders := Filtered([1 .. nsgi_MaxOrder], nsgi_IsCatalogueOrder);
+    nsgi_Cache.orders := Filtered(SizesPerfectGroups(), nsgi_IsCatalogueOrder);
   fi;
   return ShallowCopy(nsgi_Cache.orders);
 end);
