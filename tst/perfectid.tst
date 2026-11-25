@@ -1,11 +1,14 @@
 gap> START_TEST("perfectid.tst");
 gap> orders := PerfectIdRange();;
 gap> Length(orders);
-178
+443
 gap> Sum(orders, NrPerfectGroups);
-1065
-gap> orders = Filtered([1..245759], n -> NrPerfectGroups(n) > 0);
+2265
+gap> orders = Filtered(SizesPerfectGroups(), n -> n < 245760 or NrPerfectGroups(n) <= 50);
 true
+gap> Filtered(SizesPerfectGroups(), n -> not n in orders);
+[ 245760, 344064, 491520, 688128, 737280, 983040, 1290240, 1376256, 1843200, 
+  1966080 ]
 
 # PerfectId needs to know that the group is perfect
 gap> G := Group(GeneratorsOfGroup(PerfectGroup(7680, 3)));;
@@ -48,6 +51,16 @@ gap> ForAll([[960,1], [960,2], [15360,4], [30720,20], [43008,11], [86016,40],
 true
 gap> ForAll([1..NrPerfectGroups(21504)], k -> PerfectId(Conj(21504, k)) = [21504, k]);
 true
+
+# orders above 245760
+gap> ForAll([[262080,1], [262080,2], [311040,7], [787320,9], [787320,10],
+>            [1105920,33], [1105920,47]], x -> PerfectId(Conj(x[1], x[2])) = x);
+true
+gap> ForAll([1..4], k -> PerfectId(Conj(1788864, k)) = [1788864, k]);
+true
+gap> G := Group(GeneratorsOfGroup(PerfectGroup(1980000, 1)));;
+gap> PerfectId(G, rec(IsPerfect := true, return_record := true)).stages;
+[  ]
 
 # the package defines no other global names starting with PerfectId
 # (PerfectIdentification is GAP's attribute)

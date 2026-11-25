@@ -120,9 +120,9 @@ BindGlobal("nsgi_WriteTrees", function(trees)
   trees := SortedList(trees, function(a, b) return a.order < b.order; end);
   file := nsgi_TreeFile();
   PrintTo(file,
-    "# PerfectId decision trees, one for every order n < ", nsgi_MaxOrder + 1,
-    " with more than one\n# perfect group.  See gap/perfectid/trees.gi for the ",
-    "format.\n",
+    "# PerfectId decision trees, one for every order n in PerfectIdRange()\n",
+    "# with more than one perfect group.\n",
+    "# See gap/perfectid/trees.gi for the format.\n",
     "return [\n");
   for t in trees do
     AppendTo(file, "\n# order ", t.order, "\n", t, ",\n");

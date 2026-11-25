@@ -21,7 +21,9 @@
 #!   <M>P</M> is isomorphic to <C>PerfectGroup(n,k)</C>. It evaluates an adaptive chain
 #!   of invariants instead of constructing an explicit isomorphism.
 #!   <Ref Func="PerfectIdRange"/> lists the covered orders: currently all
-#!   orders below 245760 are covered (178 orders and 1065 groups). New orders
+#!   orders below 2000000 are covered, except for the ten orders 245760,
+#!   344064, 491520, 688128, 737280, 983040, 1290240, 1376256, 1843200 and
+#!   1966080 (443 orders and 2265 groups). New orders
 #!   will be added in the future.
 #!   <P/>
 #!   To obtain stable statistics, here are median timings on the whole perfect
@@ -81,7 +83,7 @@
 #!   groups of order <M>n</M> in the library.
 #!   <List>
 #!   <Item>
-#!     If <M>N=1</M> (this holds for 109 of the 178 orders), the answer is
+#!     If <M>N=1</M> (this holds for 238 of the 443 orders), the answer is
 #!     <C>[n,1]</C>; no invariant needs to be computed.
 #!   </Item>
 #!   <Item>
@@ -117,7 +119,7 @@
 #!   quotients by characteristic central subgroups, the order of
 #!   <M>[Soc(P),P]</M>, and several invariants of a Sylow <M>2</M>-subgroup
 #!   <M>S</M>, such as its conjugacy classes with their centralisers, its
-#!   Frattini series, and <M>|Aut(S)|</M>.  Altogether 36 invariants are
+#!   Frattini series, and <M>|Aut(S)|</M>.  Altogether 46 invariants are
 #!   used.  The trees are
 #!   cost-sensitive: at each node the invariant was chosen to keep the expected
 #!   runtime low, so that expensive invariants are only evaluated for small
@@ -257,18 +259,20 @@ DeclareGlobalFunction("PerfectId");
 #! @Description
 #!   Returns the list of orders <M>n</M> for which <Ref Func="PerfectId"/>
 #!   identifies every perfect group of order <M>n</M>.  At the moment, these
-#!   are all orders <M>n &lt; 245760</M> for which the library of perfect
-#!   groups contains a group of order <M>n</M>.
+#!   are all orders <M>n &lt; 2000000</M> for which the library of perfect
+#!   groups contains a group of order <M>n</M>, except for the ten orders
+#!   245760, 344064, 491520, 688128, 737280, 983040, 1290240, 1376256,
+#!   1843200 and 1966080.
 DeclareGlobalFunction("PerfectIdRange");
 
 #! @BeginExampleSession
 #! gap> orders := PerfectIdRange();;
 #! gap> Length(orders);
-#! 178
+#! 443
 #! gap> orders{[1..10]};
 #! [ 1, 60, 120, 168, 336, 360, 504, 660, 720, 960 ]
 #! gap> Sum(orders, NrPerfectGroups);
-#! 1065
+#! 2265
 #! gap> Maximum(List(orders, NrPerfectGroups));
 #! 258
 #! gap> Filtered(orders, n -> NrPerfectGroups(n) >= 50);
@@ -320,7 +324,7 @@ DeclareGlobalFunction("PerfectIdRange");
 #!   identification.  At the end, the function prints the number of wrong
 #!   identifications, the average runtime per group, and the 30 slowest
 #!   groups with their (wall-clock) runtimes.  On a desktop computer, the
-#!   full test takes about 3.2 minutes.
+#!   full test takes about 4 minutes.
 DeclareGlobalFunction("PerfectId_DatabaseTest");
 
 #!   For example, for the orders 960, 7680 and 15360:

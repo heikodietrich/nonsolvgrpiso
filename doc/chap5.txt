@@ -73,7 +73,7 @@
   identification.  At  the  end,  the  function  prints  the  number  of wrong
   identifications,  the  average  runtime per group, and the 30 slowest groups
   with their (wall-clock) runtimes. On a desktop computer, the full test takes
-  about 3.2 minutes.[133X
+  about 4 minutes.[133X
   
   [33X[0;0YFor example, for the orders 960, 7680 and 15360:[133X
   

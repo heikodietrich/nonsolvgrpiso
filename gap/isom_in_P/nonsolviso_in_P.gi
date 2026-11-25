@@ -285,8 +285,10 @@ end );
 ##           \mathcal{P}
 ##  comment: the comments "line k" refer to Algorithm 1.
 ##           If a perfect residuum cannot
-##           be identified (Section 4), then lines 5 and 6 are decided with
-##           IsomorphismGroups and AutomorphismGroup (slow fallback branch)
+##           be identified (Section 4), or is identified but has no entry in
+##           nsgi_PerfectDatabase and is not PSL(2,p) or SL(2,p), then lines
+##           5 and 6 are decided with IsomorphismGroups and AutomorphismGroup
+##           (slow fallback branch)
 ##
 InstallGlobalFunction( IsomorphismNonsolvableGroups_inP, function( G1, G2 )
     local perm, G, P, id, e, A, nice, inn, o, C, Zp, k, F, sigma, pi, x, y, z, h, r, m,
@@ -306,6 +308,14 @@ InstallGlobalFunction( IsomorphismNonsolvableGroups_inP, function( G1, G2 )
     # lines 3 and 4
     id := List( P, nsgi_IdPerfect );
     pi := fail;
+    # an identified residuum without database entry (perfect_db.gi covers
+    # the orders below 245760) that is not PSL(2,p) or SL(2,p) is treated
+    # like a residuum that cannot be identified
+    if not fail in id and id[1] = id[2] and
+       First( nsgi_PerfectDatabase, d -> d{ [ 1, 2 ] } = id[1] ) = fail and
+       nsgi_SL2Prime( id[1][1] ) = fail then
+        id := [ fail, fail ];
+    fi;
     if fail in id then
         Display( "warning: fallback branch, likely to be slow" );
 

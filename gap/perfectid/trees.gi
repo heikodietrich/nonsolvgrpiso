@@ -6,7 +6,9 @@
 ##
 ##  The file gap/perfectid/trees_data.g contains, for every order n with
 ##  NrPerfectGroups(n) > 1 in the catalogue, a decision tree for the groups
-##  PerfectGroup(n,k).
+##  PerfectGroup(n,k).  The catalogue consists of all orders n < 2*10^6 (the
+##  range of the library of perfect groups) with NrPerfectGroups(n) = 1, and
+##  all orders with a tree in this file.
 ##  The file is a GAP function body "return [ ... ];", read with
 ##  ReadAsFunction when a tree is needed for the first time.  The list
 ##  contains one record per order, with the components
@@ -37,8 +39,9 @@
 ##
 #############################################################################
 
-##  The largest order covered by the catalogue.
-BindGlobal("nsgi_MaxOrder", 245759);
+##  An upper bound for the orders covered by the catalogue: the library of
+##  perfect groups contains all perfect groups of order less than 2*10^6.
+BindGlobal("nsgi_MaxOrder", 1999999);
 
 ##  Session cache: the trees (fail until gap/perfectid/trees_data.g has been
 ##  read) and the list of catalogue orders.

@@ -30,7 +30,9 @@
 #!     (Chapter <Ref Chap="Chapter_perfectid"/>):
 #!     <Ref Func="PerfectId"/> is a non-constructive identification test
 #!     for perfect groups; it identifies every perfect group of order less
-#!     than <M>245760</M> with a group in the library of perfect groups
+#!     than <M>2000000</M>, except for the ten orders 245760, 344064,
+#!     491520, 688128, 737280, 983040, 1290240, 1376256, 1843200 and
+#!     1966080, with a group in the library of perfect groups
 #!     <Cite Key="HP89"/>, <Cite Key="Hul22"/>.
 #!   </Item>
 #!   <Item>
@@ -78,8 +80,8 @@
 #!   order, for every prime <M>p&gt;3</M>.  Moreover, they can be identified
 #!   constructively, that is, an isomorphism to <M>PSL(2,p)</M> or
 #!   <M>SL(2,p)</M> can be constructed, with the <Package>recog</Package>
-#!   package <Cite Key="recog"/>.  For the perfect groups covered by
-#!   <Ref Func="PerfectId"/>, the package stores whether they lie in
+#!   package <Cite Key="recog"/>.  For the perfect groups of order less
+#!   than 245760, the package stores whether they lie in
 #!   &calP;: 74 of the 1064 perfect groups of order <M>1&lt;n&lt;245760</M>
 #!   lie in &calP;, and 35 of these are isomorphic to <M>PSL(2,p)</M> or
 #!   <M>SL(2,p)</M>.

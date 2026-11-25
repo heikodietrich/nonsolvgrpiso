@@ -118,6 +118,31 @@ BindGlobal("nsgi_MaxSubSylow2OrderClassCounts", function(G, m, ab)
           Order(Representative(c))))));
 end);
 
+##  NormalSubgroups(G) and Socle(G), computed without precomputed data: for
+##  groups with a non-abelian simple section, GAP otherwise uses the table of
+##  marks library and, via IsomorphismGroups, the AtlasRep package, whose
+##  first use in a GAP session takes some time (see nsgi_Invariant).  Without
+##  these data, the computations are as fast for the groups covered by
+##  PerfectId.  (This is not done for maximal subgroups:
+##  MaximalSubgroupClassReps fails for some groups of order 122880 with the
+##  option NoPrecomputedData.)
+BindGlobal("nsgi_NormalSubgroups", G -> NormalSubgroups(G : NoPrecomputedData));
+BindGlobal("nsgi_Socle", G -> Socle(G : NoPrecomputedData));
+
+##  The multiset of pairs [element order, class size] of the conjugacy
+##  classes of a pc group S.
+BindGlobal("nsgi_PcClassProfile", S ->
+  Collected(List(ConjugacyClasses(S), c ->
+    [Order(Representative(c)), Size(c)])));
+
+##  The odd primes p with p^2 dividing |G|, each with a Sylow p-subgroup of
+##  G as a pc group: a list of pairs [p, S].
+BindGlobal("nsgi_OddSylowsPc", function(G)
+  return List(Filtered(Set(Factors(Size(G))), p ->
+                p > 2 and Size(G) mod p^2 = 0),
+              p -> [p, Image(IsomorphismPcGroup(SylowSubgroup(G, p)))]);
+end);
+
 
 #############################################################################
 ##
@@ -252,7 +277,7 @@ end;
 ##  G containing u ].
 nsgi_Invariants.involution_normal_membership := function(G)
   local ns;
-  ns := NormalSubgroups(G);
+  ns := nsgi_NormalSubgroups(G);
   return Collected(List(nsgi_InvolutionClasses(G), c ->
     [Size(c), Number(ns, N -> Representative(c) in N)]));
 end;
@@ -295,16 +320,16 @@ nsgi_Invariants.maxsub_sylow2_order_counts_122880_184_185 := G ->
 
 ##  For the abelian normal subgroups N: [ |N|, abelian invariants of N ].
 nsgi_Invariants.normal_abelian_subgroup_profile := G ->
-  Collected(List(Filtered(NormalSubgroups(G), IsAbelian), N ->
+  Collected(List(Filtered(nsgi_NormalSubgroups(G), IsAbelian), N ->
     [Size(N), AbelianInvariants(N)]));
 
 ##  The orders of all normal subgroups.
 nsgi_Invariants.normal_subgroup_order_profile := G ->
-  Collected(List(NormalSubgroups(G), Size));
+  Collected(List(nsgi_NormalSubgroups(G), Size));
 
 ##  For the normal subgroups N of order 16: the number of classes of G/N.
 nsgi_Invariants.normal_order16_quotient_classes := G ->
-  Collected(List(Filtered(NormalSubgroups(G), N -> Size(N) = 16), N ->
+  Collected(List(Filtered(nsgi_NormalSubgroups(G), N -> Size(N) = 16), N ->
     NrConjugacyClasses(FactorGroup(G, N))));
 
 ##  IdGroup of the normaliser of a Sylow 5-subgroup.
@@ -349,7 +374,7 @@ end;
 
 ##  |[Soc(G), G]|.
 nsgi_Invariants.socle_commutator := G ->
-  Size(CommutatorSubgroup(Socle(G), G));
+  Size(CommutatorSubgroup(nsgi_Socle(G), G));
 
 ##  The number of characteristic subgroups of a Sylow 2-subgroup.
 nsgi_Invariants.sylow2_characteristic_subgroup_count := G ->
@@ -508,13 +533,174 @@ end;
 
 #############################################################################
 ##
+##  Invariants added for the orders 245760 < n < 2*10^6
+##
+
+##  For every odd prime p with p^2 | |G|: [ p, abelian invariants of a Sylow
+##  p-subgroup S, the multiset of pairs (element order, class size) of S ].
+nsgi_Invariants.sylow_odd_profile := G ->
+  List(nsgi_OddSylowsPc(G), x ->
+    [x[1], AbelianInvariants(x[2]), nsgi_PcClassProfile(x[2])]);
+
+##  For every odd prime p with p^2 | |G|: for the conjugacy classes x^S of a
+##  Sylow p-subgroup S, the multiset of [ |x|, |x^S|, abelian invariants of
+##  C_S(x) ].
+nsgi_Invariants.sylow_odd_class_centralizer_profile := G ->
+  List(nsgi_OddSylowsPc(G), x ->
+    [x[1], Collected(List(ConjugacyClasses(x[2]), c ->
+      [Order(Representative(c)), Size(c),
+       AbelianInvariants(Centralizer(c))]))]);
+
+##  For every odd prime p with p^2 | |G|: [ p, |Aut(S)| ] for a Sylow
+##  p-subgroup S (computed with autpgrp on a fresh pc presentation).
+nsgi_Invariants.aut_sylow_odd := G ->
+  List(nsgi_OddSylowsPc(G), x ->
+    [x[1], Size(AutomorphismGroup(
+             PcGroupCode(CodePcGroup(x[2]), Size(x[2]))))]);
+
+##  [ |Rad(G)|, the multiset of the orders of the chief factors of G ].  The
+##  chief factors are determined by G up to G-isomorphism (Jordan-Hoelder),
+##  but the orders of the terms of a chief series are not.
+nsgi_Invariants.chief_factor_profile := function(G)
+  local s;
+  s := List(ChiefSeries(G), Size);
+  return [Size(RadicalGroup(G)),
+          Collected(List([1 .. Length(s) - 1], i -> s[i] / s[i + 1]))];
+end;
+
+##  For the Fitting subgroup F: [ |F|, abelian invariants of F and of Z(F),
+##  the multiset of pairs (element order, class size) of F ], or [1] if
+##  F = 1.
+nsgi_Invariants.fitting_profile := function(G)
+  local F;
+  F := FittingSubgroup(G);
+  if Size(F) = 1 then
+    return [1];
+  fi;
+  F := Image(IsomorphismPcGroup(F));
+  return [Size(F), AbelianInvariants(F), AbelianInvariants(Centre(F)),
+          nsgi_PcClassProfile(F)];
+end;
+
+##  The orders and abelian invariants of the terms of the derived series,
+##  the lower central series and the upper central series of a Sylow
+##  2-subgroup.
+nsgi_Invariants.sylow2_series_profile := function(G)
+  local S;
+  S := nsgi_Sylow2Pc(G);
+  return List([DerivedSeriesOfGroup(S), LowerCentralSeriesOfGroup(S),
+               UpperCentralSeriesOfGroup(S)], l ->
+    List(l, H -> [Size(H), AbelianInvariants(H)]));
+end;
+
+##  [ |N|, abelian invariants of N ] for the normaliser N of a Sylow
+##  2-subgroup.
+nsgi_Invariants.sylow2_normalizer := function(G)
+  local N;
+  N := Normalizer(G, SylowSubgroup(G, 2));
+  return [Size(N), AbelianInvariants(N)];
+end;
+
+##  For every prime p and e in [p, p^2] with e | |G|: [ e, the class sizes of
+##  the elements of order e ] (computed from a Sylow p-subgroup, see
+##  nsgi_SylowPrimePowerClassSizes).
+nsgi_Invariants.pelement_class_sizes := function(G)
+  local ans, p, e;
+  ans := [];
+  for p in Set(Factors(Size(G))) do
+    for e in [p, p^2] do
+      if Size(G) mod e = 0 then
+        Add(ans, [e, nsgi_SylowPrimePowerClassSizes(G, p, e)]);
+      fi;
+    od;
+  od;
+  return ans;
+end;
+
+##  For the abelian normal subgroups N > 1: the multiset of [ |N|, abelian
+##  invariants of N, class profile of G/N ].
+nsgi_Invariants.abelian_normal_quotient_profiles := G ->
+  Collected(List(Filtered(nsgi_NormalSubgroups(G), N ->
+                   IsAbelian(N) and Size(N) > 1), N ->
+    [Size(N), AbelianInvariants(N), nsgi_ClassProfile(FactorGroup(G, N))]));
+
+##  Only used to separate the groups {1,3} and {2,4} of order
+##  1788864 = |(11^3 x 2^3).L3(2)|, which have the same values for all other
+##  invariants in this file, except irr_tensor_square_profile (10-20 s).
+##  For these groups, E = O_2(G) has order 8, N = O_11(G) has order 11^3,
+##  E and N commute, and an element x of order 7 acts irreducibly on both.
+##  The map y -> y^x y^(x^2) y^(x^4) is then multiplication by a scalar
+##  c_E in {0,1} on E and by a scalar c_N in {4,6} on N (the images of
+##  (-1+Sqrt(-7))/2 modulo prime ideals above 2 and 11).  Replacing x by x^-1
+##  replaces (c_E, c_N) by (1 - c_E, -1 - c_N), and x^2, x^4 give the same
+##  scalars as x.  Hence the value c_N if c_E = 0, and -1 - c_N mod 11
+##  otherwise, does not depend on the choice of x and is an isomorphism
+##  invariant.  Returns fail if these assumptions do not hold.
+nsgi_Invariants.order7_scalars_1788864 := function(G)
+  local E, N, x, scalar, cE, cN;
+  E := PCore(G, 2);
+  N := PCore(G, 11);
+  if Size(E) <> 8 or Size(N) <> 11^3 or Size(G) mod 49 = 0 then
+    return fail;
+  fi;
+  x := First(GeneratorsOfGroup(SylowSubgroup(G, 7)), g -> Order(g) = 7);
+  # the scalar c in [0 .. p-1] with y^x y^(x^2) y^(x^4) = y^c for all
+  # generators y of the elementary abelian p-group A, or fail
+  scalar := function(A, p)
+    local cs, y, z;
+    cs := [];
+    for y in GeneratorsOfGroup(A) do
+      if not IsOne(y) then
+        z := y^x * y^(x^2) * y^(x^4);
+        AddSet(cs, First([0 .. p - 1], c -> y^c = z));
+      fi;
+    od;
+    if Length(cs) <> 1 or cs[1] = fail then
+      return fail;
+    fi;
+    return cs[1];
+  end;
+  cE := scalar(E, 2);
+  cN := scalar(N, 11);
+  if cE = fail or cN = fail then
+    return fail;
+  fi;
+  if cE = 1 then
+    cN := (-1 - cN) mod 11;
+  fi;
+  return cN;
+end;
+
+
+#############################################################################
+##
 ##  nsgi_Invariant( <G>, <name> )
 ##
 ##  Evaluate the invariant called <name> on <G>.
 ##
+##  The computation of maximal subgroups can call IsomorphismGroups for a
+##  simple section, which asks the AtlasRep package for a program that finds
+##  standard generators.  If AtlasRep may access remote files (user
+##  preference AtlasRepAccessRemoteFiles), it then tries to download this
+##  program, which can take seconds (or longer without a network) and does
+##  not change the result.  Hence remote access is switched off while the
+##  invariant is evaluated.
+##
 BindGlobal("nsgi_Invariant", function(G, name)
+  local remote, value;
   if not IsBound(nsgi_Invariants.(name)) then
     Error("PerfectId: unknown invariant \"", name, "\"");
   fi;
-  return nsgi_Invariants.(name)(G);
+  remote := false;
+  if IsPackageLoaded("atlasrep") then
+    remote := UserPreference("AtlasRep", "AtlasRepAccessRemoteFiles");
+  fi;
+  if remote = true then
+    SetUserPreference("AtlasRep", "AtlasRepAccessRemoteFiles", false);
+  fi;
+  value := nsgi_Invariants.(name)(G);
+  if remote = true then
+    SetUserPreference("AtlasRep", "AtlasRepAccessRemoteFiles", true);
+  fi;
+  return value;
 end);
