@@ -13,9 +13,9 @@
   the  input  group  [22XP[122X  is  isomorphic  to  [10XPerfectGroup(n,k)[110X. It evaluates an
   adaptive   chain   of   invariants   instead  of  constructing  an  explicit
   isomorphism.  [2XPerfectIdRange[102X ([14X2.3-2[114X) lists the covered orders: currently all
-  orders  below 2000000 are covered, except for the ten orders 245760, 344064,
-  491520,  688128,  737280, 983040, 1290240, 1376256, 1843200 and 1966080 (443
-  orders and 2265 groups). New orders will be added in the future.[133X
+  orders  below  2000000  are  covered,  except  for  the seven orders 245760,
+  344064,  491520,  688128,  983040,  1376256 and 1966080 (446 orders and 2520
+  groups). New orders will be added in the future.[133X
   
   [33X[0;0YTo  obtain  stable  statistics, here are median timings on the whole perfect
   group catalogue (on a laptop with a 2 GHz CPU, 2 GB of RAM) :[133X
@@ -61,7 +61,7 @@
   [33X[0;0YLet  [22XP[122X be a perfect group of order [22Xn[122X in [2XPerfectIdRange[102X ([14X2.3-2[114X), and let [22XN[122X be
   the number of perfect groups of order [22Xn[122X in the library.[133X
   
-  [30X    [33X[0;6YIf [22XN=1[122X (this holds for 238 of the 443 orders), the answer is [10X[n,1][110X; no
+  [30X    [33X[0;6YIf [22XN=1[122X (this holds for 238 of the 446 orders), the answer is [10X[n,1][110X; no
         invariant needs to be computed.[133X
   
   [30X    [33X[0;6YOtherwise  the  package contains a decision tree for order [22Xn[122X, computed
@@ -228,21 +228,21 @@
   [33X[0;0YReturns  the  list  of orders [22Xn[122X for which [2XPerfectId[102X ([14X2.3-1[114X) identifies every
   perfect  group  of  order [22Xn[122X. At the moment, these are all orders [22Xn < 2000000[122X
   for  which the library of perfect groups contains a group of order [22Xn[122X, except
-  for  the ten orders 245760, 344064, 491520, 688128, 737280, 983040, 1290240,
-  1376256, 1843200 and 1966080.[133X
+  for  the  seven  orders  245760, 344064, 491520, 688128, 983040, 1376256 and
+  1966080.[133X
   
   [4X[32X  Example  [32X[104X
     [4X[25Xgap>[125X [27Xorders := PerfectIdRange();;[127X[104X
     [4X[25Xgap>[125X [27XLength(orders);[127X[104X
-    [4X[28X443[128X[104X
+    [4X[28X446[128X[104X
     [4X[25Xgap>[125X [27Xorders{[1..10]};[127X[104X
     [4X[28X[ 1, 60, 120, 168, 336, 360, 504, 660, 720, 960 ][128X[104X
     [4X[25Xgap>[125X [27XSum(orders, NrPerfectGroups);[127X[104X
-    [4X[28X2265[128X[104X
+    [4X[28X2520[128X[104X
     [4X[25Xgap>[125X [27XMaximum(List(orders, NrPerfectGroups));[127X[104X
     [4X[28X258[128X[104X
     [4X[25Xgap>[125X [27XFiltered(orders, n -> NrPerfectGroups(n) >= 50);[127X[104X
-    [4X[28X[ 61440, 86016, 122880, 172032 ][128X[104X
+    [4X[28X[ 61440, 86016, 122880, 172032, 737280, 1290240, 1843200 ][128X[104X
   [4X[32X[104X
   
   

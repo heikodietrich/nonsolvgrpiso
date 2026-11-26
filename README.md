@@ -13,10 +13,9 @@ package includes:
 
 1. **Identification of perfect groups:** `PerfectId` is a non-constructive
    identification test for perfect groups; it identifies every perfect group
-   of order less than 2000000, except for the ten orders 245760, 344064,
-   491520, 688128, 737280, 983040, 1290240, 1376256, 1843200 and 1966080,
-   with a group in GAP's library of perfect groups
-   [HP89, Hul22]. The average identification time is 100 ms.
+   of order less than 2000000, except for the seven orders 245760, 344064,
+   491520, 688128, 983040, 1376256 and 1966080, with a group in GAP's library
+   of perfect groups [HP89, Hul22]. The average identification time is 100 ms.
 2. **Non-constructive isomorphism testing for perfect residua in 𝒫:**
    `IsIsomorphicNonsolvableGroups_inP` decides whether two non-solvable groups
    whose perfect residua lie in 𝒫 are isomorphic. This requires that the
@@ -37,7 +36,7 @@ The final code has been improved, streamlined, and tested with Claude Pro.
 |---|---|
 | **`IsIsomorphicNonsolvableGroups_inP(G1, G2)`** | `true` or `false` if the non-solvable groups `G1` and `G2` are isomorphic or not, without constructing an isomorphism; `fail` (unsupported) if a perfect residuum cannot be identified or does not lie in the class 𝒫 |
 | **`IsomorphismNonsolvableGroups_inP(G1, G2)`** | an isomorphism `G1 -> G2`, or `false` if the groups are not isomorphic; `fail` (unsupported) if a perfect residuum does not lie in 𝒫. Fast if the perfect residua are PSL(2,p) or SL(2,p), slower otherwise |
-| **`PerfectId(P)`** | `[n,k]` such that the perfect group `P` is isomorphic to `PerfectGroup(n,k)`, for all orders `n < 2000000` except ten orders (see below), or `fail` |
+| **`PerfectId(P)`** | `[n,k]` such that the perfect group `P` is isomorphic to `PerfectGroup(n,k)`, for all orders `n < 2000000` except seven orders (see below), or `fail` |
 
 ```gap
 gap> LoadPackage("nonsolvgrpiso");;
@@ -83,10 +82,10 @@ Herzog [Her69], they are the only perfect groups of their orders
 p(p²−1)/2 and p(p²−1), so they are identified by their order, for every prime
 p > 3. Moreover, they can be identified constructively, that is, an
 isomorphism to PSL(2,p) or SL(2,p) can be constructed, with the recog
-package [recog]. For the perfect groups of order less than 245760, the package
-stores |Z(P)|, |Out(P)| and the number of Aut(P)-classes of outer
-involutions (`gap/isom_in_P/perfect_db.gi`): 74 of the 1064 perfect groups
-of order 1 < n < 245760 lie in 𝒫, and 35 of these are PSL(2,p) or SL(2,p).
+package [recog]. For the perfect groups of order 1 < n in `PerfectIdRange()`,
+the package stores |Z(P)|, |Out(P)| and the number of Aut(P)-classes of outer
+involutions (`gap/isom_in_P/perfect_db.gi`): 129 of these 2519 groups lie
+in 𝒫, and 63 of these are PSL(2,p) or SL(2,p).
 More than 97% of the non-solvable groups of order 60·2^k for k = 4, ..., 9
 have perfect residuum A5 = PSL(2,5) or SL(2,5).
 
@@ -94,11 +93,11 @@ have perfect residuum A5 = PSL(2,5) or SL(2,5).
 
 `PerfectId(P)` returns `[n,k]` such that the perfect group `P` is isomorphic
 to `PerfectGroup(n,k)`, quickly and without isomorphism tests. It currently
-identifies every perfect group of order less than 2000000, except for the ten
-orders 245760, 344064, 491520, 688128, 737280, 983040, 1290240, 1376256,
-1843200 and 1966080, that is, all 2265 groups of the 443 orders returned by
-`PerfectIdRange()`; for groups of other orders it returns `fail`. Extending
-the functionality to further orders is work in progress.
+identifies every perfect group of order less than 2000000, except for the seven
+orders 245760, 344064, 491520, 688128, 983040, 1376256 and 1966080, that is,
+all 2520 groups of the 446 orders returned by `PerfectIdRange()`; for groups
+of other orders it returns `fail`. Extending the functionality to further
+orders is work in progress.
 
 * GAP must already know that `P` is perfect; call `IsPerfectGroup(P)` first.
   The option `rec(IsPerfect := true)` skips this check, and
@@ -119,7 +118,7 @@ the functionality to further orders is work in progress.
 Let `G` be a perfect group of order `n` covered by the catalogue.
 
 1. **Single group.** If the library contains only one perfect group of order
-   `n` (238 of the 443 orders), the answer is `[n,1]`.
+   `n` (238 of the 446 orders), the answer is `[n,1]`.
 
 2. **Representation.** If `G` is not a permutation group, it is first
    converted with `IsomorphismPermGroup`. Permutation groups of degree more
@@ -227,7 +226,8 @@ gap/isom_in_P/nonsolviso_in_P.gi   IsIsomorphicNonsolvableGroups_inP,
                                    IsomorphismNonsolvableGroups_inP
 gap/isom_in_P/perfect_db.gi        |Z(P)|, |Out(P)| and the classes of outer
                                    involutions of the perfect groups of
-                                   order < 245760 (nsgi_PerfectDatabase)
+                                   order in PerfectIdRange()
+                                   (nsgi_PerfectDatabase)
 gap/perfectid/perfectid.gd         declarations of PerfectId, PerfectIdRange,
                                    PerfectId_DatabaseTest; chapter 2 and
                                    Section 5.2 of the manual

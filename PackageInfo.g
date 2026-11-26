@@ -46,7 +46,7 @@ AbstractHTML   :=
   "Constructive and non-constructive isomorphism tests for finite \
 non-solvable groups whose perfect residuum lies in a class of perfect groups \
 that contains PSL(2,p) and SL(2,p), and the identification of perfect groups \
-of order less than 2000000 (except for ten orders) in the library of perfect \
+of order less than 2000000 (except for seven orders) in the library of perfect \
 groups.",
 
 PackageDoc := rec(

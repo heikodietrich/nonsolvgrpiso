@@ -1,14 +1,13 @@
 gap> START_TEST("perfectid.tst");
 gap> orders := PerfectIdRange();;
 gap> Length(orders);
-443
+446
 gap> Sum(orders, NrPerfectGroups);
-2265
-gap> orders = Filtered(SizesPerfectGroups(), n -> n < 245760 or NrPerfectGroups(n) <= 50);
+2520
+gap> orders = Filtered(SizesPerfectGroups(), n -> n < 245760 or NrPerfectGroups(n) <= 50 or n in [737280, 1290240, 1843200]);
 true
 gap> Filtered(SizesPerfectGroups(), n -> not n in orders);
-[ 245760, 344064, 491520, 688128, 737280, 983040, 1290240, 1376256, 1843200, 
-  1966080 ]
+[ 245760, 344064, 491520, 688128, 983040, 1376256, 1966080 ]
 
 # PerfectId needs to know that the group is perfect
 gap> G := Group(GeneratorsOfGroup(PerfectGroup(7680, 3)));;

@@ -101,8 +101,10 @@ gap> M := DirectProduct( MathieuGroup( 23 ), CyclicGroup( IsPermGroup, 2 ) );;
 gap> Check( M, Relabel( M ) );
 warning: fallback branch, likely to be slow
 [ fail, true ]
+
+# P = A10 (order 1814400) is identified and, by the database, does not lie
+# in \mathcal{P}; no fallback branch is needed
 gap> Check( SymmetricGroup( 10 ), Relabel( SymmetricGroup( 10 ) ) );
-warning: fallback branch, likely to be slow
 [ fail, fail ]
 gap> A := DirectProduct( PSp(6,3), CyclicGroup( IsPermGroup, 2 ) );;
 gap> B := Image( IsomorphismPermGroup( Omega(7,3) ) );;
@@ -119,4 +121,25 @@ gap> IsIsomorphicNonsolvableGroups_inP( SymmetricGroup( 4 ), SymmetricGroup( 4 )
 Error, IsIsomorphicNonsolvableGroups_inP: the groups must be non-solvable
 gap> IsomorphismNonsolvableGroups_inP( SymmetricGroup( 4 ), SymmetricGroup( 4 ) );
 Error, IsomorphismNonsolvableGroups_inP: the groups must be non-solvable
+
+# the database has exactly one entry for every group in PerfectIdRange()
+gap> List( nsgi_PerfectDatabase, e -> e{ [ 1, 2 ] } ) =
+>    Concatenation( List( Filtered( PerfectIdRange(), n -> n > 1 ),
+>                         n -> List( [ 1 .. NrPerfectGroups( n ) ], k -> [ n, k ] ) ) );
+true
+gap> IsSSortedList( nsgi_PerfectDatabase );
+true
+
+# residua of order at least 245760 are supported via the database
+gap> P := Group( GeneratorsOfGroup( PerfectGroup( 322560, 4 ) ) );;
+gap> nsgi_IdInClassP( [ 322560, 4 ] );
+true
+gap> G1 := DirectProduct( P, CyclicGroup( IsPermGroup, 2 ) );;
+gap> G2 := G1^Random( SymmetricGroup( LargestMovedPoint( G1 ) ) );;
+gap> IsIsomorphicNonsolvableGroups_inP( G1, G2 );
+true
+gap> IsIso( G1, G2, IsomorphismNonsolvableGroups_inP( G1, G2 ) );
+true
+gap> nsgi_IdInClassP( [ 1290240, 33 ] );
+false
 gap> STOP_TEST("isom_in_P.tst");

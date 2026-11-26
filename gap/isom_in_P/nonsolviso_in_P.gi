@@ -72,6 +72,43 @@ end );
 
 
 #############################################################################
+##  input:   [n, k] as returned by nsgi_IdPerfect
+##  output:  the entry [n, k, |Z(P)|, |Out(P)|, nr] of nsgi_PerfectDatabase
+##           for P = PerfectGroup(n, k), or fail if there is none
+##  comment: the database is sorted, so binary search is used
+##
+BindGlobal( "nsgi_PerfectDbEntry", function( id )
+    local i;
+    i := PositionSorted( nsgi_PerfectDatabase, id );
+    if i <= Length( nsgi_PerfectDatabase ) and
+       nsgi_PerfectDatabase[i]{ [ 1, 2 ] } = id then
+        return nsgi_PerfectDatabase[i];
+    fi;
+    return fail;
+end );
+
+
+#############################################################################
+##  input:   [n, k] as returned by nsgi_IdPerfect
+##  output:  true if PerfectGroup(n, k) lies in \mathcal{P}, false if not,
+##           and fail if this is not known (no database entry, and not
+##           PSL(2,p) or SL(2,p))
+##  comment: Def 3.1 with the database entry [n, k, |Z(P)|, |Out(P)|, nr],
+##           where nr is the number of Aut(P)-classes of outer involutions
+##
+BindGlobal( "nsgi_IdInClassP", function( id )
+    local e;
+    e := nsgi_PerfectDbEntry( id );
+    if e <> fail then
+        return e[3] <= 2 and ( e[4] = 1 or ( e[4] = 2 and e[5] = 1 ) );
+    elif nsgi_SL2Prime( id[1] ) <> fail then
+        return true;
+    fi;
+    return fail;
+end );
+
+
+#############################################################################
 ##  input:   a group G with perfect residuum P in \mathcal{P}, C = C_G(P)
 ##           and Zp = Z(P)
 ##  output:  the supplement flag (S, C, Zp) of G as rec( S, C, Z, iso, x ),
@@ -190,7 +227,7 @@ end );
 ##  comment: the comments "line k" refer to Algorithm 1
 ##
 InstallGlobalFunction( IsIsomorphicNonsolvableGroups_inP, function( G1, G2 )
-    local G, P, id, e, C, Zp, k, F;
+    local G, P, id, C, Zp, k, F;
     if IsSolvableGroup( G1 ) or IsSolvableGroup( G2 ) then
         Error( "IsIsomorphicNonsolvableGroups_inP: the groups must be non-solvable" );
     fi;
@@ -209,14 +246,9 @@ InstallGlobalFunction( IsIsomorphicNonsolvableGroups_inP, function( G1, G2 )
     # line 5
     if id[1] <> id[2] then return false; fi;
 
-    # line 6; Def 3.1 with the database entry [n, k, |Z(P)|, |Out(P)|, nr],
-    # where nr is the number of Aut(P)-classes of outer involutions; IDs
+    # line 6; Def 3.1 via nsgi_PerfectDatabase (nsgi_IdInClassP); IDs
     # without entry are supported only for PSL(2,p) and SL(2,p)
-    e := First( nsgi_PerfectDatabase, d -> d{ [ 1, 2 ] } = id[1] );
-    if e = fail and nsgi_SL2Prime( id[1][1] ) = fail then return fail; fi;
-    if e <> fail and not ( e[3] <= 2 and ( e[4] = 1 or ( e[4] = 2 and e[5] = 1 ) ) ) then
-        return fail;
-    fi;
+    if nsgi_IdInClassP( id[1] ) <> true then return fail; fi;
 
     # line 7; [G : PC] = |G| |Z(P)| / ( |P| |C| ), since P meet C = Z(P) (Lemma 2.1)
     C := List( [ 1, 2 ], i -> Centralizer( G[i], P[i] ) );
@@ -291,7 +323,7 @@ end );
 ##           (slow fallback branch)
 ##
 InstallGlobalFunction( IsomorphismNonsolvableGroups_inP, function( G1, G2 )
-    local perm, G, P, id, e, A, nice, inn, o, C, Zp, k, F, sigma, pi, x, y, z, h, r, m,
+    local perm, G, P, id, A, nice, inn, o, C, Zp, k, F, sigma, pi, x, y, z, h, r, m,
           g, gens, psi;
     if IsSolvableGroup( G1 ) or IsSolvableGroup( G2 ) then
         Error( "IsomorphismNonsolvableGroups_inP: the groups must be non-solvable" );
@@ -308,12 +340,10 @@ InstallGlobalFunction( IsomorphismNonsolvableGroups_inP, function( G1, G2 )
     # lines 3 and 4
     id := List( P, nsgi_IdPerfect );
     pi := fail;
-    # an identified residuum without database entry (perfect_db.gi covers
-    # the orders below 245760) that is not PSL(2,p) or SL(2,p) is treated
-    # like a residuum that cannot be identified
-    if not fail in id and id[1] = id[2] and
-       First( nsgi_PerfectDatabase, d -> d{ [ 1, 2 ] } = id[1] ) = fail and
-       nsgi_SL2Prime( id[1][1] ) = fail then
+    # an identified residuum without database entry that is not PSL(2,p)
+    # or SL(2,p) is treated like a residuum that cannot be identified
+    # (perfect_db.gi has an entry for every group in PerfectIdRange())
+    if not fail in id and id[1] = id[2] and nsgi_IdInClassP( id[1] ) = fail then
         id := [ fail, fail ];
     fi;
     if fail in id then
@@ -343,11 +373,7 @@ InstallGlobalFunction( IsomorphismNonsolvableGroups_inP, function( G1, G2 )
         if id[1] <> id[2] then return false; fi;
 
         # line 6; as in IsIsomorphicNonsolvableGroups_inP
-        e := First( nsgi_PerfectDatabase, d -> d{ [ 1, 2 ] } = id[1] );
-        if e = fail and nsgi_SL2Prime( id[1][1] ) = fail then return fail; fi;
-        if e <> fail and not ( e[3] <= 2 and ( e[4] = 1 or ( e[4] = 2 and e[5] = 1 ) ) ) then
-            return fail;
-        fi;
+        if nsgi_IdInClassP( id[1] ) <> true then return fail; fi;
     fi;
 
     # line 7; [G : PC] = |G| |Z(P)| / ( |P| |C| ), since P meet C = Z(P) (Lemma 2.1)

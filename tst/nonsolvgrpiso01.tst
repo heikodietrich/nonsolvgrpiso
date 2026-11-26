@@ -26,20 +26,20 @@ false
 gap> PerfectId(S);
 fail
 
-# doc/_Chapter_perfectid.xml:282-294
+# doc/_Chapter_perfectid.xml:281-293
 gap> orders := PerfectIdRange();;
 gap> Length(orders);
-443
+446
 gap> orders{[1..10]};
 [ 1, 60, 120, 168, 336, 360, 504, 660, 720, 960 ]
 gap> Sum(orders, NrPerfectGroups);
-2265
+2520
 gap> Maximum(List(orders, NrPerfectGroups));
 258
 gap> Filtered(orders, n -> NrPerfectGroups(n) >= 50);
-[ 61440, 86016, 122880, 172032 ]
+[ 61440, 86016, 122880, 172032, 737280, 1290240, 1843200 ]
 
-# doc/_Chapter_perfectid.xml:311-317
+# doc/_Chapter_perfectid.xml:310-316
 gap> G := Group(GeneratorsOfGroup(PerfectGroup(30720, 20)));;
 gap> PerfectIdentification(G);
 [ 30720, 20 ]

@@ -21,9 +21,9 @@
 #!   <M>P</M> is isomorphic to <C>PerfectGroup(n,k)</C>. It evaluates an adaptive chain
 #!   of invariants instead of constructing an explicit isomorphism.
 #!   <Ref Func="PerfectIdRange"/> lists the covered orders: currently all
-#!   orders below 2000000 are covered, except for the ten orders 245760,
-#!   344064, 491520, 688128, 737280, 983040, 1290240, 1376256, 1843200 and
-#!   1966080 (443 orders and 2265 groups). New orders
+#!   orders below 2000000 are covered, except for the seven orders 245760,
+#!   344064, 491520, 688128, 983040, 1376256 and 1966080 (446 orders and
+#!   2520 groups). New orders
 #!   will be added in the future.
 #!   <P/>
 #!   To obtain stable statistics, here are median timings on the whole perfect
@@ -83,7 +83,7 @@
 #!   groups of order <M>n</M> in the library.
 #!   <List>
 #!   <Item>
-#!     If <M>N=1</M> (this holds for 238 of the 443 orders), the answer is
+#!     If <M>N=1</M> (this holds for 238 of the 446 orders), the answer is
 #!     <C>[n,1]</C>; no invariant needs to be computed.
 #!   </Item>
 #!   <Item>
@@ -260,23 +260,22 @@ DeclareGlobalFunction("PerfectId");
 #!   Returns the list of orders <M>n</M> for which <Ref Func="PerfectId"/>
 #!   identifies every perfect group of order <M>n</M>.  At the moment, these
 #!   are all orders <M>n &lt; 2000000</M> for which the library of perfect
-#!   groups contains a group of order <M>n</M>, except for the ten orders
-#!   245760, 344064, 491520, 688128, 737280, 983040, 1290240, 1376256,
-#!   1843200 and 1966080.
+#!   groups contains a group of order <M>n</M>, except for the seven orders
+#!   245760, 344064, 491520, 688128, 983040, 1376256 and 1966080.
 DeclareGlobalFunction("PerfectIdRange");
 
 #! @BeginExampleSession
 #! gap> orders := PerfectIdRange();;
 #! gap> Length(orders);
-#! 443
+#! 446
 #! gap> orders{[1..10]};
 #! [ 1, 60, 120, 168, 336, 360, 504, 660, 720, 960 ]
 #! gap> Sum(orders, NrPerfectGroups);
-#! 2265
+#! 2520
 #! gap> Maximum(List(orders, NrPerfectGroups));
 #! 258
 #! gap> Filtered(orders, n -> NrPerfectGroups(n) >= 50);
-#! [ 61440, 86016, 122880, 172032 ]
+#! [ 61440, 86016, 122880, 172032, 737280, 1290240, 1843200 ]
 #! @EndExampleSession
 
 #! @Section A new method for PerfectIdentification

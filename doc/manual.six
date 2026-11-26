@@ -12,7 +12,7 @@ entries :=
   [ "\033[1X\033[33X\033[0;-2YOverview\033[133X\033[101X", "1.1", 
       [ 1, 1, 0 ], 4, 3, "overview", "X8389AD927B74BA4A" ], 
   [ "\033[1X\033[33X\033[0;-2YThe class of perfect groups\033[133X\033[101X", 
-      "1.2", [ 1, 2, 0 ], 41, 3, "the class of perfect groups", 
+      "1.2", [ 1, 2, 0 ], 40, 3, "the class of perfect groups", 
       "X814C2E6E7CF6C0DC" ], 
   [ 
       "\033[1X\033[33X\033[0;-2YIdentification of perfect groups\033[133X\033[101\
