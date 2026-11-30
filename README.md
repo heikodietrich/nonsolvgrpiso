@@ -349,8 +349,7 @@ tests return `fail`.
 
 ## References
 
-* [AD] C. Archer and H. Dietrich, *Effective isomorphism testing for
-  non-solvable groups I*, in preparation.
+* [AD] C. Archer and H. Dietrich, *Supplement flags and isomorphisms of non-solvable groups*, in preparation.
 * [ANUPQ] G. Gamble, W. Nickel, E. O'Brien and M. Horn, *ANUPQ, ANU
   p-Quotient*, GAP package, https://gap-packages.github.io/anupq/.
 * [GAP] The GAP Group, *GAP -- Groups, Algorithms, and Programming*,
