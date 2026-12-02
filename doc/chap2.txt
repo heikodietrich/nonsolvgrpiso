@@ -7,29 +7,30 @@
   
   [1X2.1 [33X[0;0YOverview[133X[101X
   
-  [33X[0;0YThe  package  provides a fast function [10XPerfectId(P)[110X to identify an arbitrary
-  perfect  group  [22XP[122X  with  a  library  group [10XPerfectGroup(n,k)[110X (see [HP89] and
-  [Hul22]).  For  covered orders, [2XPerfectId[102X ([14X2.3-1[114X) returns [10X[n,k][110X exactly when
-  the  input  group  [22XP[122X  is  isomorphic  to  [10XPerfectGroup(n,k)[110X. It evaluates an
-  adaptive   chain   of   invariants   instead  of  constructing  an  explicit
-  isomorphism.  [2XPerfectIdRange[102X ([14X2.3-2[114X) lists the covered orders: currently all
-  orders  below  2000000  are  covered,  except  for  the seven orders 245760,
-  344064,  491520,  688128,  983040,  1376256 and 1966080 (446 orders and 2520
-  groups). New orders will be added in the future.[133X
+  [33X[0;0YThe  package  provides  a  fast  function [10XPerfectId(P)[110X to identify a perfect
+  group  [22XP[122X  of  a  covered  order  with a library group [10XPerfectGroup(n,k)[110X (see
+  [HP89],  [Hul22] and [Hul26]). For covered orders, [2XPerfectId[102X ([14X2.3-1[114X) returns
+  [10X[n,k][110X  exactly when the input group [22XP[122X is isomorphic to [10XPerfectGroup(n,k)[110X. It
+  evaluates  an  adaptive  chain  of  invariants  instead  of  constructing an
+  explicit  isomorphism.  [2XPerfectIdRange[102X  ([14X2.3-2[114X)  lists  the  covered orders:
+  currently  all orders below 2000000 are covered, except for the seven orders
+  245760,  344064, 491520, 688128, 983040, 1376256 and 1966080 (446 orders and
+  2520 groups). New orders will be added in the future.[133X
   
   [33X[0;0YTo  obtain  stable  statistics, here are median timings on the whole perfect
-  group catalogue (on a laptop with a 2 GHz CPU, 2 GB of RAM) :[133X
+  group catalogue (on an Apple M4 with 32 GB of RAM, [5XGAP[105X 4.16.1):[133X
   
-      ┌────────────────────────────┬───────┬───────┬────────┬────────┬────────┬────────┬──────────────┐
-      │ Perfect groups of order:   │ 43008 │ 61440 │  86016 │ 122880 │ 172032 │ 230400 │ Other groups │ 
-      ├────────────────────────────┼───────┼───────┼────────┼────────┼────────┼────────┼──────────────┤
-      │ Median identification time │ 67 ms │ 88 ms │ 122 ms │ 239 ms │ 250 ms │  86 ms │        47 ms │ 
-      └────────────────────────────┴───────┴───────┴────────┴────────┴────────┴────────┴──────────────┘
+      ┌─────────────┬───────┬───────┬───────┬────────┬────────┬────────┬───────┐
+      │ Order       │ 43008 │ 61440 │ 86016 │ 122880 │ 172032 │ 230400 │ Other │ 
+      ├─────────────┼───────┼───────┼───────┼────────┼────────┼────────┼───────┤
+      │ Median time │ 23 ms │ 33 ms │ 45 ms │  86 ms │  90 ms │  29 ms │ 19 ms │ 
+      └─────────────┴───────┴───────┴───────┴────────┴────────┴────────┴───────┘
   
-  [33X[0;0YEach  median  uses  one randomly conjugated copy of every catalogue group to
-  remove  pre-knowledge  of the group structure; the other-groups column pools
-  the  remaining  172  orders. The benchmarking functions in the [11Xtst[111X folder of
-  the package (Section [14X5.2[114X) recompute this table on your machine.[133X
+  [33X[0;0YThe  medians  are  taken  over  ten  runs through the catalogue, each with a
+  randomly  conjugated  copy of every catalogue group, to remove pre-knowledge
+  of the group structure; the column [21XOther[121X pools the remaining 440 orders. The
+  benchmarking  functions  in  the  [11Xtst[111X  folder  of  the package (Section [14X5.2[114X)
+  recompute this table on your machine.[133X
   
   [33X[0;0YFor     groups     not    constructed    with    [10XPerfectGroup(n,k)[110X,    [5XGAP[105X's
   [10XPerfectIdentification(P)[110X   tests  the  library  groups  of  order  [22X|P|[122X  with
@@ -40,17 +41,30 @@
   
   [33X[0;0YThe method is described in [AD].[133X
   
-  [33X[0;0YFor  groups  with [22X|P|<245760[122X, [10XPerfectId[110X usually identifies the group in less
-  than  a second; groups of larger order (in future additions to this package)
-  might take longer. Here are typical speed-up factors (GAP runtime divided by
-  [10XPerfectId[110X    runtime)    compared    with    GAP's   original   method   for
-  [10XPerfectIdentification[110X, from the medians over several library runs.[133X
+  [33X[0;0Y[10XPerfectId[110X  usually identifies a group of a covered order in less than half a
+  second;  in  a  full  run  of  [2XPerfectId_DatabaseTest[102X ([14X5.2-1[114X) on the machine
+  above,  the  average  time  per  group was 45 ms, and the slowest group took
+  about 0.4 seconds.[133X
   
-      ┌─────────────────────────┬───────┬───────┬───────┬───────┬───────┬────────┬────────┐
-      │ Order                   │ 15360 │ 30720 │ 43008 │ 61440 │ 86016 │ 122880 │ 172032 │ 
-      ├─────────────────────────┼───────┼───────┼───────┼───────┼───────┼────────┼────────┤
-      │ Typical speed-up factor │    56 │   195 │   145 │   293 │   187 │    128 │     90 │ 
-      └─────────────────────────┴───────┴───────┴───────┴───────┴───────┴────────┴────────┘
+  [33X[0;0YThe  following  table  compares  [10XPerfectId[110X  with  [5XGAP[105X's  original method for
+  [10XPerfectIdentification[110X,  which  tests [10XIsomorphismGroups(P, PerfectGroup(n,l))[110X
+  for  [22Xl=N,N-1,...[122X  until it finds the group, where [22XN[122X is the number of perfect
+  groups  of  order  [22Xn=|P|[122X.  For  each  order,  both methods were timed on the
+  machine  above on randomly conjugated copies of 20 randomly chosen catalogue
+  groups  (all 7 groups for order 15360). The table shows the median, smallest
+  and  largest  speed-up  factor  ([5XGAP[105X  runtime divided by [10XPerfectId[110X runtime),
+  rounded to two significant digits. The factor depends strongly on the group,
+  since  for [10XPerfectGroup(n,k)[110X the original method needs about [22XN-k[122X isomorphism
+  tests.  For order 172032, one comparison was stopped after 55 minutes; it is
+  counted with a factor of more than 7000.[133X
+  
+      ┌──────────┬───────┬───────┬───────┬───────┬───────┬────────┬────────┐
+      │ Order    │ 15360 │ 30720 │ 43008 │ 61440 │ 86016 │ 122880 │ 172032 │ 
+      ├──────────┼───────┼───────┼───────┼───────┼───────┼────────┼────────┤
+      │ Median   │    67 │   470 │   230 │  1800 │   320 │   2000 │    780 │ 
+      │ Smallest │    20 │    37 │    95 │   270 │    62 │    180 │     57 │ 
+      │ Largest  │  2200 │  3500 │  2300 │ 17000 │  4500 │  10000 │  >7000 │ 
+      └──────────┴───────┴───────┴───────┴───────┴───────┴────────┴────────┘
   
   [33X[0;0YThe  benchmarking functions in the [11Xtst[111X folder of the package compare the two
   methods for a specific group on your machine.[133X
@@ -95,8 +109,8 @@
   [22X|Aut(S)|[122X.  Altogether  46 invariants are used. The trees are cost-sensitive:
   at  each  node the invariant was chosen to keep the expected runtime low, so
   that  expensive  invariants are only evaluated for small sets of candidates.
-  Most  trees  have  depth  one or two; the deepest tree, for the order 122880
-  with 258 groups, has depth five.[133X
+  Most  trees  have depth one or two; the deepest trees, for the orders 122880
+  (258 groups) and 1843200 (113 groups), have depth five.[133X
   
   [33X[0;0YSeven nodes, for 16 groups of the orders 7200, 61440, 122880 and 172032, use
   the  standard  presentation  of  a  Sylow  [22X2[122X-subgroup  computed by the [5XANUPQ[105X
@@ -128,9 +142,9 @@
   provided that [22Xn=|P|[122X is one of the orders returned by [2XPerfectIdRange[102X ([14X2.3-2[114X);
   otherwise [9Xfail[109X is returned.[133X
   
-  [33X[0;0Y[5XGAP[105X  must already know that [3XP[103X is perfect, that is, [10XHasIsPerfectGroup(P)[110X must
-  be  [9Xtrue[109X;  call  [10XIsPerfectGroup(P)[110X  first if necessary. If [3XP[103X is not perfect,
-  then [9Xfail[109X is returned.[133X
+  [33X[0;0YIf  it is not yet known whether [3XP[103X is perfect, then this is tested first with
+  [10XIsPerfectGroup(P)[110X  (unless the option [10XIsPerfect[110X below is given). If [3XP[103X is not
+  perfect, then [9Xfail[109X is returned.[133X
   
   [33X[0;0YA     successful    identification    is    stored    in    the    attribute
   [10XPerfectIdentification(P)[110X.  If  this  attribute is already known, for example
@@ -140,15 +154,22 @@
   [33X[0;0YThe optional record [3Xoptions[103X may have the following components.[133X
   
   [8X[10XIsPerfect := true[110X[8X[108X
-        [33X[0;6YThe caller guarantees that [3XP[103X is perfect; this is not checked.[133X
+        [33X[0;6YThe  caller guarantees that [3XP[103X is perfect; this is not checked. If [3XP[103X is
+        not perfect, then the result is undefined.[133X
   
   [8X[10Xreturn_record := true[110X[8X[108X
-        [33X[0;6YReturn  a  record  with  the  components  [10Xstatus[110X  ([10X"unique"[110X, [10X"stored"[110X,
-        [10X"not_perfect"[110X,  [10X"order_not_covered"[110X  or [10X"no_match"[110X), [10Xorder[110X, [10Xidentifier[110X
-        (the  result  described  above),  [10Xstages[110X  (the  list  of  pairs [10X[name,
-        runtime][110X of the invariants that were evaluated, with their runtimes in
+        [33X[0;6YReturn  a  record  with  the components [10Xstatus[110X, [10Xorder[110X, [10Xidentifier[110X (the
+        result  described above), [10Xstages[110X (the list of pairs [10X[name, runtime][110X of
+        the   invariants   that   were   evaluated,  with  their  runtimes  in
         milliseconds)  and [10Xruntime_ms[110X. These runtimes are wall-clock times, so
-        that they include the time of the external [10Xpq[110X program of [5XANUPQ[105X.[133X
+        that  they  include  the time of the external [10Xpq[110X program of [5XANUPQ[105X. The
+        status  is  one  of the following strings: [10X"identified"[110X (identified by
+        the    method    of    Section    [14X2.2[114X),    [10X"stored"[110X   (the   attribute
+        [10XPerfectIdentification[110X  was  already  known),  [10X"not_perfect"[110X  ([3XP[103X is not
+        perfect),  [10X"order_not_covered"[110X  ([22X|P|[122X is not in [2XPerfectIdRange[102X ([14X2.3-2[114X))
+        or  [10X"no_match"[110X  (an  invariant  took a value that is not stored in the
+        decision  tree;  this  cannot  happen  for perfect groups of a covered
+        order).[133X
   
   [33X[0;0YIn   the   following  example,  the  affine  group  [22XASL(3,2)=2^3:SL(3,2)[122X  is
   identified  as  the  first  perfect  group of order 1344, and [22X3^4:SL(2,9)[122X, a
@@ -162,14 +183,13 @@
     [4X[25Xgap>[125X [27XPerfectId(G);[127X[104X
     [4X[28X[ 1344, 1 ][128X[104X
     [4X[25Xgap>[125X [27XH := SemidirectProduct(SL(2,9), GF(9)^2);;[127X[104X
-    [4X[25Xgap>[125X [27XIsPerfectGroup(H);;[127X[104X
     [4X[25Xgap>[125X [27XPerfectId(H);[127X[104X
     [4X[28X[ 58320, 2 ][128X[104X
     [4X[25Xgap>[125X [27XS := SymmetricGroup(5);;[127X[104X
-    [4X[25Xgap>[125X [27XIsPerfectGroup(S);[127X[104X
-    [4X[28Xfalse[128X[104X
     [4X[25Xgap>[125X [27XPerfectId(S);[127X[104X
     [4X[28Xfail[128X[104X
+    [4X[25Xgap>[125X [27XIsPerfectGroup(S);[127X[104X
+    [4X[28Xfalse[128X[104X
   [4X[32X[104X
   
   [33X[0;0YThe  next example shows the runtime (in milliseconds) for an isomorphic copy
@@ -188,7 +208,7 @@
     [4X[28Xtrue[128X[104X
     [4X[25Xgap>[125X [27XPerfectId(G); time;[127X[104X
     [4X[28X[ 122880, 3 ][128X[104X
-    [4X[28X193[128X[104X
+    [4X[28X50[128X[104X
     [4X[25Xgap>[125X [27XHasPerfectIdentification(G);[127X[104X
     [4X[28Xtrue[128X[104X
     [4X[25Xgap>[125X [27XPerfectId(G); time;[127X[104X
@@ -200,24 +220,24 @@
   [4X[32X[104X
   
   [33X[0;0YWith  [10Xreturn_record  := true[110X one can see which invariants were evaluated and
-  how  long  they  took.  For  this  group,  a  profile  of the abelian normal
-  subgroups  and  the  class  profiles  of  the  central  quotients  leave two
-  candidates,  [10XPerfectGroup(172032,56)[110X  and [10XPerfectGroup(172032,59)[110X, which are
-  then distinguished by the standard presentations of their Sylow [22X2[122X-subgroups,
-  computed with [5XANUPQ[105X (without [5XANUPQ[105X, the indices of the subgroups returned by
-  [10XLowLayerSubgroups(P,3)[110X are used, which takes about three seconds).[133X
+  how  long they took. For a copy of [10XPerfectGroup(172032,56)[110X, a profile of the
+  abelian  normal  subgroups  and  the class profiles of the central quotients
+  leave  two  candidates, [10XPerfectGroup(172032,56)[110X and [10XPerfectGroup(172032,59)[110X,
+  which  are  then  distinguished by the standard presentations of their Sylow
+  [22X2[122X-subgroups,  computed  with  [5XANUPQ[105X  (without  [5XANUPQ[105X,  the  indices  of  the
+  subgroups returned by [10XLowLayerSubgroups(P,3)[110X are used, which takes about one
+  second).[133X
   
   [4X[32X  Example  [32X[104X
     [4X[25Xgap>[125X [27XG := Group(GeneratorsOfGroup(PerfectGroup(172032, 56)));;[127X[104X
     [4X[25Xgap>[125X [27Xr := PerfectId(G, rec(IsPerfect := true, return_record := true));;[127X[104X
     [4X[25Xgap>[125X [27Xr.identifier; r.status; r.runtime_ms;[127X[104X
     [4X[28X[ 172032, 56 ][128X[104X
-    [4X[28X"unique"[128X[104X
-    [4X[28X1281[128X[104X
+    [4X[28X"identified"[128X[104X
+    [4X[28X209[128X[104X
     [4X[25Xgap>[125X [27Xr.stages;[127X[104X
-    [4X[28X[ [ "normal_abelian_subgroup_profile", 725 ],[128X[104X
-    [4X[28X  [ "central_quotient_class_profiles", 261 ],[128X[104X
-    [4X[28X  [ "sylow2_standard_code", 294 ] ][128X[104X
+    [4X[28X[ [ "normal_abelian_subgroup_profile", 35 ],[128X[104X
+    [4X[28X  [ "central_quotient_class_profiles", 58 ], [ "sylow2_standard_code", 116 ] ][128X[104X
   [4X[32X[104X
   
   [1X2.3-2 PerfectIdRange[101X

@@ -10,8 +10,9 @@
 ##  where nr is the number of Aut(P)-classes of outer involutions if
 ##  |Out(P)| = 2, nr = 0 if Out(P) = 1, and nr = fail if |Out(P)| > 2.
 ##  Hence P lies in the class \mathcal{P} if and only if |Z(P)| <= 2 and
-##  either |Out(P)| = 1, or |Out(P)| = 2 and nr = 1 (Definition 3.1 of the
-##  paper by Archer and Dietrich).
+##  either |Out(P)| = 1, or |Out(P)| = 2 and nr = 1 (Definition 1.1 of the
+##  paper by Archer and Dietrich, "Supplement flags and isomorphisms of
+##  non-solvable groups").
 ##  For PerfectGroup(1180980,12), |Out(P)| is stored as fail: it was not
 ##  computed, since |Z(P)| = 3 already shows that P does not lie in \mathcal{P}.
 ##  The list is sorted, see nsgi_PerfectDbEntry in nonsolviso_in_P.gi.

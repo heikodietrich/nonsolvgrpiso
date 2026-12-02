@@ -47,41 +47,43 @@
 
 <h4>2.1 <span class="Heading">Overview</span></h4>
 
-<p>The package provides a fast function <code class="code">PerfectId(P)</code> to identify an arbitrary perfect group <span class="SimpleMath">P</span> with a library group <code class="code">PerfectGroup(n,k)</code> (see <a href="chapBib.html#biBHP89">[HP89]</a> and <a href="chapBib.html#biBHul22">[Hul22]</a>). For covered orders, <code class="func">PerfectId</code> (<a href="chap2.html#X7D2ABECE7C20959A"><span class="RefLink">2.3-1</span></a>) returns <code class="code">[n,k]</code> exactly when the input group <span class="SimpleMath">P</span> is isomorphic to <code class="code">PerfectGroup(n,k)</code>. It evaluates an adaptive chain of invariants instead of constructing an explicit isomorphism. <code class="func">PerfectIdRange</code> (<a href="chap2.html#X7BA9BA8A8409E4B5"><span class="RefLink">2.3-2</span></a>) lists the covered orders: currently all orders below 2000000 are covered, except for the seven orders 245760, 344064, 491520, 688128, 983040, 1376256 and 1966080 (446 orders and 2520 groups). New orders will be added in the future.</p>
+<p>The package provides a fast function <code class="code">PerfectId(P)</code> to identify a perfect group <span class="SimpleMath">P</span> of a covered order with a library group <code class="code">PerfectGroup(n,k)</code> (see <a href="chapBib.html#biBHP89">[HP89]</a>, <a href="chapBib.html#biBHul22">[Hul22]</a> and <a href="chapBib.html#biBPerfGrp">[Hul26]</a>). For covered orders, <code class="func">PerfectId</code> (<a href="chap2.html#X7D2ABECE7C20959A"><span class="RefLink">2.3-1</span></a>) returns <code class="code">[n,k]</code> exactly when the input group <span class="SimpleMath">P</span> is isomorphic to <code class="code">PerfectGroup(n,k)</code>. It evaluates an adaptive chain of invariants instead of constructing an explicit isomorphism. <code class="func">PerfectIdRange</code> (<a href="chap2.html#X7BA9BA8A8409E4B5"><span class="RefLink">2.3-2</span></a>) lists the covered orders: currently all orders below 2000000 are covered, except for the seven orders 245760, 344064, 491520, 688128, 983040, 1376256 and 1966080 (446 orders and 2520 groups). New orders will be added in the future.</p>
 
-<p>To obtain stable statistics, here are median timings on the whole perfect group catalogue (on a laptop with a 2 GHz CPU, 2 GB of RAM) :</p>
+<p>To obtain stable statistics, here are median timings on the whole perfect group catalogue (on an Apple M4 with 32 GB of RAM, <strong class="pkg">GAP</strong> 4.16.1):</p>
 
 <div class="pcenter"><table class="GAPDocTable">
 <tr>
-<td class="tdleft">Perfect groups of order:</td>
+<td class="tdleft">Order</td>
 <td class="tdright">43008</td>
 <td class="tdright">61440</td>
 <td class="tdright">86016</td>
 <td class="tdright">122880</td>
 <td class="tdright">172032</td>
 <td class="tdright">230400</td>
-<td class="tdright">Other groups</td>
+<td class="tdright">Other</td>
 </tr>
 <tr>
-<td class="tdleft">Median identification time</td>
-<td class="tdright">67 ms</td>
-<td class="tdright">88 ms</td>
-<td class="tdright">122 ms</td>
-<td class="tdright">239 ms</td>
-<td class="tdright">250 ms</td>
+<td class="tdleft">Median time</td>
+<td class="tdright">23 ms</td>
+<td class="tdright">33 ms</td>
+<td class="tdright">45 ms</td>
 <td class="tdright">86 ms</td>
-<td class="tdright">47 ms</td>
+<td class="tdright">90 ms</td>
+<td class="tdright">29 ms</td>
+<td class="tdright">19 ms</td>
 </tr>
 </table><br />
 </div>
 
-<p>Each median uses one randomly conjugated copy of every catalogue group to remove pre-knowledge of the group structure; the other-groups column pools the remaining 172 orders. The benchmarking functions in the <code class="file">tst</code> folder of the package (Section <a href="chap5.html#X80E3193C819031DE"><span class="RefLink">5.2</span></a>) recompute this table on your machine.</p>
+<p>The medians are taken over ten runs through the catalogue, each with a randomly conjugated copy of every catalogue group, to remove pre-knowledge of the group structure; the column <q>Other</q> pools the remaining 440 orders. The benchmarking functions in the <code class="file">tst</code> folder of the package (Section <a href="chap5.html#X80E3193C819031DE"><span class="RefLink">5.2</span></a>) recompute this table on your machine.</p>
 
 <p>For groups not constructed with <code class="code">PerfectGroup(n,k)</code>, <strong class="pkg">GAP</strong>'s <code class="code">PerfectIdentification(P)</code> tests the library groups of order <span class="SimpleMath">|P|</span> with <code class="code">IsomorphismGroups</code>, which is generally ineffective. For the orders in <code class="func">PerfectIdRange</code> (<a href="chap2.html#X7BA9BA8A8409E4B5"><span class="RefLink">2.3-2</span></a>), the package therefore installs a method for <code class="code">PerfectIdentification</code> that calls <code class="func">PerfectId</code> (<a href="chap2.html#X7D2ABECE7C20959A"><span class="RefLink">2.3-1</span></a>) (Section <a href="chap2.html#X872E157386C0EAE2"><span class="RefLink">2.4</span></a>), so there is no need to choose between the two functions.</p>
 
 <p>The method is described in <a href="chapBib.html#biBAD">[AD]</a>.</p>
 
-<p>For groups with <span class="SimpleMath">|P|&lt;245760</span>, <code class="code">PerfectId</code> usually identifies the group in less than a second; groups of larger order (in future additions to this package) might take longer. Here are typical speed-up factors (GAP runtime divided by <code class="code">PerfectId</code> runtime) compared with GAP's original method for <code class="code">PerfectIdentification</code>, from the medians over several library runs.</p>
+<p><code class="code">PerfectId</code> usually identifies a group of a covered order in less than half a second; in a full run of <code class="func">PerfectId_DatabaseTest</code> (<a href="chap5.html#X80D3680C788FDE22"><span class="RefLink">5.2-1</span></a>) on the machine above, the average time per group was 45 ms, and the slowest group took about 0.4 seconds.</p>
+
+<p>The following table compares <code class="code">PerfectId</code> with <strong class="pkg">GAP</strong>'s original method for <code class="code">PerfectIdentification</code>, which tests <code class="code">IsomorphismGroups(P, PerfectGroup(n,l))</code> for <span class="SimpleMath">l=N,N-1,...</span> until it finds the group, where <span class="SimpleMath">N</span> is the number of perfect groups of order <span class="SimpleMath">n=|P|</span>. For each order, both methods were timed on the machine above on randomly conjugated copies of 20 randomly chosen catalogue groups (all 7 groups for order 15360). The table shows the median, smallest and largest speed-up factor (<strong class="pkg">GAP</strong> runtime divided by <code class="code">PerfectId</code> runtime), rounded to two significant digits. The factor depends strongly on the group, since for <code class="code">PerfectGroup(n,k)</code> the original method needs about <span class="SimpleMath">N-k</span> isomorphism tests. For order 172032, one comparison was stopped after 55 minutes; it is counted with a factor of more than 7000.</p>
 
 <div class="pcenter"><table class="GAPDocTable">
 <tr>
@@ -95,14 +97,34 @@
 <td class="tdright">172032</td>
 </tr>
 <tr>
-<td class="tdleft">Typical speed-up factor</td>
-<td class="tdright">56</td>
-<td class="tdright">195</td>
-<td class="tdright">145</td>
-<td class="tdright">293</td>
-<td class="tdright">187</td>
-<td class="tdright">128</td>
-<td class="tdright">90</td>
+<td class="tdleft">Median</td>
+<td class="tdright">67</td>
+<td class="tdright">470</td>
+<td class="tdright">230</td>
+<td class="tdright">1800</td>
+<td class="tdright">320</td>
+<td class="tdright">2000</td>
+<td class="tdright">780</td>
+</tr>
+<tr>
+<td class="tdleft">Smallest</td>
+<td class="tdright">20</td>
+<td class="tdright">37</td>
+<td class="tdright">95</td>
+<td class="tdright">270</td>
+<td class="tdright">62</td>
+<td class="tdright">180</td>
+<td class="tdright">57</td>
+</tr>
+<tr>
+<td class="tdleft">Largest</td>
+<td class="tdright">2200</td>
+<td class="tdright">3500</td>
+<td class="tdright">2300</td>
+<td class="tdright">17000</td>
+<td class="tdright">4500</td>
+<td class="tdright">10000</td>
+<td class="tdright">&gt;7000</td>
 </tr>
 </table><br />
 </div>
@@ -129,7 +151,7 @@
 </ul>
 <p>This is correct because the library is complete for order <span class="SimpleMath">n</span>: <span class="SimpleMath">P</span> is isomorphic to exactly one group <code class="code">PerfectGroup(n,k)</code>, and all invariants take the same value on isomorphic groups. Hence at every node the value for <span class="SimpleMath">P</span> equals the value stored for <code class="code">PerfectGroup(n,k)</code>, and the walk follows the path of this group to its leaf. The trees store the complete values (not hash values), so an unexpected value is always detected. In this case the walk continues in the fallback subtree of the node, if there is one (see below), and otherwise <code class="func">PerfectId</code> (<a href="chap2.html#X7D2ABECE7C20959A"><span class="RefLink">2.3-1</span></a>) returns <code class="keyw">fail</code>.</p>
 
-<p>The invariants are structural data that are cheap to compute compared with an isomorphism test, for example the order and the <code class="code">IdGroup</code> of the centre, the element orders and sizes of the conjugacy classes (or only the sizes of the classes of involutions, which can be computed from a Sylow <span class="SimpleMath">2</span>-subgroup), the class profiles of quotients by characteristic central subgroups, the order of <span class="SimpleMath">[Soc(P),P]</span>, and several invariants of a Sylow <span class="SimpleMath">2</span>-subgroup <span class="SimpleMath">S</span>, such as its conjugacy classes with their centralisers, its Frattini series, and <span class="SimpleMath">|Aut(S)|</span>. Altogether 46 invariants are used. The trees are cost-sensitive: at each node the invariant was chosen to keep the expected runtime low, so that expensive invariants are only evaluated for small sets of candidates. Most trees have depth one or two; the deepest tree, for the order 122880 with 258 groups, has depth five.</p>
+<p>The invariants are structural data that are cheap to compute compared with an isomorphism test, for example the order and the <code class="code">IdGroup</code> of the centre, the element orders and sizes of the conjugacy classes (or only the sizes of the classes of involutions, which can be computed from a Sylow <span class="SimpleMath">2</span>-subgroup), the class profiles of quotients by characteristic central subgroups, the order of <span class="SimpleMath">[Soc(P),P]</span>, and several invariants of a Sylow <span class="SimpleMath">2</span>-subgroup <span class="SimpleMath">S</span>, such as its conjugacy classes with their centralisers, its Frattini series, and <span class="SimpleMath">|Aut(S)|</span>. Altogether 46 invariants are used. The trees are cost-sensitive: at each node the invariant was chosen to keep the expected runtime low, so that expensive invariants are only evaluated for small sets of candidates. Most trees have depth one or two; the deepest trees, for the orders 122880 (258 groups) and 1843200 (113 groups), have depth five.</p>
 
 <p>Seven nodes, for 16 groups of the orders 7200, 61440, 122880 and 172032, use the standard presentation of a Sylow <span class="SimpleMath">2</span>-subgroup computed by the <strong class="pkg">ANUPQ</strong> package <a href="chapBib.html#biBANUPQ">[GNOH25]</a>; two <span class="SimpleMath">2</span>-groups are isomorphic if and only if their standard presentations agree. If <strong class="pkg">ANUPQ</strong> is not available, if its <code class="code">pq</code> program fails, or if it returns a code that is not stored in the tree (for example with a later version of <strong class="pkg">ANUPQ</strong>), these nodes use the invariants of an older version of the tree instead, which identify the same groups, but more slowly. The node that separates the groups 3 and 4 of order 122880 also keeps its previous invariant as such a fallback.</p>
 
@@ -148,7 +170,7 @@
 
 <p>Identifies the finite perfect group <var class="Arg">P</var> in the library of perfect groups, provided that <span class="SimpleMath">n=|P|</span> is one of the orders returned by <code class="func">PerfectIdRange</code> (<a href="chap2.html#X7BA9BA8A8409E4B5"><span class="RefLink">2.3-2</span></a>); otherwise <code class="keyw">fail</code> is returned.</p>
 
-<p><strong class="pkg">GAP</strong> must already know that <var class="Arg">P</var> is perfect, that is, <code class="code">HasIsPerfectGroup(P)</code> must be <code class="keyw">true</code>; call <code class="code">IsPerfectGroup(P)</code> first if necessary. If <var class="Arg">P</var> is not perfect, then <code class="keyw">fail</code> is returned.</p>
+<p>If it is not yet known whether <var class="Arg">P</var> is perfect, then this is tested first with <code class="code">IsPerfectGroup(P)</code> (unless the option <code class="code">IsPerfect</code> below is given). If <var class="Arg">P</var> is not perfect, then <code class="keyw">fail</code> is returned.</p>
 
 <p>A successful identification is stored in the attribute <code class="code">PerfectIdentification(P)</code>. If this attribute is already known, for example for groups constructed with <code class="code">PerfectGroup(n,k)</code> or if <var class="Arg">P</var> has been identified before, then its value is returned immediately.</p>
 
@@ -157,11 +179,11 @@
 
 <dl>
 <dt><strong class="Mark"><code class="code">IsPerfect := true</code></strong></dt>
-<dd><p>The caller guarantees that <var class="Arg">P</var> is perfect; this is not checked.</p>
+<dd><p>The caller guarantees that <var class="Arg">P</var> is perfect; this is not checked. If <var class="Arg">P</var> is not perfect, then the result is undefined.</p>
 
 </dd>
 <dt><strong class="Mark"><code class="code">return_record := true</code></strong></dt>
-<dd><p>Return a record with the components <code class="code">status</code> (<code class="code">"unique"</code>, <code class="code">"stored"</code>, <code class="code">"not_perfect"</code>, <code class="code">"order_not_covered"</code> or <code class="code">"no_match"</code>), <code class="code">order</code>, <code class="code">identifier</code> (the result described above), <code class="code">stages</code> (the list of pairs <code class="code">[name, runtime]</code> of the invariants that were evaluated, with their runtimes in milliseconds) and <code class="code">runtime_ms</code>. These runtimes are wall-clock times, so that they include the time of the external <code class="code">pq</code> program of <strong class="pkg">ANUPQ</strong>.</p>
+<dd><p>Return a record with the components <code class="code">status</code>, <code class="code">order</code>, <code class="code">identifier</code> (the result described above), <code class="code">stages</code> (the list of pairs <code class="code">[name, runtime]</code> of the invariants that were evaluated, with their runtimes in milliseconds) and <code class="code">runtime_ms</code>. These runtimes are wall-clock times, so that they include the time of the external <code class="code">pq</code> program of <strong class="pkg">ANUPQ</strong>. The status is one of the following strings: <code class="code">"identified"</code> (identified by the method of Section <a href="chap2.html#X7C20F9627D3A8DB7"><span class="RefLink">2.2</span></a>), <code class="code">"stored"</code> (the attribute <code class="code">PerfectIdentification</code> was already known), <code class="code">"not_perfect"</code> (<var class="Arg">P</var> is not perfect), <code class="code">"order_not_covered"</code> (<span class="SimpleMath">|P|</span> is not in <code class="func">PerfectIdRange</code> (<a href="chap2.html#X7BA9BA8A8409E4B5"><span class="RefLink">2.3-2</span></a>)) or <code class="code">"no_match"</code> (an invariant took a value that is not stored in the decision tree; this cannot happen for perfect groups of a covered order).</p>
 
 </dd>
 </dl>
@@ -175,14 +197,13 @@ true
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">PerfectId(G);</span>
 [ 1344, 1 ]
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">H := SemidirectProduct(SL(2,9), GF(9)^2);;</span>
-<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">IsPerfectGroup(H);;</span>
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">PerfectId(H);</span>
 [ 58320, 2 ]
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">S := SymmetricGroup(5);;</span>
-<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">IsPerfectGroup(S);</span>
-false
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">PerfectId(S);</span>
 fail
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">IsPerfectGroup(S);</span>
+false
 </pre></div>
 
 <p>The next example shows the runtime (in milliseconds) for an isomorphic copy of a library group of order 122880, and that the identifier is stored: the second call of <code class="func">PerfectId</code> and the call of <code class="code">PerfectIdentification</code> only look up the stored attribute. The exact timings depend on the machine.</p>
@@ -199,7 +220,7 @@ false
 true
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">PerfectId(G); time;</span>
 [ 122880, 3 ]
-193
+50
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">HasPerfectIdentification(G);</span>
 true
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">PerfectId(G); time;</span>
@@ -210,7 +231,7 @@ true
 0
 </pre></div>
 
-<p>With <code class="code">return_record := true</code> one can see which invariants were evaluated and how long they took. For this group, a profile of the abelian normal subgroups and the class profiles of the central quotients leave two candidates, <code class="code">PerfectGroup(172032,56)</code> and <code class="code">PerfectGroup(172032,59)</code>, which are then distinguished by the standard presentations of their Sylow <span class="SimpleMath">2</span>-subgroups, computed with <strong class="pkg">ANUPQ</strong> (without <strong class="pkg">ANUPQ</strong>, the indices of the subgroups returned by <code class="code">LowLayerSubgroups(P,3)</code> are used, which takes about three seconds).</p>
+<p>With <code class="code">return_record := true</code> one can see which invariants were evaluated and how long they took. For a copy of <code class="code">PerfectGroup(172032,56)</code>, a profile of the abelian normal subgroups and the class profiles of the central quotients leave two candidates, <code class="code">PerfectGroup(172032,56)</code> and <code class="code">PerfectGroup(172032,59)</code>, which are then distinguished by the standard presentations of their Sylow <span class="SimpleMath">2</span>-subgroups, computed with <strong class="pkg">ANUPQ</strong> (without <strong class="pkg">ANUPQ</strong>, the indices of the subgroups returned by <code class="code">LowLayerSubgroups(P,3)</code> are used, which takes about one second).</p>
 
 
 <div class="example"><pre>
@@ -218,12 +239,11 @@ true
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">r := PerfectId(G, rec(IsPerfect := true, return_record := true));;</span>
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">r.identifier; r.status; r.runtime_ms;</span>
 [ 172032, 56 ]
-"unique"
-1281
+"identified"
+209
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">r.stages;</span>
-[ [ "normal_abelian_subgroup_profile", 725 ],
-  [ "central_quotient_class_profiles", 261 ],
-  [ "sylow2_standard_code", 294 ] ]
+[ [ "normal_abelian_subgroup_profile", 35 ],
+  [ "central_quotient_class_profiles", 58 ], [ "sylow2_standard_code", 116 ] ]
 </pre></div>
 
 <p><a id="X7BA9BA8A8409E4B5" name="X7BA9BA8A8409E4B5"></a></p>

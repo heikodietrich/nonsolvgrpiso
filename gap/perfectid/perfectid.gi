@@ -24,9 +24,6 @@ InstallGlobalFunction(PerfectId, function(arg)
                   runtime_ms := 0);
   elif IsBound(options.IsPerfect) and options.IsPerfect = true then
     result := nsgi_Identify(G);
-  elif not HasIsPerfectGroup(G) then
-    Error("PerfectId: GAP does not know whether G is perfect; ",
-          "call IsPerfectGroup(G) first");
   elif not IsPerfectGroup(G) then
     result := rec(status := "not_perfect", order := Size(G),
                   identifier := fail, stages := [], runtime_ms := 0);

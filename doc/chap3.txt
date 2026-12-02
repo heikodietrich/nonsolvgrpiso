@@ -11,20 +11,29 @@
   [33X[1;0Y[29X[2XIsIsomorphicNonsolvableGroups_inP[102X( [3XG1[103X, [3XG2[103X ) [32X function[133X
   [6XReturns:[106X  [33X[0;10Y[9Xtrue[109X or [9Xfalse[109X, or [9Xfail[109X[133X
   
-  [33X[0;0YFor  non-solvable  groups [3XG1[103X and [3XG2[103X, this function returns [9Xtrue[109X if [3XG1[103X and [3XG2[103X
-  are  isomorphic  and  [9Xfalse[109X  otherwise.  It  returns [9Xfail[109X (unsupported) if a
-  perfect  residuum  of  [3XG1[103X or [3XG2[103X cannot be identified (that is, it is neither
-  [22XPSL(2,p)[122X nor [22XSL(2,p)[122X, and its order is not in [2XPerfectIdRange[102X ([14X2.3-2[114X)), or if
-  it does not lie in the class 𝒫 of Section [14X1.2[114X.[133X
+  [33X[0;0YFor  finite  non-solvable groups [3XG1[103X and [3XG2[103X, this function returns [9Xtrue[109X if [3XG1[103X
+  and  [3XG2[103X are isomorphic and [9Xfalse[109X otherwise. It returns [9Xfail[109X (unsupported) if
+  the  perfect residua of [3XG1[103X and [3XG2[103X have the same order and one of them cannot
+  be identified (that is, it is neither [22XPSL(2,p)[122X nor [22XSL(2,p)[122X, and its order is
+  not in [2XPerfectIdRange[102X ([14X2.3-2[114X)), or if the perfect residua are isomorphic but
+  do  not  lie  in  the  class  𝒫 of Section [14X1.3[114X. If the groups have different
+  orders,  or if their perfect residua have different orders or are identified
+  as  non-isomorphic,  then  [9Xfalse[109X is returned, also if the perfect residua do
+  not lie in 𝒫. An error is raised if [3XG1[103X or [3XG2[103X is solvable.[133X
   
   [33X[0;0YThis  is  the  non-constructive  isomorphism  test  of  [AD]: no isomorphism
   between  [3XG1[103X  and  [3XG2[103X  or  between  their perfect residua is constructed. The
-  groups  can  be  given  in  any  representation  for  which  [5XGAP[105X can compute
-  [10XIsomorphismPermGroup[110X.[133X
+  supplement  flags  are  compared  by constructing an isomorphism between the
+  solvable supplements with [5XGAP[105X's [10XIsomorphismGroups[110X, and then deciding whether
+  the  subgroups  [22XC_G(P)[122X  and  [22XZ(P)[122X  can  be  mapped  onto  each  other  by an
+  automorphism of the supplement; automorphism groups of [22Xp[122X-groups are computed
+  with  [5Xautpgrp[105X.  The  groups can be given in any representation for which [5XGAP[105X
+  can compute [10XIsomorphismPermGroup[110X, see Section [14X1.2[114X.[133X
   
   [33X[0;0YThe  following groups of order [22X7680[122X have perfect residuum [22XA_5[122X (on the points
-  [22X1,...,5[122X).  The  test takes a few milliseconds, whereas [10XIsomorphismGroups(G1,
-  G3)[110X did not finish within ten minutes.[133X
+  [22X1,...,5[122X).  Both  this test and the constructive test of Chapter [14X4[114X take a few
+  milliseconds, whereas [5XGAP[105X's [10XIsomorphismGroups(G1, G3)[110X, which also constructs
+  an isomorphism, takes about 20 seconds (on an Apple M4, [5XGAP[105X 4.16.1).[133X
   
   [4X[32X  Example  [32X[104X
     [4X[25Xgap>[125X [27Xgrp := v -> Group( (4,5)^v[1] * (8,9,10,11),[127X[104X

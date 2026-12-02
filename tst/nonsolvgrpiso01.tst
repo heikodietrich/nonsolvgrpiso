@@ -10,23 +10,22 @@
 #
 gap> START_TEST("nonsolvgrpiso01.tst");
 
-# doc/_Chapter_perfectid.xml:198-213
+# doc/_Chapter_perfectid.xml:224-238
 gap> G := SemidirectProduct(SL(3,2), GF(2)^3);;
 gap> IsPerfectGroup(G);
 true
 gap> PerfectId(G);
 [ 1344, 1 ]
 gap> H := SemidirectProduct(SL(2,9), GF(9)^2);;
-gap> IsPerfectGroup(H);;
 gap> PerfectId(H);
 [ 58320, 2 ]
 gap> S := SymmetricGroup(5);;
-gap> IsPerfectGroup(S);
-false
 gap> PerfectId(S);
 fail
+gap> IsPerfectGroup(S);
+false
 
-# doc/_Chapter_perfectid.xml:281-293
+# doc/_Chapter_perfectid.xml:302-314
 gap> orders := PerfectIdRange();;
 gap> Length(orders);
 446
@@ -39,7 +38,7 @@ gap> Maximum(List(orders, NrPerfectGroups));
 gap> Filtered(orders, n -> NrPerfectGroups(n) >= 50);
 [ 61440, 86016, 122880, 172032, 737280, 1290240, 1843200 ]
 
-# doc/_Chapter_perfectid.xml:310-316
+# doc/_Chapter_perfectid.xml:329-335
 gap> G := Group(GeneratorsOfGroup(PerfectGroup(30720, 20)));;
 gap> PerfectIdentification(G);
 [ 30720, 20 ]

@@ -129,7 +129,7 @@ BindGlobal("nsgi_PermGroup", function(G)
 end);
 
 ##  Identify the perfect group G.  Returns a record with the components
-##  status ("unique", "order_not_covered" or "no_match"), order,
+##  status ("identified", "order_not_covered" or "no_match"), order,
 ##  identifier ([n,k] or fail), stages and runtime_ms.
 BindGlobal("nsgi_Identify", function(G)
   local t, n, stages, k, status;
@@ -148,7 +148,7 @@ BindGlobal("nsgi_Identify", function(G)
   if k = fail then
     status := "no_match";
   else
-    status := "unique";
+    status := "identified";
     k := [n, k];
   fi;
   return rec(status := status, order := n, identifier := k,

@@ -14,9 +14,10 @@
 #! @Chapter Identification of perfect groups
 
 #! @Section Overview
-#!   The package provides a fast function <C>PerfectId(P)</C> to identify an
-#!   arbitrary perfect group <M>P</M> with a library group <C>PerfectGroup(n,k)</C> (see
-#!   <Cite Key="HP89"/> and <Cite Key="Hul22"/>). For covered orders,
+#!   The package provides a fast function <C>PerfectId(P)</C> to identify a
+#!   perfect group <M>P</M> of a covered order with a library group
+#!   <C>PerfectGroup(n,k)</C> (see <Cite Key="HP89"/>, <Cite Key="Hul22"/>
+#!   and <Cite Key="PerfGrp"/>). For covered orders,
 #!   <Ref Func="PerfectId"/> returns <C>[n,k]</C> exactly when the input group
 #!   <M>P</M> is isomorphic to <C>PerfectGroup(n,k)</C>. It evaluates an adaptive chain
 #!   of invariants instead of constructing an explicit isomorphism.
@@ -27,21 +28,22 @@
 #!   will be added in the future.
 #!   <P/>
 #!   To obtain stable statistics, here are median timings on the whole perfect
-#!   group catalogue (on a laptop with a 2 GHz CPU, 2 GB of RAM) :
+#!   group catalogue (on an Apple M4 with 32 GB of RAM, &GAP; 4.16.1):
 #!   <Table Align="|l|r|r|r|r|r|r|r|">
 #!   <HorLine/>
-#!   <Row><Item>Perfect groups of order:</Item><Item>43008</Item><Item>61440</Item>
+#!   <Row><Item>Order</Item><Item>43008</Item><Item>61440</Item>
 #!   <Item>86016</Item><Item>122880</Item><Item>172032</Item>
-#!   <Item>230400</Item><Item>Other groups</Item></Row>
+#!   <Item>230400</Item><Item>Other</Item></Row>
 #!   <HorLine/>
-#!   <Row><Item>Median identification time</Item><Item>67 ms</Item>
-#!   <Item>88 ms</Item><Item>122 ms</Item><Item>239 ms</Item>
-#!   <Item>250 ms</Item><Item>86 ms</Item><Item>47 ms</Item></Row>
+#!   <Row><Item>Median time</Item><Item>23 ms</Item>
+#!   <Item>33 ms</Item><Item>45 ms</Item><Item>86 ms</Item>
+#!   <Item>90 ms</Item><Item>29 ms</Item><Item>19 ms</Item></Row>
 #!   <HorLine/>
 #!   </Table>
-#!   Each median uses one randomly conjugated copy of every catalogue group
-#!   to remove pre-knowledge of the group structure; the other-groups column
-#!   pools the remaining 172 orders. The benchmarking functions in the
+#!   The medians are taken over ten runs through the catalogue, each with a
+#!   randomly conjugated copy of every catalogue group, to remove
+#!   pre-knowledge of the group structure; the column <Q>Other</Q> pools the
+#!   remaining 440 orders. The benchmarking functions in the
 #!   <F>tst</F> folder of the package (Section <Ref Sect="Section_Testing"/>)
 #!   recompute this table on your machine.
 #!   <P/>
@@ -56,21 +58,40 @@
 #!   <P/>
 #!   The method is described in <Cite Key="AD"/>.
 #!   <P/>
-#!   For groups with <M>|P|&lt;245760</M>, <C>PerfectId</C> usually identifies
-#!   the group in less than a second; groups of larger order (in future
-#!   additions to this package) might take longer.
-#!   Here are typical speed-up factors (GAP runtime divided by
-#!   <C>PerfectId</C> runtime) compared with GAP's original method for
-#!   <C>PerfectIdentification</C>, from the medians over several library runs.
+#!   <C>PerfectId</C> usually identifies a group of a covered order in less
+#!   than half a second; in a full run of <Ref Func="PerfectId_DatabaseTest"/>
+#!   on the machine above, the average time per group was 45 ms, and the
+#!   slowest group took about 0.4 seconds.
+#!   <P/>
+#!   The following table compares <C>PerfectId</C> with &GAP;'s original
+#!   method for <C>PerfectIdentification</C>, which tests
+#!   <C>IsomorphismGroups(P, PerfectGroup(n,l))</C> for
+#!   <M>l=N,N-1,\ldots</M> until it finds the group, where <M>N</M> is the
+#!   number of perfect groups of order <M>n=|P|</M>.  For each order, both
+#!   methods were timed on the machine above on randomly conjugated copies
+#!   of 20 randomly chosen catalogue groups (all 7 groups for order 15360).
+#!   The table shows the median, smallest and largest speed-up factor
+#!   (&GAP; runtime divided by <C>PerfectId</C> runtime), rounded to two
+#!   significant digits.  The factor depends strongly on the group, since
+#!   for <C>PerfectGroup(n,k)</C> the original method needs about
+#!   <M>N-k</M> isomorphism tests.  For order 172032, one comparison was
+#!   stopped after 55 minutes; it is counted with a factor of more than
+#!   7000.
 #!   <Table Align="|l|r|r|r|r|r|r|r|">
 #!   <HorLine/>
 #!   <Row><Item>Order</Item><Item>15360</Item><Item>30720</Item>
 #!   <Item>43008</Item><Item>61440</Item><Item>86016</Item>
 #!   <Item>122880</Item><Item>172032</Item></Row>
 #!   <HorLine/>
-#!   <Row><Item>Typical speed-up factor</Item><Item>56</Item>
-#!   <Item>195</Item><Item>145</Item><Item>293</Item>
-#!   <Item>187</Item><Item>128</Item><Item>90</Item></Row>
+#!   <Row><Item>Median</Item><Item>67</Item>
+#!   <Item>470</Item><Item>230</Item><Item>1800</Item>
+#!   <Item>320</Item><Item>2000</Item><Item>780</Item></Row>
+#!   <Row><Item>Smallest</Item><Item>20</Item>
+#!   <Item>37</Item><Item>95</Item><Item>270</Item>
+#!   <Item>62</Item><Item>180</Item><Item>57</Item></Row>
+#!   <Row><Item>Largest</Item><Item>2200</Item>
+#!   <Item>3500</Item><Item>2300</Item><Item>17000</Item>
+#!   <Item>4500</Item><Item>10000</Item><Item>&gt;7000</Item></Row>
 #!   <HorLine/>
 #!   </Table>
 #!   The benchmarking functions in the <F>tst</F> folder of the package
@@ -124,7 +145,8 @@
 #!   cost-sensitive: at each node the invariant was chosen to keep the expected
 #!   runtime low, so that expensive invariants are only evaluated for small
 #!   sets of candidates.  Most trees have depth one or two; the deepest
-#!   tree, for the order 122880 with 258 groups, has depth five.
+#!   trees, for the orders 122880 (258 groups) and 1843200 (113 groups),
+#!   have depth five.
 #!   <P/>
 #!   Seven nodes, for 16 groups of the orders 7200, 61440, 122880 and
 #!   172032, use the standard presentation of a Sylow <M>2</M>-subgroup
@@ -155,10 +177,10 @@
 #!   groups, provided that <M>n=|P|</M> is one of the orders returned by
 #!   <Ref Func="PerfectIdRange"/>; otherwise <K>fail</K> is returned.
 #!   <P/>
-#!   &GAP; must already know that <A>P</A> is perfect, that is,
-#!   <C>HasIsPerfectGroup(P)</C> must be <K>true</K>; call
-#!   <C>IsPerfectGroup(P)</C> first if necessary.  If <A>P</A> is not perfect,
-#!   then <K>fail</K> is returned.
+#!   If it is not yet known whether <A>P</A> is perfect, then this is tested
+#!   first with <C>IsPerfectGroup(P)</C> (unless the option
+#!   <C>IsPerfect</C> below is given).  If <A>P</A> is not perfect, then
+#!   <K>fail</K> is returned.
 #!   <P/>
 #!   A successful identification is stored in the attribute
 #!   <C>PerfectIdentification(P)</C>.  If this attribute is already known,
@@ -171,17 +193,24 @@
 #!   <Mark><C>IsPerfect := true</C></Mark>
 #!   <Item>
 #!     The caller guarantees that <A>P</A> is perfect; this is not checked.
+#!     If <A>P</A> is not perfect, then the result is undefined.
 #!   </Item>
 #!   <Mark><C>return_record := true</C></Mark>
 #!   <Item>
-#!     Return a record with the components <C>status</C>
-#!     (<C>"unique"</C>, <C>"stored"</C>, <C>"not_perfect"</C>,
-#!     <C>"order_not_covered"</C> or <C>"no_match"</C>), <C>order</C>,
+#!     Return a record with the components <C>status</C>, <C>order</C>,
 #!     <C>identifier</C> (the result described above), <C>stages</C> (the
 #!     list of pairs <C>[name, runtime]</C> of the invariants that were
 #!     evaluated, with their runtimes in milliseconds) and
 #!     <C>runtime_ms</C>.  These runtimes are wall-clock times, so that they
 #!     include the time of the external <C>pq</C> program of <Package>ANUPQ</Package>.
+#!     The status is one of the following strings:
+#!     <C>"identified"</C> (identified by the method of Section
+#!     <Ref Sect="Section_HowItWorks"/>), <C>"stored"</C> (the attribute
+#!     <C>PerfectIdentification</C> was already known), <C>"not_perfect"</C>
+#!     (<A>P</A> is not perfect), <C>"order_not_covered"</C> (<M>|P|</M> is
+#!     not in <Ref Func="PerfectIdRange"/>) or <C>"no_match"</C> (an
+#!     invariant took a value that is not stored in the decision tree; this
+#!     cannot happen for perfect groups of a covered order).
 #!   </Item>
 #!   </List>
 DeclareGlobalFunction("PerfectId");
@@ -197,14 +226,13 @@ DeclareGlobalFunction("PerfectId");
 #! gap> PerfectId(G);
 #! [ 1344, 1 ]
 #! gap> H := SemidirectProduct(SL(2,9), GF(9)^2);;
-#! gap> IsPerfectGroup(H);;
 #! gap> PerfectId(H);
 #! [ 58320, 2 ]
 #! gap> S := SymmetricGroup(5);;
-#! gap> IsPerfectGroup(S);
-#! false
 #! gap> PerfectId(S);
 #! fail
+#! gap> IsPerfectGroup(S);
+#! false
 #! @EndExampleSession
 #!   The next example shows the runtime (in milliseconds) for an isomorphic
 #!   copy of a library group of order 122880, and
@@ -222,7 +250,7 @@ DeclareGlobalFunction("PerfectId");
 #! true
 #! gap> PerfectId(G); time;
 #! [ 122880, 3 ]
-#! 193
+#! 50
 #! gap> HasPerfectIdentification(G);
 #! true
 #! gap> PerfectId(G); time;
@@ -233,25 +261,25 @@ DeclareGlobalFunction("PerfectId");
 #! 0
 #! @EndLogSession
 #!   With <C>return_record := true</C> one can see which invariants were
-#!   evaluated and how long they took.  For this group, a profile of the
+#!   evaluated and how long they took.  For a copy of
+#!   <C>PerfectGroup(172032,56)</C>, a profile of the
 #!   abelian normal subgroups and the class profiles of the central quotients
 #!   leave two candidates, <C>PerfectGroup(172032,56)</C> and
 #!   <C>PerfectGroup(172032,59)</C>, which are then distinguished by the
 #!   standard presentations of their Sylow <M>2</M>-subgroups, computed with
 #!   <Package>ANUPQ</Package> (without <Package>ANUPQ</Package>, the indices
 #!   of the subgroups returned by <C>LowLayerSubgroups(P,3)</C> are used,
-#!   which takes about three seconds).
+#!   which takes about one second).
 #! @BeginLogSession
 #! gap> G := Group(GeneratorsOfGroup(PerfectGroup(172032, 56)));;
 #! gap> r := PerfectId(G, rec(IsPerfect := true, return_record := true));;
 #! gap> r.identifier; r.status; r.runtime_ms;
 #! [ 172032, 56 ]
-#! "unique"
-#! 1281
+#! "identified"
+#! 209
 #! gap> r.stages;
-#! [ [ "normal_abelian_subgroup_profile", 725 ],
-#!   [ "central_quotient_class_profiles", 261 ],
-#!   [ "sylow2_standard_code", 294 ] ]
+#! [ [ "normal_abelian_subgroup_profile", 35 ],
+#!   [ "central_quotient_class_profiles", 58 ], [ "sylow2_standard_code", 116 ] ]
 #! @EndLogSession
 
 #! @Arguments
@@ -322,8 +350,8 @@ DeclareGlobalFunction("PerfectIdRange");
 #!   A line is printed for every order, and a warning for every wrong
 #!   identification.  At the end, the function prints the number of wrong
 #!   identifications, the average runtime per group, and the 30 slowest
-#!   groups with their (wall-clock) runtimes.  On a desktop computer, the
-#!   full test takes about 4 minutes.
+#!   groups with their (wall-clock) runtimes.  On an Apple M4, the full test
+#!   takes about 3 minutes.
 DeclareGlobalFunction("PerfectId_DatabaseTest");
 
 #!   For example, for the orders 960, 7680 and 15360:
@@ -334,23 +362,23 @@ DeclareGlobalFunction("PerfectId_DatabaseTest");
 #! order 15360 with 7 groups
 #!
 #! 14 groups, 0 wrong identifications
-#! average time per group: 44 ms
-#! average time per group, orders with more than one group: 44 ms
+#! average time per group: 13 ms
+#! average time per group, orders with more than one group: 13 ms
 #! the 14 slowest groups:
-#!   1.  [ 15360, 6 ]        70 ms
-#!   2.  [ 15360, 7 ]        68 ms
-#!   3.  [ 15360, 3 ]        60 ms
-#!   4.  [ 15360, 5 ]        59 ms
-#!   5.  [ 7680, 3 ]         54 ms
-#!   6.  [ 15360, 4 ]        51 ms
-#!   7.  [ 7680, 1 ]         49 ms
-#!   8.  [ 7680, 2 ]         47 ms
-#!   9.  [ 7680, 4 ]         46 ms
-#!  10.  [ 7680, 5 ]         38 ms
-#!  11.  [ 960, 1 ]          32 ms
-#!  12.  [ 960, 2 ]          27 ms
-#!  13.  [ 15360, 1 ]         6 ms
-#!  14.  [ 15360, 2 ]         6 ms
+#!   1.  [ 15360, 6 ]        22 ms
+#!   2.  [ 15360, 7 ]        22 ms
+#!   3.  [ 15360, 3 ]        20 ms
+#!   4.  [ 15360, 5 ]        20 ms
+#!   5.  [ 15360, 4 ]        15 ms
+#!   6.  [ 7680, 1 ]         14 ms
+#!   7.  [ 7680, 2 ]         14 ms
+#!   8.  [ 7680, 3 ]         14 ms
+#!   9.  [ 7680, 5 ]         12 ms
+#!  10.  [ 7680, 4 ]         11 ms
+#!  11.  [ 960, 1 ]           9 ms
+#!  12.  [ 960, 2 ]           7 ms
+#!  13.  [ 15360, 1 ]         3 ms
+#!  14.  [ 15360, 2 ]         3 ms
 #! true
 #! @EndLogSession
 #!   The folder <F>tst</F> of the package contains further benchmarking

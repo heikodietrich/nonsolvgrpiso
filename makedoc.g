@@ -47,7 +47,7 @@ for file in DirectoryContents("doc") do
   if ForAny([".aux", ".bbl", ".blg", ".brf", ".idx", ".ilg", ".ind", ".log", ".out",
              ".pnr", ".tex", ".toc", ".xml", "_mj.html"],
             ext -> EndsWith(file, ext))
-     or file in ["chooser.html", "lefttoc.css", "nocolorprompt.css",
+     or file in ["chooser.html", "dark.css", "lefttoc.css", "nocolorprompt.css",
                  "ragged.css", "rainbow.js", "times.css", "toggless.css",
                  "toggless.js"] then
     RemoveFile(Filename(Directory("doc"), file));

@@ -13,9 +13,9 @@
 ##    Benchmarks fresh random conjugates of every group in the PerfectId
 ##    catalogue and prints a horizontal table of median identification times
 ##    for orders 43008, 61440, 86016, 122880, 172032, and 230400, plus one
-##    pooled median for all other groups (the table in Section 1.1 of the
+##    pooled median for all other groups (the table in Section 2.1 of the
 ##    manual).  Each repetition tests every catalogue group once.  The
-##    default is ten repetitions (10,650 timed identifications, which may
+##    default is ten repetitions (25,200 timed identifications, which may
 ##    take tens of minutes).  Returns a record with the repetition count,
 ##    the category medians in milliseconds, and the timing samples.
 ##

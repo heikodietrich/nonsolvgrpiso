@@ -287,6 +287,7 @@ nsgi_Invariants.low_layer_subgroups_3 := G ->
   Collected(List(LowLayerSubgroups(G, 3), H -> Index(G, H)));
 
 ##  For the classes of maximal subgroups M: [ |M|, number of classes of M ].
+##  (Not used in the current trees; available for nsgi_BuildTree.)
 nsgi_Invariants.maximal_subgroup_profile := G ->
   Collected(List(MaximalSubgroupClassReps(G), M ->
     [Size(M), NrConjugacyClasses(M)]));
@@ -298,6 +299,7 @@ nsgi_Invariants.maximal_subgroup_abelian_profile := G ->
 
 ##  For the classes of maximal subgroups M: the multiset of pairs
 ##  [element order, class size] of a Sylow 2-subgroup of M.
+##  (Not used in the current trees; available for nsgi_BuildTree.)
 nsgi_Invariants.maximal_subgroup_sylow2_class_profile := G ->
   Collected(List(MaximalSubgroupClassReps(G), M ->
     Collected(List(ConjugacyClasses(
@@ -313,8 +315,9 @@ nsgi_Invariants.maxsub_sylow2_order_counts_122880_119_120 := G ->
   nsgi_MaxSubSylow2OrderClassCounts(G, 24576, [3]);
 nsgi_Invariants.maxsub_sylow2_order_counts_122880_152_155 := G ->
   nsgi_MaxSubSylow2OrderClassCounts(G, 7680, [2, 2]);
-nsgi_Invariants.maxsub_sylow2_order_counts_122880_168_170 := G ->
-  nsgi_MaxSubSylow2OrderClassCounts(G, 7680, [2, 2]);
+##  The same invariant; both names are stage names in the stored trees.
+nsgi_Invariants.maxsub_sylow2_order_counts_122880_168_170 :=
+  nsgi_Invariants.maxsub_sylow2_order_counts_122880_152_155;
 nsgi_Invariants.maxsub_sylow2_order_counts_122880_184_185 := G ->
   nsgi_MaxSubSylow2OrderClassCounts(G, 7680, [4]);
 
@@ -353,6 +356,7 @@ end;
 ##  class profile of Q = G/N and, recursively, the class profiles of Q/M for
 ##  the characteristic subgroups 1 < M < Q of Z(Q).  Entries are sorted, so
 ##  the value does not depend on the order in which subgroups are enumerated.
+##  (Not used in the current trees; available for nsgi_BuildTree.)
 nsgi_Invariants.recursive_quotient_classes := function(G)
   local byString, Z, ans, N, Q, entry, sub;
   byString := function(a, b) return String(a) < String(b); end;
@@ -487,9 +491,19 @@ end;
 ##  Sylow 2-subgroups of order 2^13 it stops with an integer overflow), so
 ##  the tree nodes using this invariant have a fallback subtree.  The pq
 ##  program runs as a separate process, so its time is not part of Runtime().
+##
+##  GAP has no documented way to catch an error, so the expected pq errors
+##  are caught with the kernel function CALL_WITH_CATCH; meanwhile break
+##  loops and error messages are switched off.  The previous values of
+##  BreakOnError, SilentNonInteractiveErrors and the info levels are
+##  restored after CALL_WITH_CATCH returns, also if an error occurred.  After
+##  a failed call, the stream of the pq process (an internal component of
+##  ANUPQData) is closed, if it exists.  If any of these internals is
+##  missing, the invariant returns fail, so that the fallback is used.
 nsgi_Invariants.sylow2_standard_code := function(G)
   local S, info, levels, silent, breaks, result, ni, i;
-  if not IsPackageLoaded("anupq") then
+  if not IsPackageLoaded("anupq") or not IsBoundGlobal("CALL_WITH_CATCH")
+     or not IsBoundGlobal("EpimorphismStandardPresentation") then
     return fail;
   fi;
   S := nsgi_Sylow2Pc(G);
@@ -503,7 +517,7 @@ nsgi_Invariants.sylow2_standard_code := function(G)
   od;
   SilentNonInteractiveErrors := true;
   BreakOnError := false;
-  result := CALL_WITH_CATCH(function()
+  result := ValueGlobal("CALL_WITH_CATCH")(function()
     local epi, Q;
     epi := ValueGlobal("EpimorphismStandardPresentation")(S : Prime := 2);
     Q := PcGroupFpGroup(Range(epi));
@@ -512,11 +526,11 @@ nsgi_Invariants.sylow2_standard_code := function(G)
     fi;
     return CodePcGroup(Q);
   end, []);
-  if result[1] <> true then
+  if result[1] <> true and IsBoundGlobal("ANUPQData") then
     # make sure that the pq process of the failed call has ended
     ni := ValueGlobal("ANUPQData");
-    if IsBound(ni.ni) and IsBound(ni.ni.stream) then
-      CALL_WITH_CATCH(CloseStream, [ni.ni.stream]);
+    if IsRecord(ni) and IsBound(ni.ni) and IsBound(ni.ni.stream) then
+      ValueGlobal("CALL_WITH_CATCH")(CloseStream, [ni.ni.stream]);
     fi;
   fi;
   BreakOnError := breaks;
@@ -684,23 +698,32 @@ end;
 ##  preference AtlasRepAccessRemoteFiles), it then tries to download this
 ##  program, which can take seconds (or longer without a network) and does
 ##  not change the result.  Hence remote access is switched off while the
-##  invariant is evaluated.
+##  invariant is evaluated, and switched on again afterwards.  If the
+##  evaluation is interrupted (for example by the user), then the switched
+##  off preference is recorded in nsgi_AtlasRepState and restored by the
+##  next call of nsgi_Invariant, or by calling nsgi_RestoreAtlasRepRemote().
 ##
+BindGlobal("nsgi_AtlasRepState", rec(switched_off := false));
+
+BindGlobal("nsgi_RestoreAtlasRepRemote", function()
+  if nsgi_AtlasRepState.switched_off then
+    SetUserPreference("AtlasRep", "AtlasRepAccessRemoteFiles", true);
+    nsgi_AtlasRepState.switched_off := false;
+  fi;
+end);
+
 BindGlobal("nsgi_Invariant", function(G, name)
-  local remote, value;
+  local value;
   if not IsBound(nsgi_Invariants.(name)) then
     Error("PerfectId: unknown invariant \"", name, "\"");
   fi;
-  remote := false;
-  if IsPackageLoaded("atlasrep") then
-    remote := UserPreference("AtlasRep", "AtlasRepAccessRemoteFiles");
-  fi;
-  if remote = true then
+  nsgi_RestoreAtlasRepRemote();
+  if IsPackageLoaded("atlasrep") and
+     UserPreference("AtlasRep", "AtlasRepAccessRemoteFiles") = true then
+    nsgi_AtlasRepState.switched_off := true;
     SetUserPreference("AtlasRep", "AtlasRepAccessRemoteFiles", false);
   fi;
   value := nsgi_Invariants.(name)(G);
-  if remote = true then
-    SetUserPreference("AtlasRep", "AtlasRepAccessRemoteFiles", true);
-  fi;
+  nsgi_RestoreAtlasRepRemote();
   return value;
 end);

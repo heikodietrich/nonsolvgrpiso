@@ -2,11 +2,11 @@
   
   [1XReferences[101X
   
-  [[20XAD[120X]  [16XArcher,  C.  and  Dietrich,  H.[116X,  [17XEffective  isomorphism  testing  for
-  non-solvable groups I[117X, (In preparation).
+  [[20XAD[120X]  [16XArcher,  C.  and  Dietrich,  H.[116X,  [17XSupplement flags and isomorphisms of
+  non-solvable groups[117X, (In preparation).
   
   [[20XGNOH25[120X]  [16XGamble,  G.,  Nickel,  W.,  O'Brien,  E.  and Horn, M.[116X, [17XANUPQ, ANU
-  p-Quotient,       Version       3.3.2[117X       (2025),       (GAP      package,
+  p-Quotient,       Version       3.3.3[117X       (2025),       (GAP      package,
   https://gap-packages.github.io/anupq/).
   
   [[20XHer69[120X]   [16XHerzog,  M.[116X,  [17XOn  finite  groups  with  independent  cyclic  Sylow
@@ -17,11 +17,14 @@
   (With an appendix by W. Hanrath).
   
   [[20XHul22[120X]  [16XHulpke,  A.[116X,  [17XThe  perfect groups of order up to two million[117X, [18XMath.
-  Comp.[118X, [19X91[119X (2022), 1007--1017.
+  Comp.[118X, [19X91[119X, 334 (2022), 1007--1017 (https://doi.org/10.1090/mcom/3684).
   
-  [[20XNS+25[120X]  [16XNeunh{\"o}ffer,  M.,  Seress, {. and others, [116X, [17Xrecog, A package for
-  constructive  recognition  of  permutation  and matrix groups, Version 1.4.4[117X
-  (2025), (GAP package, https://gap-packages.github.io/recog/).
+  [[20XHul26[120X]  [16XHulpke,  A.[116X, [17XPerfGrp, GAP Library of Finite Perfect Groups, Version
+  1.0.0[117X (2026), (GAP package, https://gap-packages.github.io/perfgrp/).
+  
+  [[20XNS+26[120X]  [16XNeunhöffer,  M.,  Seress,  Á.  and  others[116X,  [17Xrecog,  A  package for
+  constructive  recognition  of  permutation  and matrix groups, Version 1.5.1[117X
+  (2026), (GAP package, https://gap-packages.github.io/recog/).
   
   
   

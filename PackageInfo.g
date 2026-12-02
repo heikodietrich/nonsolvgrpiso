@@ -17,13 +17,17 @@ Persons := [
     Email := "claudearcher@yahoo.fr",
     IsAuthor := true,
     IsMaintainer := true,
+    Place := "Brussels, Belgium",
   ),
   rec(
     FirstNames := "Heiko",
     LastName := "Dietrich",
     Email := "heiko.dietrich@monash.edu",
+    GitHubUsername := "heikodietrich",
     IsAuthor := true,
     IsMaintainer := true,
+    Place := "Clayton, VIC, Australia",
+    Institution := "School of Mathematics, Monash University",
   ),
 ],
 
@@ -66,28 +70,7 @@ Dependencies := rec(
   ExternalConditions := [ ],
 ),
 
-AvailabilityTest := function()
-  local anupqInfo;
-
-  # ANUPQ is suggested and should still load automatically, but its banner
-  # duplicates the nonsolvgrpiso announcement.  This test runs before GAP
-  # loads dependencies, so the banner can be suppressed for this load only.
-  if IsBound(GAPInfo.PackagesInfo.anupq) then
-    for anupqInfo in GAPInfo.PackagesInfo.anupq do
-      if IsBound(anupqInfo.BannerFunction)
-         and not IsBound(anupqInfo.NonsolvGrpIsoOriginalBannerFunction) then
-        anupqInfo.NonsolvGrpIsoOriginalBannerFunction :=
-            anupqInfo.BannerFunction;
-        anupqInfo.BannerFunction := function(info)
-          info.BannerFunction := info.NonsolvGrpIsoOriginalBannerFunction;
-          Unbind(info.NonsolvGrpIsoOriginalBannerFunction);
-          return "";
-        end;
-      fi;
-    od;
-  fi;
-  return true;
-end,
+AvailabilityTest := ReturnTrue,
 
 TestFile := "tst/testall.g",
 

@@ -9,21 +9,24 @@ true
 gap> Filtered(SizesPerfectGroups(), n -> not n in orders);
 [ 245760, 344064, 491520, 688128, 983040, 1376256, 1966080 ]
 
-# PerfectId needs to know that the group is perfect
+# PerfectId tests whether the group is perfect if this is not yet known
 gap> G := Group(GeneratorsOfGroup(PerfectGroup(7680, 3)));;
-gap> PerfectId(G);
-Error, PerfectId: GAP does not know whether G is perfect; call IsPerfectGroup(\
-G) first
-gap> IsPerfectGroup(G);
-true
+gap> HasIsPerfectGroup(G);
+false
 gap> PerfectId(G);
 [ 7680, 3 ]
-gap> HasPerfectIdentification(G);
+gap> HasIsPerfectGroup(G) and HasPerfectIdentification(G);
 true
+gap> G := Group(GeneratorsOfGroup(PerfectGroup(7680, 4)));;
+gap> r := PerfectId(G, rec(return_record := true));;
+gap> [r.status, r.identifier];
+[ "identified", [ 7680, 4 ] ]
 
 # groups that are not perfect, orders that are not covered
 gap> G := SymmetricGroup(5);; IsPerfectGroup(G);; PerfectId(G);
 fail
+gap> PerfectId(SymmetricGroup(6), rec(return_record := true)).status;
+"not_perfect"
 gap> G := Group(GeneratorsOfGroup(PerfectGroup(245760, 1)));;
 gap> PerfectId(G, rec(IsPerfect := true, return_record := true)).status;
 "order_not_covered"

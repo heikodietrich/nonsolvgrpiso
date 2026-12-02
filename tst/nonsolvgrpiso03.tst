@@ -10,7 +10,7 @@
 #
 gap> START_TEST("nonsolvgrpiso03.tst");
 
-# doc/_Chapter_cons.xml:38-53
+# doc/_Chapter_cons.xml:44-59
 gap> grp := v -> Group( (4,5)^v[1] * (8,9,10,11),
 >        (4,5)^v[2] * (12,13,14,15), (4,5)^v[3] * (16,17,18,19),
 >        (4,5)^v[4] * (6,7), (8,10)(9,11), (12,14)(13,15),
@@ -26,7 +26,7 @@ true
 gap> IsomorphismNonsolvableGroups_inP( G1, G2 );
 false
 
-# doc/_Chapter_cons.xml:60-72
+# doc/_Chapter_cons.xml:65-77
 gap> M := DirectProduct( MathieuGroup( 23 ),
 >                        CyclicGroup( IsPermGroup, 2 ) );;
 gap> IsIsomorphicNonsolvableGroups_inP( M, M^(1,2) );

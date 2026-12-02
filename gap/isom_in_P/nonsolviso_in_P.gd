@@ -17,7 +17,7 @@
 
 #! @Section Overview
 #! @SectionLabel Overview
-#!   This package will contain functions for constructive and
+#!   This package provides functions for constructive and
 #!   non-constructive isomorphism testing of finite non-solvable groups.
 #!   Groups whose perfect residuum lies in the class &calP; defined in
 #!   Section <Ref Sect="Section_classP"/> are treated differently from other
@@ -33,7 +33,9 @@
 #!     than <M>2000000</M>, except for the seven orders 245760, 344064,
 #!     491520, 688128, 983040, 1376256 and 1966080, with a group in the
 #!     library of perfect groups
-#!     <Cite Key="HP89"/>, <Cite Key="Hul22"/>.
+#!     <Cite Key="HP89"/>, <Cite Key="Hul22"/>; this library is part of
+#!     &GAP; 4.16 and earlier, and of the <Package>PerfGrp</Package> package
+#!     <Cite Key="PerfGrp"/> for later versions of &GAP;.
 #!   </Item>
 #!   <Item>
 #!     <E>Non-constructive isomorphism testing for perfect residua in
@@ -64,6 +66,43 @@
 #!   Pro; this manual has also been created with the assistance of Claude
 #!   Pro.
 
+#! @Section Requirements
+#! @SectionLabel Requirements
+#!   The package requires &GAP; 4.13 or later and the following packages.
+#!   <List>
+#!   <Mark><Package>autpgrp</Package></Mark>
+#!   <Item>
+#!     Automorphism groups of <M>p</M>-groups: the automorphism groups of
+#!     supplement flags that are <M>p</M>-groups (Chapters
+#!     <Ref Chap="Chapter_noncons"/> and <Ref Chap="Chapter_cons"/>), and
+#!     some invariants of Sylow <M>2</M>-subgroups used by
+#!     <Ref Func="PerfectId"/>.
+#!   </Item>
+#!   <Mark><Package>CRISP</Package></Mark>
+#!   <Item>
+#!     Methods for the normal and characteristic subgroups of solvable
+#!     groups; some invariants used by <Ref Func="PerfectId"/> compute the
+#!     characteristic subgroups of a Sylow <M>2</M>-subgroup.
+#!   </Item>
+#!   <Mark><Package>recog</Package></Mark>
+#!   <Item>
+#!     Constructive recognition of <M>PSL(2,p)</M> and <M>SL(2,p)</M>, used
+#!     by <Ref Func="IsomorphismNonsolvableGroups_inP"/> to construct an
+#!     isomorphism between the perfect residua <Cite Key="recog"/>.
+#!   </Item>
+#!   </List>
+#!   The package <Package>ANUPQ</Package> <Cite Key="ANUPQ"/> is suggested:
+#!   seven nodes of the decision trees of <Ref Func="PerfectId"/> use the
+#!   standard presentations of Sylow <M>2</M>-subgroups computed by
+#!   <Package>ANUPQ</Package>; without it, these nodes use other, slower
+#!   invariants, see Section <Ref Sect="Section_HowItWorks"/>.
+#!   <P/>
+#!   All computations are carried out in permutation groups: groups in other
+#!   representations, for example matrix groups or finitely presented groups,
+#!   are first converted with <C>IsomorphismPermGroup</C>.  For large matrix
+#!   groups, this conversion can take considerably longer than the actual
+#!   identification or isomorphism test.
+
 #! @Section The class of perfect groups
 #! @SectionLabel classP
 #!   An <E>outer involution</E> of a group <M>P</M> is an involution in
@@ -85,10 +124,12 @@
 #!   whether they lie in &calP;: 129 of these 2519 groups lie in &calP;,
 #!   and 63 of these are isomorphic to <M>PSL(2,p)</M> or <M>SL(2,p)</M>.
 #!   <P/>
-#!   The vast majority of non-solvable groups of a given order have a
-#!   perfect residuum in &calP;; for example, more than <M>97</M>% of the
-#!   non-solvable groups of order <M>60\cdot 2^k</M> for <M>k=4,\ldots,9</M>
-#!   have perfect residuum <M>A_5\cong PSL(2,5)</M> or <M>SL(2,5)</M>.
+#!   For the orders considered in <Cite Key="AD"/>, most non-solvable
+#!   groups have a perfect residuum in &calP;; for example, more than
+#!   <M>97</M>% of the non-solvable groups of order <M>60\cdot 2^k</M> for
+#!   <M>k=4,\ldots,9</M> have perfect residuum <M>A_5\cong PSL(2,5)</M> or
+#!   <M>SL(2,5)</M>, and more than <M>99.9</M>% of the non-solvable groups
+#!   of order less than <M>23040</M> have a perfect residuum in &calP;.
 
 #! @Chapter Identification of perfect groups
 #! @ChapterLabel perfectid
@@ -106,24 +147,39 @@
 #! @Arguments G1, G2
 #! @Returns <K>true</K> or <K>false</K>, or <K>fail</K>
 #! @Description
-#!   For non-solvable groups <A>G1</A> and <A>G2</A>, this function
+#!   For finite non-solvable groups <A>G1</A> and <A>G2</A>, this function
 #!   returns <K>true</K> if <A>G1</A> and <A>G2</A> are isomorphic and
-#!   <K>false</K> otherwise.  It returns <K>fail</K> (unsupported) if a
-#!   perfect residuum of <A>G1</A> or <A>G2</A> cannot be identified (that
-#!   is, it is neither <M>PSL(2,p)</M> nor <M>SL(2,p)</M>, and its order is
-#!   not in <Ref Func="PerfectIdRange"/>), or if it does not lie in the
-#!   class &calP; of Section <Ref Sect="Section_classP"/>.
+#!   <K>false</K> otherwise.  It returns <K>fail</K> (unsupported) if the
+#!   perfect residua of <A>G1</A> and <A>G2</A> have the same order and one
+#!   of them cannot be identified (that is, it is neither <M>PSL(2,p)</M>
+#!   nor <M>SL(2,p)</M>, and its order is not in
+#!   <Ref Func="PerfectIdRange"/>), or if the perfect residua are isomorphic
+#!   but do not lie in the class &calP; of Section
+#!   <Ref Sect="Section_classP"/>.  If the groups have different orders, or
+#!   if their perfect residua have different orders or are identified as
+#!   non-isomorphic, then <K>false</K> is returned, also if the perfect
+#!   residua do not lie in &calP;.  An error is raised if <A>G1</A> or
+#!   <A>G2</A> is solvable.
 #!   <P/>
 #!   This is the non-constructive isomorphism test of <Cite Key="AD"/>: no
 #!   isomorphism between <A>G1</A> and <A>G2</A> or between their perfect
-#!   residua is constructed.  The groups can be given in any representation
-#!   for which &GAP; can compute <C>IsomorphismPermGroup</C>.
+#!   residua is constructed.  The supplement flags are compared by
+#!   constructing an isomorphism between the solvable supplements with
+#!   &GAP;'s <C>IsomorphismGroups</C>, and then deciding whether the
+#!   subgroups <M>C_G(P)</M> and <M>Z(P)</M> can be mapped onto each other
+#!   by an automorphism of the supplement; automorphism groups of
+#!   <M>p</M>-groups are computed with <Package>autpgrp</Package>.  The groups
+#!   can be given in any representation for which &GAP; can compute
+#!   <C>IsomorphismPermGroup</C>, see Section
+#!   <Ref Sect="Section_Requirements"/>.
 DeclareGlobalFunction( "IsIsomorphicNonsolvableGroups_inP" );
 
 #!   The following groups of order <M>7680</M> have perfect residuum
-#!   <M>A_5</M> (on the points <M>1,\ldots,5</M>).  The test takes a few
-#!   milliseconds, whereas <C>IsomorphismGroups(G1, G3)</C> did not finish
-#!   within ten minutes.
+#!   <M>A_5</M> (on the points <M>1,\ldots,5</M>).  Both this test and the
+#!   constructive test of Chapter <Ref Chap="Chapter_cons"/> take a few
+#!   milliseconds, whereas &GAP;'s <C>IsomorphismGroups(G1, G3)</C>, which
+#!   also constructs an isomorphism, takes about 20 seconds (on an Apple M4,
+#!   &GAP; 4.16.1).
 #! @BeginExampleSession
 #! gap> grp := v -> Group( (4,5)^v[1] * (8,9,10,11),
 #! >        (4,5)^v[2] * (12,13,14,15), (4,5)^v[3] * (16,17,18,19),
@@ -152,19 +208,26 @@ DeclareGlobalFunction( "IsIsomorphicNonsolvableGroups_inP" );
 #! @Returns an isomorphism from <A>G1</A> to <A>G2</A>, or <K>false</K>, or
 #!   <K>fail</K>
 #! @Description
-#!   For non-solvable groups <A>G1</A> and <A>G2</A>, this function
+#!   For finite non-solvable groups <A>G1</A> and <A>G2</A>, this function
 #!   returns an isomorphism from <A>G1</A> to <A>G2</A> if the groups are
 #!   isomorphic, and <K>false</K> otherwise.  It returns <K>fail</K>
-#!   (unsupported) if a perfect residuum does not lie in the class
-#!   &calP; of Section <Ref Sect="Section_classP"/>.
+#!   (unsupported) if the perfect residua are isomorphic but do not lie in
+#!   the class &calP; of Section <Ref Sect="Section_classP"/>.  If the
+#!   perfect residua are not isomorphic, then <K>false</K> is returned, also
+#!   if they do not lie in &calP;.  An error is raised if <A>G1</A> or
+#!   <A>G2</A> is solvable.  The returned isomorphism is a group
+#!   homomorphism from <A>G1</A> to <A>G2</A> that is known to be bijective.
 #!   <P/>
 #!   This is the constructive isomorphism test of <Cite Key="AD"/>.  It is
 #!   fast if the perfect residua are <M>PSL(2,p)</M> or <M>SL(2,p)</M>, and
-#!   can be slow otherwise.  If a perfect residuum cannot be identified
-#!   (that is, it is neither <M>PSL(2,p)</M> nor <M>SL(2,p)</M>, and its
-#!   order is not in <Ref Func="PerfectIdRange"/>), then the function prints
-#!   the warning <C>warning: fallback branch, likely to be slow</C> and
-#!   continues with a slower method.
+#!   can be slow otherwise.  If the perfect residua have the same order and
+#!   one of them cannot be identified (that is, it is neither
+#!   <M>PSL(2,p)</M> nor <M>SL(2,p)</M>, and its order is not in
+#!   <Ref Func="PerfectIdRange"/>), then the function prints the warning
+#!   <C>warning: fallback branch, likely to be slow</C> and continues with a
+#!   slower method, which decides with <C>IsomorphismGroups</C> and
+#!   <C>AutomorphismGroup</C> whether the perfect residua are isomorphic and
+#!   lie in &calP;.
 DeclareGlobalFunction( "IsomorphismNonsolvableGroups_inP" );
 
 #!   For the groups of the example in Chapter
@@ -234,17 +297,20 @@ DeclareGlobalFunction( "IsomorphismNonsolvableGroups_inP" );
 #!   </Item>
 #!   </List>
 #!   A single test file is run with &GAP;'s function <C>Test</C>, for
-#!   example the tests of the isomorphism tests (about 3 seconds):
+#!   example the tests of the isomorphism tests (about 2 seconds):
 #! @BeginLog
 #! gap> LoadPackage("nonsolvgrpiso");;
 #! gap> Test(Filename(DirectoriesPackageLibrary("nonsolvgrpiso", "tst"),
 #! >                  "isom_in_P.tst"));
+#! isom_in_P.tst
+#! msecs: ...
 #! true
 #! @EndLog
-#!   <C>Test</C> returns <K>true</K> if every input in the file produces the
-#!   stored output; otherwise it prints the differences and returns
-#!   <K>false</K>.  All test files are run with <C>TestDirectory</C> (about
-#!   15 seconds):
+#!   <C>Test</C> prints the name of the test file and its runtime in
+#!   milliseconds.  It returns <K>true</K> if every input in the file
+#!   produces the stored output; otherwise it prints the differences and
+#!   returns <K>false</K>.  All test files are run with <C>TestDirectory</C> (about
+#!   8 seconds):
 #! @BeginLog
 #! gap> TestDirectory(DirectoriesPackageLibrary("nonsolvgrpiso", "tst"));
 #! @EndLog

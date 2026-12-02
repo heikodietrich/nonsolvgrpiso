@@ -91,6 +91,26 @@ gap> Check( PGL(2,31), Relabel( PGL(2,31) ) );
 gap> Check( PGL(2,7), PGL(2,11) );
 [ false, false ]
 
+# groups of the same order whose perfect residua have different orders,
+# and non-isomorphic residua outside \mathcal{P}
+gap> Check( DirectProduct( PSL(2,7), CyclicGroup( IsPermGroup, 5 ) ),
+>           DirectProduct( AlternatingGroup(5), CyclicGroup( IsPermGroup, 14 ) ) );
+[ false, false ]
+gap> M := DirectProduct( MathieuGroup( 23 ), CyclicGroup( IsPermGroup, 2 ) );;
+gap> Check( M, DirectProduct( AlternatingGroup( 5 ),
+>                             CyclicGroup( IsPermGroup, Size( M ) / 60 ) ) );
+[ false, false ]
+gap> Check( DirectProduct( SymmetricGroup( 6 ), CyclicGroup( IsPermGroup, 2 ) ),
+>           DirectProduct( SL(2,9), CyclicGroup( IsPermGroup, 2 ) ) );
+[ false, false ]
+
+# the returned isomorphism is known to be bijective, also for matrix groups
+gap> G := DirectProduct( PGL(2,7), CyclicGroup( IsPermGroup, 4 ) );;
+gap> HasIsBijective( IsomorphismNonsolvableGroups_inP( G, Relabel( G ) ) );
+true
+gap> HasIsBijective( IsomorphismNonsolvableGroups_inP( SL(2,5), Relabel( SL(2,5) ) ) );
+true
+
 # P = A6 does not lie in \mathcal{P}, since |Out(A6)| = 4
 gap> Check( SymmetricGroup( 6 ), Relabel( SymmetricGroup( 6 ) ) );
 [ fail, fail ]
