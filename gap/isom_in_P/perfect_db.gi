@@ -3,7 +3,8 @@
 ##  perfect_db.gi                                      nonsolvgrpiso package
 ##
 ##  The database of the isomorphism tests in nonsolviso_in_P.gi: for every
-##  P = PerfectGroup(n,k) with 1 < n in PerfectIdRange() there is an entry
+##  P = PerfectGroup(n,k) with 1 < n in PerfectIdRange(), except for the
+##  orders 245760, 344064, 491520 and 688128, there is an entry
 ##
 ##    [ n, k, |Z(P)|, |Out(P)|, nr ],
 ##

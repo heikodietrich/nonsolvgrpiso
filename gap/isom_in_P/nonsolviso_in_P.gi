@@ -377,7 +377,8 @@ InstallGlobalFunction( IsomorphismNonsolvableGroups_inP, function( G1, G2 )
     pi := fail;
     # an identified residuum without database entry that is not PSL(2,p)
     # or SL(2,p) is treated like a residuum that cannot be identified
-    # (perfect_db.gi has an entry for every group in PerfectIdRange())
+    # (perfect_db.gi has an entry for every group in PerfectIdRange(),
+    # except for the orders 245760, 344064, 491520 and 688128)
     if not fail in id and id[1] = id[2] and nsgi_IdInClassP( id[1] ) = fail then
         id := [ fail, fail ];
     fi;

@@ -54,14 +54,20 @@
   
   [1X5.2 [33X[0;0YTesting PerfectId[133X[101X
   
-  [1X5.2-1 PerfectId_DatabaseTest[101X
+  [33X[0;0YThere     are     two     test     functions    for    [2XPerfectId[102X    ([14X2.3-1[114X):
+  [2XPerfectId_DatabaseTest_large[102X  ([14X5.2-2[114X)  tests the four orders 245760, 344064,
+  491520  and 688128, which have many perfect groups (582, 291, 1004 and 508),
+  and   [2XPerfectId_DatabaseTest_small[102X   ([14X5.2-1[114X)   tests  all  other  orders  in
+  [2XPerfectIdRange[102X ([14X2.3-2[114X).[133X
   
-  [33X[1;0Y[29X[2XPerfectId_DatabaseTest[102X( [[3Xorders[103X] ) [32X function[133X
+  [1X5.2-1 PerfectId_DatabaseTest_small[101X
+  
+  [33X[1;0Y[29X[2XPerfectId_DatabaseTest_small[102X( [[3Xorders[103X] ) [32X function[133X
   [6XReturns:[106X  [33X[0;10Y[9Xtrue[109X if all identifications are correct, [9Xfalse[109X otherwise[133X
   
-  [33X[0;0YRuns  over  all orders [22Xn[122X in [2XPerfectIdRange[102X ([14X2.3-2[114X) (or over the list [3Xorders[103X)
-  and  over  all  [22Xk[122X,  and  identifies a random conjugate of each library group
-  [10XPerfectGroup(n,k)[110X.[133X
+  [33X[0;0YRuns  over all orders [22Xn[122X in [2XPerfectIdRange[102X ([14X2.3-2[114X) except for 245760, 344064,
+  491520 and 688128 (or over the list [3Xorders[103X) and over all [22Xk[122X, and identifies a
+  random conjugate of each library group [10XPerfectGroup(n,k)[110X.[133X
   
   [33X[0;0YThe   test   groups   are   constructed   as   follows.  The  library  group
   [10XPerfectGroup(n,k)[110X  is  a  permutation group, say of degree [22Xd[122X. Its generators
@@ -81,7 +87,7 @@
   [33X[0;0YFor example, for the orders 960, 7680 and 15360:[133X
   
   [4X[32X  Example  [32X[104X
-    [4X[25Xgap>[125X [27XPerfectId_DatabaseTest([960, 7680, 15360]);[127X[104X
+    [4X[25Xgap>[125X [27XPerfectId_DatabaseTest_small([960, 7680, 15360]);[127X[104X
     [4X[28Xorder 960 with 2 groups[128X[104X
     [4X[28Xorder 7680 with 5 groups[128X[104X
     [4X[28Xorder 15360 with 7 groups[128X[104X
@@ -106,6 +112,16 @@
     [4X[28X 14.  [ 15360, 2 ]         3 ms[128X[104X
     [4X[28Xtrue[128X[104X
   [4X[32X[104X
+  
+  [1X5.2-2 PerfectId_DatabaseTest_large[101X
+  
+  [33X[1;0Y[29X[2XPerfectId_DatabaseTest_large[102X( [[3Xorders[103X] ) [32X function[133X
+  [6XReturns:[106X  [33X[0;10Y[9Xtrue[109X if all identifications are correct, [9Xfalse[109X otherwise[133X
+  
+  [33X[0;0YThe  same  as  [2XPerfectId_DatabaseTest_small[102X  ([14X5.2-1[114X),  for  the  four orders
+  245760,  344064,  491520  and 688128, which have many perfect groups (or for
+  the  list  [3Xorders[103X);  in addition, the average, median and maximal runtime is
+  printed for every order. On an Apple M4, the test takes about 15 minutes.[133X
   
   [33X[0;0YThe  folder  [11Xtst[111X of the package contains further benchmarking functions that
   are   useful   for   debugging   and   runtime  comparisons;  see  the  file

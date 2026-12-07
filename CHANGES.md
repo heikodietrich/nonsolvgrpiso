@@ -1,0 +1,17 @@
+# Changes in the NonsolvGrpIso package
+
+## Version 1.0.1 (07/12/2026)
+
+* `PerfectId` now also identifies the perfect groups of the four orders
+  245760, 344064, 491520 and 688128 (582, 291, 1004 and 508 groups).
+  `PerfectIdRange()` now covers all orders below 2000000 except for
+  983040, 1376256 and 1966080, that is, 4905 groups of 450 orders.
+* `PerfectId_DatabaseTest` has been replaced by two functions:
+  `PerfectId_DatabaseTest_small()` tests all covered orders except the four
+  new ones, and `PerfectId_DatabaseTest_large()` tests the four new orders,
+  which have many perfect groups.
+* The package ANUPQ is now required (it was suggested before).
+
+## Version 1.0.0 (02/12/2026)
+
+* First release.

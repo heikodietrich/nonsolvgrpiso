@@ -4,7 +4,7 @@
 ##
 ##  Tools for maintaining the catalogue: building and writing decision trees.
 ##  These are not needed for identification.  To test a new tree for order
-##  n, use PerfectId_DatabaseTest([n]).
+##  n, use PerfectId_DatabaseTest_small([n]).
 ##
 #############################################################################
 

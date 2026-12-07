@@ -30,8 +30,8 @@
 #!     (Chapter <Ref Chap="Chapter_perfectid"/>):
 #!     <Ref Func="PerfectId"/> is a non-constructive identification test
 #!     for perfect groups; it identifies every perfect group of order less
-#!     than <M>2000000</M>, except for the seven orders 245760, 344064,
-#!     491520, 688128, 983040, 1376256 and 1966080, with a group in the
+#!     than <M>2000000</M>, except for the three orders 983040, 1376256 and
+#!     1966080, with a group in the
 #!     library of perfect groups
 #!     <Cite Key="HP89"/>, <Cite Key="Hul22"/>; this library is part of
 #!     &GAP; 4.16 and earlier, and of the <Package>PerfGrp</Package> package
@@ -78,6 +78,12 @@
 #!     some invariants of Sylow <M>2</M>-subgroups used by
 #!     <Ref Func="PerfectId"/>.
 #!   </Item>
+#!   <Mark><Package>ANUPQ</Package></Mark>
+#!   <Item>
+#!     Some nodes of the decision trees of <Ref Func="PerfectId"/> use the
+#!     standard presentations of Sylow <M>2</M>-subgroups computed by
+#!     <Package>ANUPQ</Package> <Cite Key="ANUPQ"/>.
+#!   </Item>
 #!   <Mark><Package>CRISP</Package></Mark>
 #!   <Item>
 #!     Methods for the normal and characteristic subgroups of solvable
@@ -91,12 +97,6 @@
 #!     isomorphism between the perfect residua <Cite Key="recog"/>.
 #!   </Item>
 #!   </List>
-#!   The package <Package>ANUPQ</Package> <Cite Key="ANUPQ"/> is suggested:
-#!   seven nodes of the decision trees of <Ref Func="PerfectId"/> use the
-#!   standard presentations of Sylow <M>2</M>-subgroups computed by
-#!   <Package>ANUPQ</Package>; without it, these nodes use other, slower
-#!   invariants, see Section <Ref Sect="Section_HowItWorks"/>.
-#!   <P/>
 #!   All computations are carried out in permutation groups: groups in other
 #!   representations, for example matrix groups or finitely presented groups,
 #!   are first converted with <C>IsomorphismPermGroup</C>.  For large matrix
@@ -120,7 +120,8 @@
 #!   constructively, that is, an isomorphism to <M>PSL(2,p)</M> or
 #!   <M>SL(2,p)</M> can be constructed, with the <Package>recog</Package>
 #!   package <Cite Key="recog"/>.  For the perfect groups of order
-#!   <M>n&gt;1</M> in <Ref Func="PerfectIdRange"/>, the package stores
+#!   <M>n&gt;1</M> in <Ref Func="PerfectIdRange"/>, except for the orders
+#!   245760, 344064, 491520 and 688128, the package stores
 #!   whether they lie in &calP;: 129 of these 2519 groups lie in &calP;,
 #!   and 63 of these are isomorphic to <M>PSL(2,p)</M> or <M>SL(2,p)</M>.
 #!   <P/>

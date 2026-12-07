@@ -6,6 +6,20 @@
 ##
 #############################################################################
 
+##  Whether PerfectId identifies all perfect groups of order n: the orders
+##  of the trees in trees_data.g (nsgi_IsCatalogueOrder) and in
+##  trees_large_data.g (nsgi_IsLargeCoveredOrder, see perfectid_large.gi).
+BindGlobal("nsgi_IsCoveredOrder", n ->
+  nsgi_IsCatalogueOrder(n) or nsgi_IsLargeCoveredOrder(n));
+
+##  Identify the perfect group G with the trees for its order.
+BindGlobal("nsgi_IdentifyCovered", function(G)
+  if nsgi_IsLargeCoveredOrder(Size(G)) then
+    return nsgi_IdentifyLarge(G);
+  fi;
+  return nsgi_Identify(G);
+end);
+
 InstallGlobalFunction(PerfectId, function(arg)
   local G, options, result;
   if not Length(arg) in [1, 2] or not IsGroup(arg[1])
@@ -23,12 +37,12 @@ InstallGlobalFunction(PerfectId, function(arg)
                   identifier := PerfectIdentification(G), stages := [],
                   runtime_ms := 0);
   elif IsBound(options.IsPerfect) and options.IsPerfect = true then
-    result := nsgi_Identify(G);
+    result := nsgi_IdentifyCovered(G);
   elif not IsPerfectGroup(G) then
     result := rec(status := "not_perfect", order := Size(G),
                   identifier := fail, stages := [], runtime_ms := 0);
   else
-    result := nsgi_Identify(G);
+    result := nsgi_IdentifyCovered(G);
   fi;
 
   if result.identifier <> fail and not HasPerfectIdentification(G) then
@@ -42,18 +56,17 @@ end);
 
 InstallGlobalFunction(PerfectIdRange, function()
   if nsgi_Cache.orders = fail then
-    nsgi_Cache.orders := Filtered(SizesPerfectGroups(), nsgi_IsCatalogueOrder);
+    nsgi_Cache.orders := Filtered(SizesPerfectGroups(), nsgi_IsCoveredOrder);
   fi;
   return ShallowCopy(nsgi_Cache.orders);
 end);
 
-InstallGlobalFunction(PerfectId_DatabaseTest, function(arg)
-  local orders, times, failures, n, k, P, g, t, id, multi, slowest, i;
-  if Length(arg) = 0 then
-    orders := PerfectIdRange();
-  else
-    orders := arg[1];
-  fi;
+##  The common part of PerfectId_DatabaseTest_small and
+##  PerfectId_DatabaseTest_large: identify a random conjugate of every
+##  PerfectGroup(n,k) for n in orders.  If perorder is true, then the
+##  average, median and maximal runtime is printed for every order.
+BindGlobal("nsgi_DatabaseTest", function(orders, perorder)
+  local times, failures, n, k, P, g, t, id, multi, slowest, i, tn;
   times := [];      # pairs [runtime in ms, [n,k]]
   failures := [];
   for n in orders do
@@ -73,6 +86,14 @@ InstallGlobalFunction(PerfectId_DatabaseTest, function(arg)
         Print("#W  PerfectGroup(", n, ",", k, ") was identified as ", id, "\n");
       fi;
     od;
+    if perorder then
+      tn := SortedList(List(Filtered(times, x -> x[2][1] = n), x -> x[1]));
+      if tn <> [] then
+        Print("  average ", Int(Round(1. * Sum(tn) / Length(tn))),
+              " ms, median ", tn[QuoInt(Length(tn) + 1, 2)],
+              " ms, maximum ", tn[Length(tn)], " ms\n");
+      fi;
+    fi;
   od;
 
   Print("\n", Length(times), " groups, ", Length(failures),
@@ -96,6 +117,26 @@ InstallGlobalFunction(PerfectId_DatabaseTest, function(arg)
   return failures = [];
 end);
 
+InstallGlobalFunction(PerfectId_DatabaseTest_small, function(arg)
+  local orders;
+  if Length(arg) = 0 then
+    orders := Filtered(PerfectIdRange(), n -> not nsgi_IsLargeCoveredOrder(n));
+  else
+    orders := arg[1];
+  fi;
+  return nsgi_DatabaseTest(orders, false);
+end);
+
+InstallGlobalFunction(PerfectId_DatabaseTest_large, function(arg)
+  local orders;
+  if Length(arg) = 0 then
+    orders := nsgi_LargeCoveredOrders();
+  else
+    orders := arg[1];
+  fi;
+  return nsgi_DatabaseTest(orders, true);
+end);
+
 ##  Make PerfectId the preferred method for PerfectIdentification on the
 ##  orders it covers; for all other groups use GAP's methods.
 InstallMethod(PerfectIdentification,
@@ -103,7 +144,7 @@ InstallMethod(PerfectIdentification,
   [IsGroup], 100,
   function(G)
     local id;
-    if not IsFinite(G) or not nsgi_IsCatalogueOrder(Size(G))
+    if not IsFinite(G) or not nsgi_IsCoveredOrder(Size(G))
        or not IsPerfectGroup(G) then
       TryNextMethod();
     fi;

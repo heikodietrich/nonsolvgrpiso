@@ -13,8 +13,8 @@ package includes:
 
 1. **Identification of perfect groups:** `PerfectId` is a non-constructive
    identification test for perfect groups; it identifies every perfect group
-   of order less than 2000000, except for the seven orders 245760, 344064,
-   491520, 688128, 983040, 1376256 and 1966080, with a group in GAP's library
+   of order less than 2000000, except for the three orders 983040, 1376256
+   and 1966080, with a group in GAP's library
    of perfect groups [HP89, Hul22] (part of GAP 4.16 and earlier, and of the
    PerfGrp package [PerfGrp] for later versions of GAP). The average
    identification time is 45 ms (49 ms for the orders with more than one
@@ -39,7 +39,7 @@ The final code has been improved, streamlined, and tested with Claude Pro.
 |---|---|
 | **`IsIsomorphicNonsolvableGroups_inP(G1, G2)`** | `true` or `false` if the non-solvable groups `G1` and `G2` are isomorphic or not, without constructing an isomorphism; `fail` (unsupported) if the perfect residua have the same order and one of them cannot be identified, or if they are isomorphic but do not lie in the class 𝒫 |
 | **`IsomorphismNonsolvableGroups_inP(G1, G2)`** | an isomorphism `G1 -> G2`, or `false` if the groups are not isomorphic; `fail` (unsupported) if the perfect residua are isomorphic but do not lie in 𝒫. Fast if the perfect residua are PSL(2,p) or SL(2,p), slower otherwise |
-| **`PerfectId(P)`** | `[n,k]` such that the perfect group `P` is isomorphic to `PerfectGroup(n,k)`, for all orders `n < 2000000` except seven orders (see below), or `fail` |
+| **`PerfectId(P)`** | `[n,k]` such that the perfect group `P` is isomorphic to `PerfectGroup(n,k)`, for all orders `n < 2000000` except three orders (see below), or `fail` |
 
 Both isomorphism tests return `false` if the groups have different orders,
 or if their perfect residua have different orders or are identified as
@@ -71,7 +71,8 @@ which also constructs an isomorphism, takes about 20 seconds (Apple M4,
 GAP 4.16.1).
 
 Further public functions: `PerfectIdRange()` (the orders covered by
-`PerfectId`) and `PerfectId_DatabaseTest()` (see *Tests*). The package also
+`PerfectId`), `PerfectId_DatabaseTest_small()` and
+`PerfectId_DatabaseTest_large()` (see *Tests*). The package also
 installs a method for GAP's attribute `PerfectIdentification`, which uses
 `PerfectId` for the covered orders. All other functions and variables are
 internal and start with `nsgi_`.
@@ -83,16 +84,13 @@ The package requires GAP 4.13 or later and the following packages:
 * **autpgrp**: automorphism groups of p-groups, for supplement flags that
   are p-groups and for some invariants of Sylow 2-subgroups used by
   `PerfectId`;
+* **ANUPQ** [ANUPQ]: some nodes of the decision trees of `PerfectId` use the
+  standard presentations of Sylow 2-subgroups computed by ANUPQ;
 * **CRISP**: methods for the normal and characteristic subgroups of
   solvable groups; some invariants used by `PerfectId` compute the
   characteristic subgroups of a Sylow 2-subgroup;
 * **recog**: constructive recognition of PSL(2,p) and SL(2,p), used by
   `IsomorphismNonsolvableGroups_inP` [recog].
-
-ANUPQ [ANUPQ] is suggested: seven nodes of the decision trees of `PerfectId`
-use the standard presentations of Sylow 2-subgroups computed by ANUPQ;
-without it, these nodes use other, slower invariants (see *How PerfectId
-works*).
 
 All computations are carried out in permutation groups: groups in other
 representations (for example matrix groups or finitely presented groups) are
@@ -125,9 +123,9 @@ non-solvable groups of order less than 23040 have a perfect residuum in 𝒫
 
 `PerfectId(P)` returns `[n,k]` such that the perfect group `P` is isomorphic
 to `PerfectGroup(n,k)`, quickly and without isomorphism tests. It currently
-identifies every perfect group of order less than 2000000, except for the seven
-orders 245760, 344064, 491520, 688128, 983040, 1376256 and 1966080, that is,
-all 2520 groups of the 446 orders returned by `PerfectIdRange()`; for groups
+identifies every perfect group of order less than 2000000, except for the three
+orders 983040, 1376256 and 1966080, that is,
+all 4905 groups of the 450 orders returned by `PerfectIdRange()`; for groups
 of other orders it returns `fail`. Extending the functionality to further
 orders is work in progress.
 
@@ -144,16 +142,19 @@ orders is work in progress.
 * The package installs a method for `PerfectIdentification`, so
   `PerfectIdentification(P)` uses `PerfectId` for the covered orders and
   GAP's own methods otherwise.
-* `PerfectId_DatabaseTest()` identifies a random conjugate of every group
-  `PerfectGroup(n,k)` with `n` in `PerfectIdRange()`, and prints the average
-  runtime per group and the 30 slowest groups.
+* `PerfectId_DatabaseTest_small()` identifies a random conjugate of every
+  group `PerfectGroup(n,k)` with `n` in `PerfectIdRange()`, except for the
+  orders 245760, 344064, 491520 and 688128, and prints the average runtime
+  per group and the 30 slowest groups. `PerfectId_DatabaseTest_large()` does
+  the same for these four orders, which have many perfect groups (582, 291,
+  1004 and 508).
 
 ### How PerfectId works
 
 Let `G` be a perfect group of order `n` covered by the catalogue.
 
 1. **Single group.** If the library contains only one perfect group of order
-   `n` (238 of the 446 orders), the answer is `[n,1]`.
+   `n` (238 of the 450 orders), the answer is `[n,1]`.
 
 2. **Representation.** If `G` is not a permutation group, it is first
    converted with `IsomorphismPermGroup`. Permutation groups of degree more
@@ -273,10 +274,12 @@ gap/isom_in_P/perfect_db.gi        |Z(P)|, |Out(P)| and the classes of outer
                                    order in PerfectIdRange()
                                    (nsgi_PerfectDatabase)
 gap/perfectid/perfectid.gd         declarations of PerfectId, PerfectIdRange,
-                                   PerfectId_DatabaseTest; chapter 2 and
+                                   PerfectId_DatabaseTest_small/_large;
+                                   chapter 2 and
                                    Section 5.2 of the manual
 gap/perfectid/perfectid.gi         PerfectId, PerfectIdRange,
-                                   PerfectId_DatabaseTest, method for
+                                   PerfectId_DatabaseTest_small/_large,
+                                   method for
                                    PerfectIdentification
 gap/perfectid/trees.gi             loading and walking the decision trees
 gap/perfectid/invariants.gi        the invariants (record nsgi_Invariants)
@@ -338,14 +341,18 @@ isomorphism: the images of the generators must define a homomorphism
 (`GroupHomomorphismByImages` does not return `fail`), which must be bijective.
 
 The full test of `PerfectId` identifies a random conjugate of every catalogue
-group (about 3 minutes):
+group. It is split into two parts: `PerfectId_DatabaseTest_small()` tests
+all orders except 245760, 344064, 491520 and 688128 (about 3 minutes), and
+`PerfectId_DatabaseTest_large()` tests these four orders, which have many
+perfect groups (about 15 minutes):
 
 ```gap
 gap> LoadPackage("nonsolvgrpiso");;
-gap> PerfectId_DatabaseTest();
+gap> PerfectId_DatabaseTest_small();
+gap> PerfectId_DatabaseTest_large();
 ```
 
-`PerfectId_DatabaseTest([960, 7680])` tests only the given orders. The file
+`PerfectId_DatabaseTest_small([960, 7680])` tests only the given orders. The file
 `tst/benchmarks.g` contains further benchmarking functions for `PerfectId`;
 see the comments at the top of the file:
 
@@ -364,7 +371,7 @@ To add an order `n`, choose a list of invariants (names of components of
 gap> t := nsgi_BuildTree(n, ["centre", "class_profile",
 >        "sylow2_class_centralizer_profile", "aut_sylow2", "power_maps"]);;
 gap> nsgi_WriteTree(t);
-gap> PerfectId_DatabaseTest([n]);
+gap> PerfectId_DatabaseTest_small([n]);
 ```
 
 `nsgi_BuildTree` uses, at each node, the first invariant in the list that
