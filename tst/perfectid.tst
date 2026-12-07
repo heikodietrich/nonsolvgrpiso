@@ -1,13 +1,13 @@
 gap> START_TEST("perfectid.tst");
 gap> orders := PerfectIdRange();;
 gap> Length(orders);
-446
+450
 gap> Sum(orders, NrPerfectGroups);
-2520
-gap> orders = Filtered(SizesPerfectGroups(), n -> n < 245760 or NrPerfectGroups(n) <= 50 or n in [737280, 1290240, 1843200]);
+4905
+gap> orders = Filtered(SizesPerfectGroups(), n -> n < 983040 or NrPerfectGroups(n) <= 50 or n in [1290240, 1843200]);
 true
 gap> Filtered(SizesPerfectGroups(), n -> not n in orders);
-[ 245760, 344064, 491520, 688128, 983040, 1376256, 1966080 ]
+[ 983040, 1376256, 1966080 ]
 
 # PerfectId tests whether the group is perfect if this is not yet known
 gap> G := Group(GeneratorsOfGroup(PerfectGroup(7680, 3)));;
@@ -27,7 +27,7 @@ gap> G := SymmetricGroup(5);; IsPerfectGroup(G);; PerfectId(G);
 fail
 gap> PerfectId(SymmetricGroup(6), rec(return_record := true)).status;
 "not_perfect"
-gap> G := Group(GeneratorsOfGroup(PerfectGroup(245760, 1)));;
+gap> G := Group(GeneratorsOfGroup(PerfectGroup(983040, 1)));;
 gap> PerfectId(G, rec(IsPerfect := true, return_record := true)).status;
 "order_not_covered"
 
@@ -54,6 +54,14 @@ true
 gap> ForAll([1..NrPerfectGroups(21504)], k -> PerfectId(Conj(21504, k)) = [21504, k]);
 true
 
+# the orders 245760, 344064, 491520 and 688128 (separate trees)
+gap> ForAll([[245760,1], [245760,516], [344064,100], [344064,260],
+>            [491520,688], [491520,695], [688128,282], [688128,508]],
+>           x -> PerfectId(Conj(x[1], x[2])) = x);
+true
+gap> PerfectIdentification(Group(GeneratorsOfGroup(PerfectGroup(491520, 5))));
+[ 491520, 5 ]
+
 # orders above 245760
 gap> ForAll([[262080,1], [262080,2], [311040,7], [787320,9], [787320,10],
 >            [1105920,33], [1105920,47]], x -> PerfectId(Conj(x[1], x[2])) = x);
@@ -67,6 +75,6 @@ gap> PerfectId(G, rec(IsPerfect := true, return_record := true)).stages;
 # the package defines no other global names starting with PerfectId
 # (PerfectIdentification is GAP's attribute)
 gap> Set(Filtered(NamesGVars(), x -> StartsWith(x, "PerfectId") and IsBoundGlobal(x)));
-[ "PerfectId", "PerfectIdRange", "PerfectId_DatabaseTest", 
-  "PerfectIdentification" ]
+[ "PerfectId", "PerfectIdRange", "PerfectId_DatabaseTest_large", 
+  "PerfectId_DatabaseTest_small", "PerfectIdentification" ]
 gap> STOP_TEST("perfectid.tst");

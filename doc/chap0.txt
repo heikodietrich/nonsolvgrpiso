@@ -6,10 +6,10 @@
            [1X Identification and isomorphisms for non-solvable groups [101X
   
   
-                                     1.0.0
+                                     1.0.1
   
   
-                                2 December 2026
+                                7 December 2026
   
   
                                  Claude Archer
@@ -48,7 +48,8 @@
   5 [33X[0;0YTesting the package[133X
     5.1 [33X[0;0YThe test files[133X
     5.2 [33X[0;0YTesting PerfectId[133X
-      5.2-1 PerfectId_DatabaseTest
+      5.2-1 PerfectId_DatabaseTest_small
+      5.2-2 PerfectId_DatabaseTest_large
   
   
   [32X

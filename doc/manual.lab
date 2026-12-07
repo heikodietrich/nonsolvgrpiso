@@ -24,4 +24,5 @@
 \makelabel{nonsolvgrpiso:PerfectIdRange}{2.3.2}{X7BA9BA8A8409E4B5}
 \makelabel{nonsolvgrpiso:IsIsomorphicNonsolvableGroupsinP}{3.1.1}{X809E05667D8E7736}
 \makelabel{nonsolvgrpiso:IsomorphismNonsolvableGroupsinP}{4.1.1}{X821EA956790EA7D0}
-\makelabel{nonsolvgrpiso:PerfectIdDatabaseTest}{5.2.1}{X80D3680C788FDE22}
+\makelabel{nonsolvgrpiso:PerfectIdDatabaseTestsmall}{5.2.1}{X7E570DE383F87770}
+\makelabel{nonsolvgrpiso:PerfectIdDatabaseTestlarge}{5.2.2}{X7C95E1D985146828}

@@ -5,7 +5,8 @@
   [2XIsIsomorphicNonsolvableGroups_inP[102X 3.1-1 
   [2XIsomorphismNonsolvableGroups_inP[102X 4.1-1 
   [2XPerfectId[102X 2.3-1 
-  [2XPerfectId_DatabaseTest[102X 5.2-1 
+  [2XPerfectId_DatabaseTest_large[102X 5.2-2 
+  [2XPerfectId_DatabaseTest_small[102X 5.2-1 
   [2XPerfectIdRange[102X 2.3-2 
   
   

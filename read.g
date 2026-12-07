@@ -5,6 +5,7 @@
 ##  gap/perfectid: identification of perfect groups (PerfectId)
 ReadPackage("nonsolvgrpiso", "gap/perfectid/invariants.gi");
 ReadPackage("nonsolvgrpiso", "gap/perfectid/trees.gi");
+ReadPackage("nonsolvgrpiso", "gap/perfectid/perfectid_large.gi");
 ReadPackage("nonsolvgrpiso", "gap/perfectid/perfectid.gi");
 ReadPackage("nonsolvgrpiso", "gap/perfectid/build.gi");
 
