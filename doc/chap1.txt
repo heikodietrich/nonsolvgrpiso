@@ -82,9 +82,9 @@
   prime  [22Xp>3[122X.  Moreover,  they  can  be identified constructively, that is, an
   isomorphism  to  [22XPSL(2,p)[122X  or  [22XSL(2,p)[122X  can  be  constructed, with the [5Xrecog[105X
   package  [NS+26].  For  the  perfect  groups  of order [22Xn>1[122X in [2XPerfectIdRange[102X
-  ([14X2.3-2[114X),  except  for  the  orders  245760,  344064,  491520 and 688128, the
-  package stores whether they lie in 𝒫: 129 of these 2519 groups lie in 𝒫, and
-  63 of these are isomorphic to [22XPSL(2,p)[122X or [22XSL(2,p)[122X.[133X
+  ([14X2.3-2[114X),  except  for  the orders 245760, 344064, 491520, 688128, 983040 and
+  1376256,  the package stores whether they lie in 𝒫: 129 of these 2519 groups
+  lie in 𝒫, and 63 of these are isomorphic to [22XPSL(2,p)[122X or [22XSL(2,p)[122X.[133X
   
   [33X[0;0YFor  the  orders considered in [AD], most non-solvable groups have a perfect
   residuum  in  𝒫;  for  example,  more than [22X97[122X% of the non-solvable groups of

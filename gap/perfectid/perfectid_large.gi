@@ -10,9 +10,11 @@
 ##    1966080 = 2^17.3.5.
 ##
 ##  This file is independent of the trees for the other orders: it has its
-##  own data file gap/perfectid/trees_large_data.g, its own cache and its
-##  own identification function nsgi_IdentifyLarge.  It uses the invariants
-##  in nsgi_Invariants (gap/perfectid/invariants.gi), the tree walk
+##  own data files (gap/perfectid/trees_large_data.g for the first four
+##  orders, one file for each other order; see nsgi_LargeTreeFiles), its
+##  own cache and its own identification function nsgi_IdentifyLarge.  It
+##  uses the invariants in nsgi_Invariants (gap/perfectid/invariants.gi),
+##  the tree walk
 ##  nsgi_WalkTree and the conversion nsgi_PermGroup (gap/perfectid/trees.gi),
 ##  and adds new invariants to nsgi_Invariants under names that start with
 ##  "large_"; the existing entries of nsgi_Invariants are not changed.
@@ -40,44 +42,76 @@
 BindGlobal("nsgi_LargeOrders",
   [245760, 344064, 491520, 688128, 983040, 1376256, 1966080]);
 
-##  Session cache: the list of tree records (fail until the data file has
-##  been read).
-BindGlobal("nsgi_LargeCache", rec(trees := fail));
+##  The files containing the trees, with the orders whose trees they hold.
+##  The orders 983040 and 1376256 (and later 1966080), which have many
+##  groups, have one file each, separate from the trees for the first four
+##  orders: identifying a group of one order never reads the files of the
+##  other orders, so their performance is not affected.  A file must hold trees for exactly the
+##  orders listed with it; an order is covered (see nsgi_LargeCoveredOrders)
+##  if it is listed here and its file exists, so deciding coverage never
+##  reads a tree file.
+BindGlobal("nsgi_LargeTreeFiles", [
+  ["trees_large_data.g", [245760, 344064, 491520, 688128]],
+  ["trees_983040_data.g", [983040]],
+  ["trees_1376256_data.g", [1376256]] ]);
 
-##  The file containing the trees.
-BindGlobal("nsgi_LargeTreeFile", function()
-  return Concatenation(Filename(DirectoriesPackageLibrary("nonsolvgrpiso",
-                                  "gap/perfectid")[1], ""),
-                       "trees_large_data.g");
-end);
+##  Session cache: cache.files[i] is the list of tree records in the i-th
+##  file of nsgi_LargeTreeFiles (unbound until that file has been read).
+BindGlobal("nsgi_LargeCache", rec(files := []));
 
-##  The list of all tree records, sorted by order (read on first use; the
-##  empty list if the data file does not exist yet).
-BindGlobal("nsgi_LargeTrees", function()
+##  The position in nsgi_LargeTreeFiles of the file for order n, or fail.
+BindGlobal("nsgi_LargeTreeFileIndex", n ->
+  PositionProperty(nsgi_LargeTreeFiles, f -> n in f[2]));
+
+##  The full path of the i-th file of nsgi_LargeTreeFiles.
+BindGlobal("nsgi_LargeTreeFilePath", i ->
+  Concatenation(Filename(DirectoriesPackageLibrary("nonsolvgrpiso",
+                           "gap/perfectid")[1], ""),
+                nsgi_LargeTreeFiles[i][1]));
+
+##  The list of tree records in the i-th file of nsgi_LargeTreeFiles (read
+##  on first use; the empty list if the file does not exist).
+BindGlobal("nsgi_LargeFileTrees", function(i)
   local file;
-  if nsgi_LargeCache.trees = fail then
-    file := nsgi_LargeTreeFile();
+  if not IsBound(nsgi_LargeCache.files[i]) then
+    file := nsgi_LargeTreeFilePath(i);
     if IsExistingFile(file) then
-      nsgi_LargeCache.trees := ReadAsFunction(file)();
+      nsgi_LargeCache.files[i] := ReadAsFunction(file)();
     else
-      nsgi_LargeCache.trees := [];
+      nsgi_LargeCache.files[i] := [];
     fi;
   fi;
-  return nsgi_LargeCache.trees;
+  return nsgi_LargeCache.files[i];
 end);
 
-##  The tree record for order n, or fail.
-BindGlobal("nsgi_LargeTree", n -> First(nsgi_LargeTrees(), t -> t.order = n));
+##  The tree record for order n, or fail.  Only the file for n is read.
+BindGlobal("nsgi_LargeTree", function(n)
+  local i;
+  i := nsgi_LargeTreeFileIndex(n);
+  if i = fail then
+    return fail;
+  fi;
+  return First(nsgi_LargeFileTrees(i), t -> t.order = n);
+end);
 
-##  The orders in nsgi_LargeOrders for which a tree exists.
+##  The list of all tree records, sorted by order (reads all files; used
+##  only for writing and testing the trees).
+BindGlobal("nsgi_LargeTrees", function()
+  return SortedList(Concatenation(List([1 .. Length(nsgi_LargeTreeFiles)],
+                                       nsgi_LargeFileTrees)),
+                    function(a, b) return a.order < b.order; end);
+end);
+
+##  The orders in nsgi_LargeOrders for which a tree exists (without reading
+##  the tree files).
 BindGlobal("nsgi_LargeCoveredOrders", function()
-  return Filtered(nsgi_LargeOrders, n -> nsgi_LargeTree(n) <> fail);
+  return Filtered(nsgi_LargeOrders, n -> nsgi_LargeTreeFileIndex(n) <> fail
+    and IsExistingFile(nsgi_LargeTreeFilePath(nsgi_LargeTreeFileIndex(n))));
 end);
 
-##  Whether n is one of the orders handled by nsgi_IdentifyLarge.  (The
-##  tree file is only read if n is in nsgi_LargeOrders.)
+##  Whether n is one of the orders handled by nsgi_IdentifyLarge.
 BindGlobal("nsgi_IsLargeCoveredOrder", n ->
-  n in nsgi_LargeOrders and nsgi_LargeTree(n) <> fail);
+  n in nsgi_LargeOrders and n in nsgi_LargeCoveredOrders());
 
 
 #############################################################################
@@ -540,6 +574,57 @@ nsgi_Invariants.large_maximal_sylow_central_quotients_squares := G ->
 nsgi_Invariants.large_maximal_sylow_central_quotients_nonsquares := G ->
   nsgi_LargeMaximalSylowCentralQuotients(G, false);
 
+##  For an involution z in Z(G): an action homomorphism of G with kernel
+##  <z> (so its image is G/<z>), or fail.  As
+##  z is central, the pairs {x, x^z} form blocks; the kernel K of the action
+##  on these blocks (and on the points fixed by z) consists of elements that
+##  act on each orbit moved by z either trivially or as z.  Adding the
+##  blocks {(a, b), (a, b)^z} on the G-orbit of a pair (a, b) from two such
+##  orbits removes those elements of K that act differently on the two
+##  orbits; a and b are chosen to keep these pair orbits small.
+BindGlobal("nsgi_LargeCentralInvolutionQuotient", function(G, z)
+  local orbs, mv, fix, dom, act, best, O1, a, Ga, bs, c, b, prs;
+  orbs := Orbits(G, MovedPoints(G));
+  mv := Filtered(orbs, O -> O[1] ^ z <> O[1]);
+  fix := Concatenation(Filtered(orbs, O -> O[1] ^ z = O[1]));
+  dom := Concatenation(Concatenation(List(mv, O ->
+           Set(List(O, x -> Set([[x], [x ^ z]]))))), List(fix, x -> [[x]]));
+  act := ActionHomomorphism(G, dom, OnSetsTuples);
+  if Size(Image(act)) = Size(G) / 2 then
+    return act;
+  fi;
+  best := fail;
+  for O1 in mv do
+    a := O1[1];
+    Ga := Stabilizer(G, a);
+    bs := List(Filtered(mv, O -> O <> O1), function(O)
+      local os, m;
+      os := Orbits(Ga, O);
+      m := Minimum(List(os, Length));
+      return [Length(O1) * m / 2, First(os, o -> Length(o) = m)[1]];
+    end);
+    SortBy(bs, x -> x[1]);
+    c := Sum(bs, x -> x[1]);
+    if best = fail or c < best[1] then
+      best := [c, a, bs];
+    fi;
+  od;
+  if best = fail then
+    return fail;
+  fi;
+  a := best[2];
+  for b in best[3] do
+    prs := Orbit(G, [a, b[2]], OnTuples);
+    Append(dom, Set(List(prs, t -> Set([t, OnTuples(t, z)]))));
+    act := ActionHomomorphism(G, dom, OnSetsTuples);
+    if Size(Image(act)) = Size(G) / 2 then
+      return act;
+    fi;
+  od;
+  return fail;
+end);
+
+
 ##  Class profiles of the central quotients G/Y for subgroups Y of Z = Z(G).
 ##
 ##  Every subgroup Y of Z is normal in G, so the multiset of the class
@@ -559,7 +644,22 @@ nsgi_Invariants.large_maximal_sylow_central_quotients_nonsquares := G ->
 BindGlobal("nsgi_LargeCentralExtensionData", function(G)
   local Z, h, Q, data, c, q, x, H;
   Z := Centre(G);
-  h := NaturalHomomorphismByNormalSubgroup(G, Z);
+  h := fail;
+  if IsPermGroup(G) then
+    ##  the orbits of Z form blocks; use the action on them if its kernel
+    ##  is Z, or the construction for a central involution
+    h := ActionHomomorphism(G, List(Orbits(Z, MovedPoints(G)), Set), OnSets);
+    if Size(Image(h)) <> Size(G) / Size(Z) then
+      h := fail;
+      if Size(Z) = 2 then
+        h := nsgi_LargeCentralInvolutionQuotient(G,
+               First(GeneratorsOfGroup(Z), x -> Order(x) = 2));
+      fi;
+    fi;
+  fi;
+  if h = fail then
+    h := NaturalHomomorphismByNormalSubgroup(G, Z);
+  fi;
   Q := Image(h);
   data := [];
   for c in ConjugacyClasses(Q) do
@@ -613,6 +713,129 @@ nsgi_Invariants.large_central_extension_profile_all := function(G)
     [Size(Y), AbelianInvariants(Y),
      nsgi_LargeCentralQuotientProfile(d[1], d[2], Y)]));
 end;
+
+##  nsgi_LargeCentralLatticeRefinement( <G>, <m> )
+##
+##  Colour refinement on the subgroups of order at most 2^<m> of the
+##  2-group Z = Z(G) (fail if Z is not a 2-group).  Every such subgroup Y gets
+##  the initial colour [ |Y|, the class profile of G/Y ] (computed from
+##  G/Z as in nsgi_LargeCentralQuotientProfile); then the colours are
+##  refined three times: the new colour of Y is the old colour together with
+##  the multisets of the old colours of the subgroups of index 2 in Y and of
+##  the subgroups (of order at most 2^<m>) containing Y with index 2.  All
+##  steps commute with the automorphisms of G (which permute these subgroups
+##  and preserve inclusions and the class profiles of the quotients), so the
+##  final multiset of colours is an isomorphism invariant.  The colours are
+##  replaced by their positions in the sorted list of colours after every
+##  round; the value consists of these sorted lists (which give the meaning
+##  of the positions) and the multiset of the final colours.
+##
+##  For speed, the elements of Z are numbered, and products, powers and
+##  subgroups are handled as numbers, tables and sets of numbers.
+BindGlobal("nsgi_LargeCentralLatticeRefinement", function(G, m)
+  local d, Z, els, nz, mult, one, pw, pos, data, subs, layer, next, H, x,
+        n, col, set, hist, below, above, r, new, profile, i, ex;
+  Z := Centre(G);
+  if Size(Z) = 1 then
+    return [];
+  fi;
+  if not IsPGroup(Z) or PrimePGroup(Z) <> 2 then
+    return fail;
+  fi;
+  d := nsgi_LargeCentralExtensionData(G);
+  Z := d[1];
+  els := AsSSortedList(Z);
+  nz := Length(els);
+  pos := x -> PositionSorted(els, x);
+  mult := List(els, a -> List(els, b -> pos(a * b)));
+  one := pos(One(Z));
+  # pw[i][e] = position of els[i]^e, for e = 0 .. exponent of Z
+  ex := Exponent(Z);
+  pw := List([1 .. nz], i -> List([0 .. ex], e -> pos(els[i]^e)));
+  # [ |q|, |q^Q|, St(q) as a set of numbers, w(q) as a number ]
+  data := List(d[2], r -> [r[1], r[2], Set(AsList(r[3]), pos), pos(r[4])]);
+
+  # the subgroups of order 2^1 .. 2^m, as sets of numbers
+  subs := [];
+  layer := [[one]];
+  for i in [1 .. m] do
+    next := [];
+    for H in layer do
+      for x in [1 .. nz] do
+        if not x in H and pw[x][3] in H then
+          AddSet(next, Union(H, List(H, h -> mult[x][h])));
+        fi;
+      od;
+    od;
+    if next = [] then
+      break;
+    fi;
+    Append(subs, next);
+    layer := next;
+  od;
+  n := Length(subs);
+
+  # the class profile of G/Y (see nsgi_LargeCentralQuotientProfile)
+  profile := function(Y)
+    local res, r, SY, seen, z, w, e, q, k;
+    res := [];
+    for r in data do
+      SY := Set(Concatenation(List(r[3], a -> List(Y, b -> mult[a][b]))));
+      seen := BlistList([1 .. nz], []);
+      for z in [1 .. nz] do
+        if not seen[z] then
+          for k in SY do
+            seen[mult[z][k]] := true;
+          od;
+          q := r[1];
+          w := mult[r[4]][pw[z][q mod ex + 1]];
+          e := 1;
+          while not pw[w][e + 1] in Y do
+            e := e * 2;
+          od;
+          Add(res, [q * e, r[2] * Length(SY) / Length(Y)]);
+        fi;
+      od;
+    od;
+    return Collected(res);
+  end;
+
+  col := List(subs, Y -> [Length(Y), profile(Y)]);
+  below := List([1 .. n], i -> Filtered([1 .. n], j ->
+             Length(subs[i]) = 2 * Length(subs[j]) and
+             IsSubsetSet(subs[i], subs[j])));
+  above := List([1 .. n], i -> Filtered([1 .. n], j -> i in below[j]));
+  set := Set(col);
+  hist := [set];
+  col := List(col, c -> Position(set, c));
+  for r in [1 .. 3] do
+    new := List([1 .. n], i -> [col[i], SortedList(col{below[i]}),
+                                SortedList(col{above[i]})]);
+    set := Set(new);
+    Add(hist, set);
+    col := List(new, c -> Position(set, c));
+  od;
+  return rec(value := [hist, Collected(col)], subs := subs, col := col,
+             els := els);
+end);
+
+BindGlobal("nsgi_LargeCentralLatticeValue", function(G, m)
+  local r;
+  r := nsgi_LargeCentralLatticeRefinement(G, m);
+  if IsRecord(r) then
+    return r.value;
+  fi;
+  return r;
+end);
+
+nsgi_Invariants.large_central_lattice_refinement_2 := G ->
+  nsgi_LargeCentralLatticeValue(G, 2);
+
+nsgi_Invariants.large_central_lattice_refinement_3 := G ->
+  nsgi_LargeCentralLatticeValue(G, 3);
+
+nsgi_Invariants.large_central_lattice_refinement_all := G ->
+  nsgi_LargeCentralLatticeValue(G, Log(Size(Centre(G)), 2));
 
 ##  The signature of the chain of non-solvable subgroups: for H, the list
 ##  [ |H|, abelian invariants of H and of Z(H), the sorted signatures (one
@@ -794,6 +1017,430 @@ nsgi_Invariants.large_maximal_central_quotient_profile := function(G)
     [M[1], Collected(List(ConjugacyClasses(Image(
        NaturalHomomorphismByNormalSubgroup(Image(M[2]), Image(M[2], Y)))),
        c -> Order(Representative(c))))]))));
+end;
+
+
+##  nsgi_LargeSylow2SubgroupOrbits( <G>, <index> )
+##
+##  Let S be a Sylow 2-subgroup of G (as a pc group, see nsgi_Sylow2Pc) and
+##  A = Aut(S) (computed with autpgrp and stored in S, as for aut_sylow2).
+##  The subgroups M of S with Phi(S) <= M and |S:M| = <index> form an
+##  A-invariant set; the function returns the list of the A-orbits on this
+##  set, each given as the list of the subgroups in the orbit (the first one
+##  being a representative).
+BindGlobal("nsgi_LargeSylow2SubgroupOrbits", function(G, index)
+  local S, F, h, Q, subs, A, auts, seen, orbs, i, j, orb, a, M, pos;
+  S := nsgi_Sylow2Pc(G);
+  F := FrattiniSubgroup(S);
+  h := NaturalHomomorphismByNormalSubgroup(S, F);
+  Q := Image(h);
+  subs := List(Filtered(AllSubgroups(Q), U -> Index(Q, U) = index),
+               U -> PreImage(h, U));
+  A := AutomorphismGroup(S);
+  auts := GeneratorsOfGroup(A);
+  seen := List(subs, M -> false);
+  orbs := [];
+  for i in [1 .. Length(subs)] do
+    if not seen[i] then
+      seen[i] := true;
+      orb := [i];
+      for j in orb do
+        for a in auts do
+          M := Image(a, subs[j]);
+          pos := PositionProperty(subs, X -> X = M);
+          if not seen[pos] then
+            seen[pos] := true;
+            Add(orb, pos);
+          fi;
+        od;
+      od;
+      Add(orbs, subs{orb});
+    fi;
+  od;
+  return orbs;
+end);
+
+##  For the A-orbits O on the subgroups M of index 2 (respectively 4) of S
+##  containing Phi(S) (see nsgi_LargeSylow2SubgroupOrbits): the multiset of
+##  [ |O|, the multiset of [ element order, class size ] of the conjugacy
+##  classes of M for one M in O ].  As the subgroups in O are isomorphic
+##  (via automorphisms of S), the class profile does not depend on the
+##  choice of M; as the Sylow 2-subgroups of G are conjugate, the value is
+##  an isomorphism invariant of G.  One class computation per orbit.
+BindGlobal("nsgi_LargeSylow2SubgroupClassOrbits", function(G, index)
+  return Collected(List(nsgi_LargeSylow2SubgroupOrbits(G, index), o ->
+    [Length(o), Collected(List(ConjugacyClasses(o[1]), c ->
+                           [Order(Representative(c)), Size(c)]))]));
+end);
+
+nsgi_Invariants.large_sylow2_index2_class_orbits := G ->
+  nsgi_LargeSylow2SubgroupClassOrbits(G, 2);
+
+nsgi_Invariants.large_sylow2_index4_class_orbits := G ->
+  nsgi_LargeSylow2SubgroupClassOrbits(G, 4);
+
+##  Let S be a Sylow 2-subgroup of G (as a pc group) and A = Aut(S)
+##  (autpgrp).  As Inn(S) <= A, every A-orbit on S is a union of conjugacy
+##  classes of S, and A permutes the classes.  The value is the multiset of
+##  [ order of x, whether x is in Phi(S), |C_S(x)|, number of classes in the
+##  orbit ] over the A-orbits on the conjugacy classes x^S of S.  (The image
+##  of a class under an automorphism is found by looking up the image of its
+##  representative in a sorted list of the elements of S.)  As the Sylow
+##  2-subgroups of G are conjugate, this is an isomorphism invariant of G.
+nsgi_Invariants.large_sylow2_aut_class_orbits := function(G)
+  local S, A, F, cls, els, idx, i, x, gens, seen, res, orb, j, a, p;
+  S := nsgi_Sylow2Pc(G);
+  A := AutomorphismGroup(S);
+  F := FrattiniSubgroup(S);
+  cls := ConjugacyClasses(S);
+  els := [];
+  idx := [];
+  for i in [1 .. Length(cls)] do
+    for x in AsList(cls[i]) do
+      Add(els, x);
+      Add(idx, i);
+    od;
+  od;
+  SortParallel(els, idx);
+  gens := GeneratorsOfGroup(A);
+  seen := BlistList([1 .. Length(cls)], []);
+  res := [];
+  for i in [1 .. Length(cls)] do
+    if not seen[i] then
+      seen[i] := true;
+      orb := [i];
+      for j in orb do
+        for a in gens do
+          p := idx[PositionSorted(els, Image(a, Representative(cls[j])))];
+          if not seen[p] then
+            seen[p] := true;
+            Add(orb, p);
+          fi;
+        od;
+      od;
+      x := Representative(cls[i]);
+      Add(res, [Order(x), x in F, Size(S) / Size(cls[i]), Length(orb)]);
+    fi;
+  od;
+  return Collected(res);
+end;
+
+##  Let S be a Sylow 2-subgroup of G (as a pc group).  The value is the
+##  multiset of [ chi(1), |ker chi|, multiset of [ |x|, |x^S|, chi(x) ] over
+##  the classes x^S ] over the irreducible characters chi of S, computed with
+##  the Baum-Clausen algorithm.
+nsgi_Invariants.large_sylow2_character_table := function(G)
+  local S, T, irr, cls, ord, sz, n;
+  S := nsgi_Sylow2Pc(G);
+  S := PcGroupCode(CodePcGroup(S), Size(S));
+  T := CharacterTable(S);
+  irr := IrrBaumClausen(S);
+  cls := ConjugacyClasses(T);
+  n := Length(cls);
+  ord := List(cls, c -> Order(Representative(c)));
+  sz := List(cls, Size);
+  return Collected(List(irr, c ->
+    [c[1], Sum(ClassPositionsOfKernel(c), i -> sz[i]),
+     Collected(List([1 .. n], i -> [ord[i], sz[i], c[i]]))]));
+end;
+
+##  Colour the conjugacy classes x^G of G by [ |x|, |x^G|, number of square
+##  roots of x in G ] and refine the colouring along the squaring map
+##  x^G -> (x^2)^G until it is stable; in addition, for each involution z
+##  in Z(G), refine it further along the map x^G -> (xz)^G (starting with
+##  whether xz is conjugate to x).  Colours are positions in sorted lists of
+##  canonical data, so the value, the initial and stable colourings and the
+##  multiset of the colourings for the central involutions, is an
+##  isomorphism invariant.
+nsgi_Invariants.large_class_root_refinement := function(G)
+  local cls, reps, n, sz, pos, p2, sqc, i, refine, col, base, zcol, z, zm,
+        init;
+  cls := ConjugacyClasses(G);
+  reps := List(cls, Representative);
+  n := Length(cls);
+  sz := List(cls, Size);
+  pos := x -> PositionProperty(cls, c -> x in c);
+  p2 := List(reps, x -> pos(x ^ 2));
+  sqc := List(cls, c -> 0);
+  for i in [1 .. n] do
+    sqc[p2[i]] := sqc[p2[i]] + sz[i];
+  od;
+  refine := function(col, maps)
+    local old, new, s;
+    repeat
+      old := Length(Set(col));
+      new := List([1 .. n], i ->
+                  Concatenation([col[i]], List(maps, m -> col[m[i]])));
+      s := Set(new);
+      col := List(new, x -> Position(s, x));
+    until Length(s) = old;
+    return [s, Collected(col), col];
+  end;
+  init := List([1 .. n], i -> [Order(reps[i]), sz[i], sqc[i] / sz[i]]);
+  col := List(init, x -> Position(Set(init), x));
+  base := refine(col, [p2]);
+  zcol := [];
+  for z in Filtered(Elements(Centre(G)), z -> Order(z) = 2) do
+    zm := List(reps, x -> pos(x * z));
+    col := List([1 .. n], i -> [base[3][i], zm[i] = i]);
+    col := List(col, x -> Position(Set(col), x));
+    Add(zcol, refine(col, [p2, zm]){[1, 2]});
+  od;
+  return [Collected(init), base{[1, 2]}, Collected(zcol)];
+end;
+
+
+#############################################################################
+##
+##  Quotients by minimal normal subgroups identified recursively
+##
+##  For a normal subgroup N of G with |G/N| covered by PerfectId (including
+##  the orders of the trees in this file), PerfectId(G/N) is an isomorphism
+##  invariant of the pair (G, N).  The multiset of these identifiers over a
+##  set of normal subgroups that is invariant under Aut(G) (for example all
+##  minimal normal subgroups) is therefore an isomorphism invariant of G.
+##  Here G/N is constructed with NaturalHomomorphismByNormalSubgroup, and its
+##  degree is reduced with SmallerDegreePermutationRepresentation.
+##  The trees used for G/N are those for smaller orders, so there is no
+##  circularity.
+##
+
+##  PerfectId(G/N), or fail if |G/N| is not covered by PerfectId.  For a
+##  central N of order 2, G/N is built with
+##  nsgi_LargeCentralInvolutionQuotient.
+BindGlobal("nsgi_LargeQuotientId", function(G, N)
+  local Q;
+  if not ValueGlobal("nsgi_IsCoveredOrder")(Size(G) / Size(N)) then
+    return fail;
+  fi;
+  if Size(N) = 2 and IsPermGroup(G) and IsSubset(Centre(G), N) then
+    Q := nsgi_LargeCentralInvolutionQuotient(G,
+           First(GeneratorsOfGroup(N), x -> Order(x) = 2));
+    if Q <> fail then
+      Q := Image(SmallerDegreePermutationRepresentation(Image(Q)));
+      return PerfectId(Q, rec(IsPerfect := true));
+    fi;
+  fi;
+  ##  The orbits of the normal subgroup N form a block system; if the
+  ##  kernel of the action on the blocks is N, this gives G/N directly.
+  Q := Image(ActionHomomorphism(G, List(Orbits(N, MovedPoints(G)), Set),
+                                OnSets));
+  if Size(Q) <> Size(G) / Size(N) then
+    Q := Image(NaturalHomomorphismByNormalSubgroup(G, N));
+  fi;
+  Q := Image(SmallerDegreePermutationRepresentation(Q));
+  return PerfectId(Q, rec(IsPerfect := true));
+end);
+
+##  The multiset of [ |Y|, PerfectId(G/Y) ] for the subgroups Y of order 2
+##  of Z(G) (fail entries for orders not covered).
+nsgi_Invariants.large_central_involution_quotient_ids := G ->
+  Collected(List(Filtered(Elements(Centre(G)), z -> Order(z) = 2), z ->
+    nsgi_LargeQuotientId(G, Subgroup(G, [z]))));
+
+##  A cheaper variant of large_central_involution_quotient_ids.  For the
+##  subgroups Y of order 2 of Z = Z(G), let p(Y) be the class profile of
+##  G/Y (nsgi_LargeCentralQuotientProfile, computed from G/Z only).  The
+##  subgroups Y are partitioned by p(Y); let C be the part of smallest size,
+##  and among those the one with the smallest p(Y) (in GAP's ordering).  This
+##  choice of C is invariant under Aut(G).  The value is [ the multiset of
+##  the p(Y), p(C), the multiset of PerfectId(G/Y) for Y in C ].
+nsgi_Invariants.large_central_involution_quotient_ids_min := function(G)
+  local d, Ys, ps, vals, sizes, best, C;
+  if Size(Centre(G)) = 1 then
+    return [];
+  fi;
+  d := nsgi_LargeCentralExtensionData(G);
+  Ys := List(Filtered(Elements(d[1]), z -> Order(z) = 2), z ->
+             Subgroup(d[1], [z]));
+  ps := List(Ys, Y -> nsgi_LargeCentralQuotientProfile(d[1], d[2], Y));
+  vals := Set(ps);
+  sizes := List(vals, v -> Number(ps, p -> p = v));
+  best := vals[Position(sizes, Minimum(sizes))];
+  C := Ys{Positions(ps, best)};
+  return [Collected(ps), best,
+          Collected(List(C, Y -> nsgi_LargeQuotientId(G, Y)))];
+end;
+
+##  The involutions z in Z(G), partitioned by the key [ the list of the
+##  characteristic subgroups U of G (see below) with z in U, the class
+##  profile of G/<z> as in large_central_involution_quotient_ids_min ].
+##  The parts are sorted by [ size, key ], which is invariant under Aut(G).
+##  Returns [ the multiset of keys, the list of parts [ size, key, the
+##  involutions ] ].
+BindGlobal("nsgi_LargeCentralInvolutionParts", function(G)
+  local d, R, S, chars, zs, keys, parts;
+  d := nsgi_LargeCentralExtensionData(G);
+  R := RadicalGroup(G);
+  S := SylowSubgroup(G, 2);
+  chars := [DerivedSubgroup(R), FrattiniSubgroup(R), Agemo(R, 2), Centre(R),
+            Agemo(Centre(G), 2), DerivedSubgroup(S), FrattiniSubgroup(S),
+            Agemo(S, 2), Centre(S), CommutatorSubgroup(R, G)];
+  zs := Filtered(Elements(d[1]), z -> Order(z) = 2);
+  keys := List(zs, z -> [List(chars, U -> z in U),
+      nsgi_LargeCentralQuotientProfile(d[1], d[2], Subgroup(d[1], [z]))]);
+  parts := List(Set(keys), k -> [Number(keys, x -> x = k), k,
+                                 zs{Positions(keys, k)}]);
+  Sort(parts, function(a, b) return a{[1, 2]} < b{[1, 2]}; end);
+  return [Collected(keys), parts];
+end);
+
+##  large_central_involution_quotient_part<i>: for the i-th part P of
+##  nsgi_LargeCentralInvolutionParts(G) (if there is one): [ the multiset of
+##  keys, the key of P, the multiset of PerfectId(G/<z>) for z in P ].  Each
+##  stage identifies only the quotients of one part.
+for i in [1 .. 10] do
+  nsgi_Invariants.(Concatenation("large_central_involution_quotient_part",
+                                 String(i))) := function(i)
+    return function(G)
+      local p;
+      if Size(Centre(G)) = 1 then
+        return [];
+      fi;
+      p := nsgi_LargeCentralInvolutionParts(G);
+      if Length(p[2]) < i then
+        return [p[1]];
+      fi;
+      return [p[1], p[2][i][2], Collected(List(p[2][i][3], z ->
+                 nsgi_LargeQuotientId(G, Subgroup(G, [z]))))];
+    end;
+  end(i);
+od;
+Unbind(i);
+
+##  The multiset of [ |N|, PerfectId(G/N) ] for the minimal normal
+##  subgroups N of G.
+nsgi_Invariants.large_minimal_normal_quotient_ids := G ->
+  Collected(List(MinimalNormalSubgroups(G), N ->
+    [Size(N), nsgi_LargeQuotientId(G, N)]));
+
+##  As large_minimal_normal_quotient_ids, for the minimal normal subgroups
+##  not contained in Z(G) only.
+nsgi_Invariants.large_minimal_normal_quotient_ids_noncentral := G ->
+  Collected(List(Filtered(MinimalNormalSubgroups(G), N ->
+                          not IsSubset(Centre(G), N)), N ->
+    [Size(N), nsgi_LargeQuotientId(G, N)]));
+
+##  PerfectId(H) for a perfect subgroup H of G, or [ |H| ] if |H| is not
+##  covered by PerfectId (in particular [ 1 ] if H is trivial).
+BindGlobal("nsgi_LargeSubgroupId", function(H)
+  if Size(H) = 1 or not ValueGlobal("nsgi_IsCoveredOrder")(Size(H)) then
+    return [Size(H)];
+  fi;
+  H := Image(SmallerDegreePermutationRepresentation(
+               Group(GeneratorsOfGroup(H))));
+  return PerfectId(H, rec(IsPerfect := true));
+end);
+
+##  A list of pairs [ name, N ] of characteristic subgroups N of G contained
+##  in R = O_2(G): Z(G), Z(R), R', Phi(R), [R,G], Omega_1(Z(R)), Agemo_1(R),
+##  the terms of the lower exponent-2 central series of R and of the series
+##  R >= [R,G] >= [R,G,G] >= ...  (all canonical, hence characteristic).
+##  The subgroups are computed in a pc group isomorphic to R and mapped
+##  back to G.
+BindGlobal("nsgi_LargeCharacteristic2Subgroups", function(G)
+  local R, iso, P, back, res, i, s, N, M;
+  R := PCore(G, 2);
+  if Size(R) = 1 then
+    return [];
+  fi;
+  iso := IsomorphismPcGroup(R);
+  P := Image(iso);
+  back := U -> PreImage(iso, U);
+  res := [["Z(G)", Centre(G)], ["Z(R)", back(Centre(P))],
+          ["R'", back(DerivedSubgroup(P))],
+          ["Phi(R)", back(FrattiniSubgroup(P))],
+          ["Omega1(Z(R))", back(Omega(Centre(P), 2, 1))],
+          ["Agemo1(R)", back(Agemo(P, 2))]];
+  s := PCentralSeries(P, 2);
+  for i in [2 .. Length(s)] do
+    Add(res, [Concatenation("P", String(i)), back(s[i])]);
+  od;
+  N := R;
+  i := 1;
+  while Size(N) > 1 do
+    M := CommutatorSubgroup(N, G);
+    if Size(M) = Size(N) then
+      break;
+    fi;
+    N := M;
+    i := i + 1;
+    Add(res, [Concatenation("[R,G;", String(i), "]"), N]);
+  od;
+  return res;
+end);
+
+##  For the characteristic subgroups N of G in
+##  nsgi_LargeCharacteristic2Subgroups: the list of [ name, |N|,
+##  PerfectId(G/N) ] (fail if |G/N| is not covered by PerfectId).  The
+##  quotients by different subgroups with the same name are taken in a fixed
+##  order, so the list is an isomorphism invariant.
+nsgi_Invariants.large_characteristic_series_quotient_ids := function(G)
+  local res, x, N;
+  res := [];
+  for x in nsgi_LargeCharacteristic2Subgroups(G) do
+    N := x[2];
+    if 1 < Size(N) and Size(N) < Size(G) then
+      Add(res, [x[1], Size(N), nsgi_LargeQuotientId(G, N)]);
+    else
+      Add(res, [x[1], Size(N)]);
+    fi;
+  od;
+  return res;
+end;
+
+##  The multiset of [ |G:M|, PerfectId(M^infinity) ] over the conjugacy
+##  classes of non-solvable maximal subgroups M of G (M^infinity the perfect
+##  residuum; [ |M^infinity| ] instead of the identifier if its order is not
+##  covered).
+nsgi_Invariants.large_maximal_residuum_ids := G ->
+  Collected(List(Filtered(MaximalSubgroupClassReps(G), M ->
+                          not IsSolvableGroup(M)), M ->
+    [Index(G, M), nsgi_LargeSubgroupId(PerfectResiduum(M))]));
+
+##  A cheaper variant of large_maximal_residuum_ids.  For the conjugacy
+##  classes of non-solvable maximal subgroups M of G, let key(M) be the pair
+##  [ |G:M|, the multiset of [ element order, class size ] of the conjugacy
+##  classes of M^infinity ].  Let k be the key value that occurs for the
+##  fewest classes (the smallest such value in GAP's ordering, if there are
+##  several); this choice is invariant under Aut(G).  The value is [ the
+##  multiset of the keys, the multiset of PerfectId(M^infinity) for the
+##  classes with key(M) = k ].
+nsgi_Invariants.large_maximal_residuum_ids_min := function(G)
+  local res, keys, vals, sizes, k;
+  res := List(Filtered(MaximalSubgroupClassReps(G), M ->
+                       not IsSolvableGroup(M)), M ->
+              [Index(G, M), PerfectResiduum(M)]);
+  if res = [] then
+    return [];
+  fi;
+  keys := List(res, x -> [x[1], Collected(List(ConjugacyClasses(x[2]), c ->
+                                  [Order(Representative(c)), Size(c)]))]);
+  vals := Set(keys);
+  sizes := List(vals, v -> Number(keys, x -> x = v));
+  k := vals[Position(sizes, Minimum(sizes))];
+  return [Collected(keys), Collected(List(Filtered([1 .. Length(res)], i ->
+            keys[i] = k), i -> nsgi_LargeSubgroupId(res[i][2])))];
+end;
+
+##  Let C be the set of subgroups Y of order 2 of Z(G) whose final colour in
+##  nsgi_LargeCentralLatticeRefinement(G, 3) occurs least often among the
+##  subgroups of order 2 (the smallest such colour, if there are several).
+##  C is invariant under Aut(G).  The value is [ the value of the colour
+##  refinement, the multiset of PerfectId(G/Y) for Y in C ].
+nsgi_Invariants.large_central_lattice_quotient_ids := function(G)
+  local r, inv, cols, sizes, best, C;
+  r := nsgi_LargeCentralLatticeRefinement(G, 3);
+  if not IsRecord(r) then
+    return r;
+  fi;
+  inv := Filtered([1 .. Length(r.subs)], i -> Length(r.subs[i]) = 2);
+  cols := Set(r.col{inv});
+  sizes := List(cols, c -> Number(inv, i -> r.col[i] = c));
+  best := cols[Position(sizes, Minimum(sizes))];
+  C := Filtered(inv, i -> r.col[i] = best);
+  return [r.value, Collected(List(C, i -> nsgi_LargeQuotientId(G,
+            Subgroup(G, List(r.subs[i], j -> r.els[j])))))];
 end;
 
 
@@ -1056,27 +1703,42 @@ end);
 
 ##  nsgi_LargeWriteTrees( <trees> )
 ##
-##  Write the list <trees> of tree records, sorted by order, to the file
-##  gap/perfectid/trees_large_data.g and use it in the current session.
+##  Write the list <trees> of tree records to the files in
+##  nsgi_LargeTreeFiles: each file whose orders occur in <trees> is
+##  rewritten with the trees for its orders (sorted by order); the other
+##  files are not changed.  The trees are used in the current session.
 BindGlobal("nsgi_LargeWriteTrees", function(trees)
-  local file, t;
+  local i, ts, file, out, t;
   trees := SortedList(trees, function(a, b) return a.order < b.order; end);
-  file := nsgi_LargeTreeFile();
-  PrintTo(file,
-    "# PerfectId decision trees for the orders in nsgi_LargeOrders.\n",
-    "# See gap/perfectid/perfectid_large.gi and gap/perfectid/trees.gi.\n",
-    "return [\n");
-  for t in trees do
-    AppendTo(file, "\n# order ", t.order, "\n", t, ",\n");
+  for i in [1 .. Length(nsgi_LargeTreeFiles)] do
+    ts := Filtered(trees, t -> t.order in nsgi_LargeTreeFiles[i][2]);
+    if ts <> [] then
+      file := nsgi_LargeTreeFilePath(i);
+      # without formatting: no indentation, which would dominate the size
+      out := OutputTextFile(file, false);
+      SetPrintFormattingStatus(out, false);
+      PrintTo(out,
+        "# PerfectId decision trees for the orders ",
+        JoinStringsWithSeparator(List(ts, t -> String(t.order)), ", "),
+        ".\n",
+        "# See gap/perfectid/perfectid_large.gi and gap/perfectid/trees.gi.\n",
+        "return [\n");
+      for t in ts do
+        PrintTo(out, "\n# order ", t.order, "\n", t, ",\n");
+      od;
+      PrintTo(out, "\n];\n");
+      CloseStream(out);
+      Unbind(nsgi_LargeCache.files[i]);
+    fi;
   od;
-  AppendTo(file, "\n];\n");
-  nsgi_LargeCache.trees := trees;
 end);
 
 ##  nsgi_LargeWriteTree( <tree> )
 ##
-##  Add the tree record <tree>, replacing any tree for the same order.
+##  Add the tree record <tree> to its file, replacing any tree for the same
+##  order; the other files are not read or changed.
 BindGlobal("nsgi_LargeWriteTree", function(tree)
-  nsgi_LargeWriteTrees(Concatenation(
-    Filtered(nsgi_LargeTrees(), t -> t.order <> tree.order), [tree]));
+  nsgi_LargeWriteTrees(Concatenation(Filtered(
+    nsgi_LargeFileTrees(nsgi_LargeTreeFileIndex(tree.order)),
+    t -> t.order <> tree.order), [tree]));
 end);

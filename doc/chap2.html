@@ -47,89 +47,13 @@
 
 <h4>2.1 <span class="Heading">Overview</span></h4>
 
-<p>The package provides a fast function <code class="code">PerfectId(P)</code> to identify a perfect group <span class="SimpleMath">P</span> of a covered order with a library group <code class="code">PerfectGroup(n,k)</code> (see <a href="chapBib.html#biBHP89">[HP89]</a>, <a href="chapBib.html#biBHul22">[Hul22]</a> and <a href="chapBib.html#biBPerfGrp">[Hul26]</a>). For covered orders, <code class="func">PerfectId</code> (<a href="chap2.html#X7D2ABECE7C20959A"><span class="RefLink">2.3-1</span></a>) returns <code class="code">[n,k]</code> exactly when the input group <span class="SimpleMath">P</span> is isomorphic to <code class="code">PerfectGroup(n,k)</code>. It evaluates an adaptive chain of invariants instead of constructing an explicit isomorphism. <code class="func">PerfectIdRange</code> (<a href="chap2.html#X7BA9BA8A8409E4B5"><span class="RefLink">2.3-2</span></a>) lists the covered orders: currently all orders below 2000000 are covered, except for the three orders 983040, 1376256 and 1966080 (450 orders and 4905 groups). New orders will be added in the future.</p>
-
-<p>To obtain stable statistics, here are median timings on the whole perfect group catalogue (on an Apple M4 with 32 GB of RAM, <strong class="pkg">GAP</strong> 4.16.1):</p>
-
-<div class="pcenter"><table class="GAPDocTable">
-<tr>
-<td class="tdleft">Order</td>
-<td class="tdright">43008</td>
-<td class="tdright">61440</td>
-<td class="tdright">86016</td>
-<td class="tdright">122880</td>
-<td class="tdright">172032</td>
-<td class="tdright">230400</td>
-<td class="tdright">Other</td>
-</tr>
-<tr>
-<td class="tdleft">Median time</td>
-<td class="tdright">23 ms</td>
-<td class="tdright">33 ms</td>
-<td class="tdright">45 ms</td>
-<td class="tdright">86 ms</td>
-<td class="tdright">90 ms</td>
-<td class="tdright">29 ms</td>
-<td class="tdright">19 ms</td>
-</tr>
-</table><br />
-</div>
-
-<p>The medians are taken over ten runs through the catalogue, each with a randomly conjugated copy of every catalogue group, to remove pre-knowledge of the group structure; the column <q>Other</q> pools the remaining 440 orders. The benchmarking functions in the <code class="file">tst</code> folder of the package (Section <a href="chap5.html#X80E3193C819031DE"><span class="RefLink">5.2</span></a>) recompute this table on your machine.</p>
+<p>The package provides a fast function <code class="code">PerfectId(P)</code> to identify a perfect group <span class="SimpleMath">P</span> of a covered order with a library group <code class="code">PerfectGroup(n,k)</code> (see <a href="chapBib.html#biBHP89">[HP89]</a>, <a href="chapBib.html#biBHul22">[Hul22]</a> and <a href="chapBib.html#biBPerfGrp">[Hul26]</a>). For covered orders, <code class="func">PerfectId</code> (<a href="chap2.html#X7D2ABECE7C20959A"><span class="RefLink">2.3-1</span></a>) returns <code class="code">[n,k]</code> exactly when the input group <span class="SimpleMath">P</span> is isomorphic to <code class="code">PerfectGroup(n,k)</code>. It evaluates an adaptive chain of invariants instead of constructing an explicit isomorphism. <code class="func">PerfectIdRange</code> (<a href="chap2.html#X7BA9BA8A8409E4B5"><span class="RefLink">2.3-2</span></a>) lists the covered orders: currently all orders below 2000000 are covered, except for the order 1966080 (452 orders and 8424 groups). New orders will be added in the future.</p>
 
 <p>For groups not constructed with <code class="code">PerfectGroup(n,k)</code>, <strong class="pkg">GAP</strong>'s <code class="code">PerfectIdentification(P)</code> tests the library groups of order <span class="SimpleMath">|P|</span> with <code class="code">IsomorphismGroups</code>, which is generally ineffective. For the orders in <code class="func">PerfectIdRange</code> (<a href="chap2.html#X7BA9BA8A8409E4B5"><span class="RefLink">2.3-2</span></a>), the package therefore installs a method for <code class="code">PerfectIdentification</code> that calls <code class="func">PerfectId</code> (<a href="chap2.html#X7D2ABECE7C20959A"><span class="RefLink">2.3-1</span></a>) (Section <a href="chap2.html#X872E157386C0EAE2"><span class="RefLink">2.4</span></a>), so there is no need to choose between the two functions.</p>
 
 <p>The method is described in <a href="chapBib.html#biBAD">[AD]</a>.</p>
 
-<p><code class="code">PerfectId</code> usually identifies a group of a covered order in less than half a second; in a full run of <code class="func">PerfectId_DatabaseTest_small</code> (<a href="chap5.html#X7E570DE383F87770"><span class="RefLink">5.2-1</span></a>) on the machine above, the average time per group was 45 ms, and the slowest group took about 0.4 seconds.</p>
-
-<p>The following table compares <code class="code">PerfectId</code> with <strong class="pkg">GAP</strong>'s original method for <code class="code">PerfectIdentification</code>, which tests <code class="code">IsomorphismGroups(P, PerfectGroup(n,l))</code> for <span class="SimpleMath">l=N,N-1,...</span> until it finds the group, where <span class="SimpleMath">N</span> is the number of perfect groups of order <span class="SimpleMath">n=|P|</span>. For each order, both methods were timed on the machine above on randomly conjugated copies of 20 randomly chosen catalogue groups (all 7 groups for order 15360). The table shows the median, smallest and largest speed-up factor (<strong class="pkg">GAP</strong> runtime divided by <code class="code">PerfectId</code> runtime), rounded to two significant digits. The factor depends strongly on the group, since for <code class="code">PerfectGroup(n,k)</code> the original method needs about <span class="SimpleMath">N-k</span> isomorphism tests. For order 172032, one comparison was stopped after 55 minutes; it is counted with a factor of more than 7000.</p>
-
-<div class="pcenter"><table class="GAPDocTable">
-<tr>
-<td class="tdleft">Order</td>
-<td class="tdright">15360</td>
-<td class="tdright">30720</td>
-<td class="tdright">43008</td>
-<td class="tdright">61440</td>
-<td class="tdright">86016</td>
-<td class="tdright">122880</td>
-<td class="tdright">172032</td>
-</tr>
-<tr>
-<td class="tdleft">Median</td>
-<td class="tdright">67</td>
-<td class="tdright">470</td>
-<td class="tdright">230</td>
-<td class="tdright">1800</td>
-<td class="tdright">320</td>
-<td class="tdright">2000</td>
-<td class="tdright">780</td>
-</tr>
-<tr>
-<td class="tdleft">Smallest</td>
-<td class="tdright">20</td>
-<td class="tdright">37</td>
-<td class="tdright">95</td>
-<td class="tdright">270</td>
-<td class="tdright">62</td>
-<td class="tdright">180</td>
-<td class="tdright">57</td>
-</tr>
-<tr>
-<td class="tdleft">Largest</td>
-<td class="tdright">2200</td>
-<td class="tdright">3500</td>
-<td class="tdright">2300</td>
-<td class="tdright">17000</td>
-<td class="tdright">4500</td>
-<td class="tdright">10000</td>
-<td class="tdright">&gt;7000</td>
-</tr>
-</table><br />
-</div>
-
-<p>The benchmarking functions in the <code class="file">tst</code> folder of the package compare the two methods for a specific group on your machine.</p>
+<p>As an illustration, here are runtimes of the test functions of Section <a href="chap5.html#X80E3193C819031DE"><span class="RefLink">5.2</span></a> on an Apple M4 with 32 GB of RAM (<strong class="pkg">GAP</strong> 4.16.1), which identify a randomly conjugated copy of every catalogue group. For the 2520 groups tested by <code class="func">PerfectId_DatabaseTest_small</code> (<a href="chap5.html#X7E570DE383F87770"><span class="RefLink">5.2-1</span></a>), the average time per group was 45 ms, and the slowest group took 461 ms. For the orders 245760, 344064, 491520, 688128, 983040 and 1376256, tested by <code class="func">PerfectId_DatabaseTest_large</code> (<a href="chap5.html#X7C95E1D985146828"><span class="RefLink">5.2-2</span></a>), the average, median and maximal times per group were 236, 178 and 1030 ms; 147, 118 and 879 ms; 376, 295 and 1942 ms; 208, 176 and 1054 ms; 538, 375 and 3748 ms; and 288, 262 and 1674 ms.</p>
 
 <p><a id="X7C20F9627D3A8DB7" name="X7C20F9627D3A8DB7"></a></p>
 
@@ -139,7 +63,7 @@
 
 
 <ul>
-<li><p>If <span class="SimpleMath">N=1</span> (this holds for 238 of the 450 orders), the answer is <code class="code">[n,1]</code>; no invariant needs to be computed.</p>
+<li><p>If <span class="SimpleMath">N=1</span> (this holds for 238 of the 452 orders), the answer is <code class="code">[n,1]</code>; no invariant needs to be computed.</p>
 
 </li>
 <li><p>Otherwise the package contains a decision tree for order <span class="SimpleMath">n</span>, computed in advance from the groups <code class="code">PerfectGroup(n,1)</code>, ..., <code class="code">PerfectGroup(n,N)</code>. Each inner node of the tree names an isomorphism invariant and stores the values of this invariant for the library groups below the node; these values are pairwise different and each value has a child node. Each leaf is a number <span class="SimpleMath">k</span>.</p>
@@ -253,22 +177,22 @@ true
 <div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; PerfectIdRange</code>(  )</td><td class="tdright">(&nbsp;function&nbsp;)</td></tr></table></div>
 <p>Returns: a sorted list of integers</p>
 
-<p>Returns the list of orders <span class="SimpleMath">n</span> for which <code class="func">PerfectId</code> (<a href="chap2.html#X7D2ABECE7C20959A"><span class="RefLink">2.3-1</span></a>) identifies every perfect group of order <span class="SimpleMath">n</span>. At the moment, these are all orders <span class="SimpleMath">n &lt; 2000000</span> for which the library of perfect groups contains a group of order <span class="SimpleMath">n</span>, except for the three orders 983040, 1376256 and 1966080.</p>
+<p>Returns the list of orders <span class="SimpleMath">n</span> for which <code class="func">PerfectId</code> (<a href="chap2.html#X7D2ABECE7C20959A"><span class="RefLink">2.3-1</span></a>) identifies every perfect group of order <span class="SimpleMath">n</span>. At the moment, these are all orders <span class="SimpleMath">n &lt; 2000000</span> for which the library of perfect groups contains a group of order <span class="SimpleMath">n</span>, except for the order 1966080.</p>
 
 
 <div class="example"><pre>
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">orders := PerfectIdRange();;</span>
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Length(orders);</span>
-450
+452
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">orders{[1..10]};</span>
 [ 1, 60, 120, 168, 336, 360, 504, 660, 720, 960 ]
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Sum(orders, NrPerfectGroups);</span>
-4905
+8424
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Maximum(List(orders, NrPerfectGroups));</span>
-1004
+1880
 <span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Filtered(orders, n -&gt; NrPerfectGroups(n) &gt;= 50);</span>
 [ 61440, 86016, 122880, 172032, 245760, 344064, 491520, 688128, 737280, 
-  1290240, 1843200 ]
+  983040, 1290240, 1376256, 1843200 ]
 </pre></div>
 
 <p><a id="X872E157386C0EAE2" name="X872E157386C0EAE2"></a></p>

@@ -143,10 +143,11 @@ gap> IsomorphismNonsolvableGroups_inP( SymmetricGroup( 4 ), SymmetricGroup( 4 ) 
 Error, IsomorphismNonsolvableGroups_inP: the groups must be non-solvable
 
 # the database has exactly one entry for every group in PerfectIdRange(),
-# except for the orders 245760, 344064, 491520 and 688128
+# except for the orders 245760, 344064, 491520, 688128, 983040 and 1376256
 gap> List( nsgi_PerfectDatabase, e -> e{ [ 1, 2 ] } ) =
 >    Concatenation( List( Filtered( PerfectIdRange(), n -> n > 1 and
->                         not n in [ 245760, 344064, 491520, 688128 ] ),
+>                         not n in [ 245760, 344064, 491520, 688128,
+>                                   983040, 1376256 ] ),
 >                         n -> List( [ 1 .. NrPerfectGroups( n ) ], k -> [ n, k ] ) ) );
 true
 gap> IsSSortedList( nsgi_PerfectDatabase );

@@ -123,9 +123,9 @@ non-solvable groups of order less than 23040 have a perfect residuum in 𝒫
 
 `PerfectId(P)` returns `[n,k]` such that the perfect group `P` is isomorphic
 to `PerfectGroup(n,k)`, quickly and without isomorphism tests. It currently
-identifies every perfect group of order less than 2000000, except for the three
-orders 983040, 1376256 and 1966080, that is,
-all 4905 groups of the 450 orders returned by `PerfectIdRange()`; for groups
+identifies every perfect group of order less than 2000000, except for the
+order 1966080, that is,
+all 8424 groups of the 452 orders returned by `PerfectIdRange()`; for groups
 of other orders it returns `fail`. Extending the functionality to further
 orders is work in progress.
 
@@ -144,17 +144,18 @@ orders is work in progress.
   GAP's own methods otherwise.
 * `PerfectId_DatabaseTest_small()` identifies a random conjugate of every
   group `PerfectGroup(n,k)` with `n` in `PerfectIdRange()`, except for the
-  orders 245760, 344064, 491520 and 688128, and prints the average runtime
-  per group and the 30 slowest groups. `PerfectId_DatabaseTest_large()` does
-  the same for these four orders, which have many perfect groups (582, 291,
-  1004 and 508).
+  orders 245760, 344064, 491520, 688128, 983040 and 1376256, and prints the
+  average runtime per group and the 30 slowest groups.
+  `PerfectId_DatabaseTest_large()` does the same for these six orders, which
+  have many perfect groups (582, 291, 1004, 508, 1880 and 1639) and have
+  separate decision trees.
 
 ### How PerfectId works
 
 Let `G` be a perfect group of order `n` covered by the catalogue.
 
 1. **Single group.** If the library contains only one perfect group of order
-   `n` (238 of the 450 orders), the answer is `[n,1]`.
+   `n` (238 of the 452 orders), the answer is `[n,1]`.
 
 2. **Representation.** If `G` is not a permutation group, it is first
    converted with `IsomorphismPermGroup`. Permutation groups of degree more
@@ -342,9 +343,9 @@ isomorphism: the images of the generators must define a homomorphism
 
 The full test of `PerfectId` identifies a random conjugate of every catalogue
 group. It is split into two parts: `PerfectId_DatabaseTest_small()` tests
-all orders except 245760, 344064, 491520 and 688128 (about 3 minutes), and
-`PerfectId_DatabaseTest_large()` tests these four orders, which have many
-perfect groups (about 15 minutes):
+all orders except 245760, 344064, 491520, 688128, 983040 and 1376256 (about
+3 minutes), and `PerfectId_DatabaseTest_large()` tests these six orders, which have many
+perfect groups:
 
 ```gap
 gap> LoadPackage("nonsolvgrpiso");;

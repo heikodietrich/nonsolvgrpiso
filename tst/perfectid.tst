@@ -1,13 +1,13 @@
 gap> START_TEST("perfectid.tst");
 gap> orders := PerfectIdRange();;
 gap> Length(orders);
-450
+452
 gap> Sum(orders, NrPerfectGroups);
-4905
-gap> orders = Filtered(SizesPerfectGroups(), n -> n < 983040 or NrPerfectGroups(n) <= 50 or n in [1290240, 1843200]);
+8424
+gap> orders = Filtered(SizesPerfectGroups(), n -> n <> 1966080);
 true
 gap> Filtered(SizesPerfectGroups(), n -> not n in orders);
-[ 983040, 1376256, 1966080 ]
+[ 1966080 ]
 
 # PerfectId tests whether the group is perfect if this is not yet known
 gap> G := Group(GeneratorsOfGroup(PerfectGroup(7680, 3)));;
@@ -27,7 +27,7 @@ gap> G := SymmetricGroup(5);; IsPerfectGroup(G);; PerfectId(G);
 fail
 gap> PerfectId(SymmetricGroup(6), rec(return_record := true)).status;
 "not_perfect"
-gap> G := Group(GeneratorsOfGroup(PerfectGroup(983040, 1)));;
+gap> G := Group(GeneratorsOfGroup(PerfectGroup(1966080, 1)));;
 gap> PerfectId(G, rec(IsPerfect := true, return_record := true)).status;
 "order_not_covered"
 
@@ -61,6 +61,12 @@ gap> ForAll([[245760,1], [245760,516], [344064,100], [344064,260],
 true
 gap> PerfectIdentification(Group(GeneratorsOfGroup(PerfectGroup(491520, 5))));
 [ 491520, 5 ]
+
+# the orders 983040 and 1376256 (separate trees)
+gap> ForAll([[983040,1], [983040,669], [983040,1187], [983040,1880],
+>            [1376256,1], [1376256,13], [1376256,1639]],
+>           x -> PerfectId(Conj(x[1], x[2])) = x);
+true
 
 # orders above 245760
 gap> ForAll([[262080,1], [262080,2], [311040,7], [787320,9], [787320,10],

@@ -121,7 +121,7 @@
 #!   <M>SL(2,p)</M> can be constructed, with the <Package>recog</Package>
 #!   package <Cite Key="recog"/>.  For the perfect groups of order
 #!   <M>n&gt;1</M> in <Ref Func="PerfectIdRange"/>, except for the orders
-#!   245760, 344064, 491520 and 688128, the package stores
+#!   245760, 344064, 491520, 688128, 983040 and 1376256, the package stores
 #!   whether they lie in &calP;: 129 of these 2519 groups lie in &calP;,
 #!   and 63 of these are isomorphic to <M>PSL(2,p)</M> or <M>SL(2,p)</M>.
 #!   <P/>
