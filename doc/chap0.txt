@@ -6,10 +6,10 @@
            [1X Identification and isomorphisms for non-solvable groups [101X
   
   
-                                     1.0.1
+                                     1.0.2
   
   
-                                7 December 2026
+                                8 December 2026
   
   
                                  Claude Archer

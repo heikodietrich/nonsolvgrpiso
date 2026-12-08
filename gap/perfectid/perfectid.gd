@@ -22,29 +22,9 @@
 #!   <M>P</M> is isomorphic to <C>PerfectGroup(n,k)</C>. It evaluates an adaptive chain
 #!   of invariants instead of constructing an explicit isomorphism.
 #!   <Ref Func="PerfectIdRange"/> lists the covered orders: currently all
-#!   orders below 2000000 are covered, except for the three orders 983040,
-#!   1376256 and 1966080 (450 orders and 4905 groups). New orders
+#!   orders below 2000000 are covered, except for the order 1966080
+#!   (452 orders and 8424 groups). New orders
 #!   will be added in the future.
-#!   <P/>
-#!   To obtain stable statistics, here are median timings on the whole perfect
-#!   group catalogue (on an Apple M4 with 32 GB of RAM, &GAP; 4.16.1):
-#!   <Table Align="|l|r|r|r|r|r|r|r|">
-#!   <HorLine/>
-#!   <Row><Item>Order</Item><Item>43008</Item><Item>61440</Item>
-#!   <Item>86016</Item><Item>122880</Item><Item>172032</Item>
-#!   <Item>230400</Item><Item>Other</Item></Row>
-#!   <HorLine/>
-#!   <Row><Item>Median time</Item><Item>23 ms</Item>
-#!   <Item>33 ms</Item><Item>45 ms</Item><Item>86 ms</Item>
-#!   <Item>90 ms</Item><Item>29 ms</Item><Item>19 ms</Item></Row>
-#!   <HorLine/>
-#!   </Table>
-#!   The medians are taken over ten runs through the catalogue, each with a
-#!   randomly conjugated copy of every catalogue group, to remove
-#!   pre-knowledge of the group structure; the column <Q>Other</Q> pools the
-#!   remaining 440 orders. The benchmarking functions in the
-#!   <F>tst</F> folder of the package (Section <Ref Sect="Section_Testing"/>)
-#!   recompute this table on your machine.
 #!   <P/>
 #!   For groups not constructed with <C>PerfectGroup(n,k)</C>, &GAP;'s
 #!   <C>PerfectIdentification(P)</C> tests the library groups of order
@@ -57,44 +37,17 @@
 #!   <P/>
 #!   The method is described in <Cite Key="AD"/>.
 #!   <P/>
-#!   <C>PerfectId</C> usually identifies a group of a covered order in less
-#!   than half a second; in a full run of <Ref Func="PerfectId_DatabaseTest_small"/>
-#!   on the machine above, the average time per group was 45 ms, and the
-#!   slowest group took about 0.4 seconds.
-#!   <P/>
-#!   The following table compares <C>PerfectId</C> with &GAP;'s original
-#!   method for <C>PerfectIdentification</C>, which tests
-#!   <C>IsomorphismGroups(P, PerfectGroup(n,l))</C> for
-#!   <M>l=N,N-1,\ldots</M> until it finds the group, where <M>N</M> is the
-#!   number of perfect groups of order <M>n=|P|</M>.  For each order, both
-#!   methods were timed on the machine above on randomly conjugated copies
-#!   of 20 randomly chosen catalogue groups (all 7 groups for order 15360).
-#!   The table shows the median, smallest and largest speed-up factor
-#!   (&GAP; runtime divided by <C>PerfectId</C> runtime), rounded to two
-#!   significant digits.  The factor depends strongly on the group, since
-#!   for <C>PerfectGroup(n,k)</C> the original method needs about
-#!   <M>N-k</M> isomorphism tests.  For order 172032, one comparison was
-#!   stopped after 55 minutes; it is counted with a factor of more than
-#!   7000.
-#!   <Table Align="|l|r|r|r|r|r|r|r|">
-#!   <HorLine/>
-#!   <Row><Item>Order</Item><Item>15360</Item><Item>30720</Item>
-#!   <Item>43008</Item><Item>61440</Item><Item>86016</Item>
-#!   <Item>122880</Item><Item>172032</Item></Row>
-#!   <HorLine/>
-#!   <Row><Item>Median</Item><Item>67</Item>
-#!   <Item>470</Item><Item>230</Item><Item>1800</Item>
-#!   <Item>320</Item><Item>2000</Item><Item>780</Item></Row>
-#!   <Row><Item>Smallest</Item><Item>20</Item>
-#!   <Item>37</Item><Item>95</Item><Item>270</Item>
-#!   <Item>62</Item><Item>180</Item><Item>57</Item></Row>
-#!   <Row><Item>Largest</Item><Item>2200</Item>
-#!   <Item>3500</Item><Item>2300</Item><Item>17000</Item>
-#!   <Item>4500</Item><Item>10000</Item><Item>&gt;7000</Item></Row>
-#!   <HorLine/>
-#!   </Table>
-#!   The benchmarking functions in the <F>tst</F> folder of the package
-#!   compare the two methods for a specific group on your machine.
+#!   As an illustration, here are runtimes of the test functions of Section
+#!   <Ref Sect="Section_Testing"/> on an Apple M4 with 32 GB of RAM
+#!   (&GAP; 4.16.1), which identify a randomly conjugated copy of every
+#!   catalogue group.  For the 2520 groups tested by
+#!   <Ref Func="PerfectId_DatabaseTest_small"/>, the average time per group
+#!   was 45 ms, and the slowest group took 461 ms.  For the orders 245760,
+#!   344064, 491520, 688128, 983040 and 1376256, tested by
+#!   <Ref Func="PerfectId_DatabaseTest_large"/>, the average, median and
+#!   maximal times per group were 236, 178 and 1030 ms; 147, 118 and
+#!   879 ms; 376, 295 and 1942 ms; 208, 176 and 1054 ms; 538, 375 and
+#!   3748 ms; and 288, 262 and 1674 ms.
 
 #! @Section How PerfectId works
 #! @SectionLabel HowItWorks
@@ -103,7 +56,7 @@
 #!   groups of order <M>n</M> in the library.
 #!   <List>
 #!   <Item>
-#!     If <M>N=1</M> (this holds for 238 of the 450 orders), the answer is
+#!     If <M>N=1</M> (this holds for 238 of the 452 orders), the answer is
 #!     <C>[n,1]</C>; no invariant needs to be computed.
 #!   </Item>
 #!   <Item>
@@ -287,23 +240,22 @@ DeclareGlobalFunction("PerfectId");
 #!   Returns the list of orders <M>n</M> for which <Ref Func="PerfectId"/>
 #!   identifies every perfect group of order <M>n</M>.  At the moment, these
 #!   are all orders <M>n &lt; 2000000</M> for which the library of perfect
-#!   groups contains a group of order <M>n</M>, except for the three orders
-#!   983040, 1376256 and 1966080.
+#!   groups contains a group of order <M>n</M>, except for the order 1966080.
 DeclareGlobalFunction("PerfectIdRange");
 
 #! @BeginExampleSession
 #! gap> orders := PerfectIdRange();;
 #! gap> Length(orders);
-#! 450
+#! 452
 #! gap> orders{[1..10]};
 #! [ 1, 60, 120, 168, 336, 360, 504, 660, 720, 960 ]
 #! gap> Sum(orders, NrPerfectGroups);
-#! 4905
+#! 8424
 #! gap> Maximum(List(orders, NrPerfectGroups));
-#! 1004
+#! 1880
 #! gap> Filtered(orders, n -> NrPerfectGroups(n) >= 50);
 #! [ 61440, 86016, 122880, 172032, 245760, 344064, 491520, 688128, 737280, 
-#!   1290240, 1843200 ]
+#!   983040, 1290240, 1376256, 1843200 ]
 #! @EndExampleSession
 
 #! @Section A new method for PerfectIdentification
@@ -330,9 +282,10 @@ DeclareGlobalFunction("PerfectIdRange");
 #! @SectionLabel Testing
 
 #!   There are two test functions for <Ref Func="PerfectId"/>:
-#!   <Ref Func="PerfectId_DatabaseTest_large"/> tests the four orders
-#!   245760, 344064, 491520 and 688128, which have many perfect groups (582,
-#!   291, 1004 and 508), and <Ref Func="PerfectId_DatabaseTest_small"/>
+#!   <Ref Func="PerfectId_DatabaseTest_large"/> tests the six orders
+#!   245760, 344064, 491520, 688128, 983040 and 1376256, which have many
+#!   perfect groups (582, 291, 1004, 508, 1880 and 1639) and have separate
+#!   decision trees, and <Ref Func="PerfectId_DatabaseTest_small"/>
 #!   tests all other orders in <Ref Func="PerfectIdRange"/>.
 
 #! @Arguments [orders]
@@ -340,7 +293,8 @@ DeclareGlobalFunction("PerfectIdRange");
 #!   otherwise
 #! @Description
 #!   Runs over all orders <M>n</M> in <Ref Func="PerfectIdRange"/> except for
-#!   245760, 344064, 491520 and 688128 (or over the list <A>orders</A>) and
+#!   245760, 344064, 491520, 688128, 983040 and 1376256 (or over the list
+#!   <A>orders</A>) and
 #!   over all <M>k</M>, and identifies a random conjugate of each library
 #!   group <C>PerfectGroup(n,k)</C>.
 #!   <P/>
@@ -393,11 +347,10 @@ DeclareGlobalFunction("PerfectId_DatabaseTest_small");
 #! @Returns <K>true</K> if all identifications are correct, <K>false</K>
 #!   otherwise
 #! @Description
-#!   The same as <Ref Func="PerfectId_DatabaseTest_small"/>, for the four
-#!   orders 245760, 344064, 491520 and 688128, which have many perfect
-#!   groups (or for the list <A>orders</A>); in addition, the average,
-#!   median and maximal runtime is printed for every order.  On an Apple
-#!   M4, the test takes about 15 minutes.
+#!   The same as <Ref Func="PerfectId_DatabaseTest_small"/>, for the six
+#!   orders 245760, 344064, 491520, 688128, 983040 and 1376256, which have
+#!   many perfect groups (or for the list <A>orders</A>); in addition, the average,
+#!   median and maximal runtime is printed for every order.
 DeclareGlobalFunction("PerfectId_DatabaseTest_large");
 
 #!   The folder <F>tst</F> of the package contains further benchmarking

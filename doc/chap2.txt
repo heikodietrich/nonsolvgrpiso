@@ -13,24 +13,8 @@
   [10X[n,k][110X  exactly when the input group [22XP[122X is isomorphic to [10XPerfectGroup(n,k)[110X. It
   evaluates  an  adaptive  chain  of  invariants  instead  of  constructing an
   explicit  isomorphism.  [2XPerfectIdRange[102X  ([14X2.3-2[114X)  lists  the  covered orders:
-  currently  all orders below 2000000 are covered, except for the three orders
-  983040, 1376256 and 1966080 (450 orders and 4905 groups). New orders will be
-  added in the future.[133X
-  
-  [33X[0;0YTo  obtain  stable  statistics, here are median timings on the whole perfect
-  group catalogue (on an Apple M4 with 32 GB of RAM, [5XGAP[105X 4.16.1):[133X
-  
-      ┌─────────────┬───────┬───────┬───────┬────────┬────────┬────────┬───────┐
-      │ Order       │ 43008 │ 61440 │ 86016 │ 122880 │ 172032 │ 230400 │ Other │ 
-      ├─────────────┼───────┼───────┼───────┼────────┼────────┼────────┼───────┤
-      │ Median time │ 23 ms │ 33 ms │ 45 ms │  86 ms │  90 ms │  29 ms │ 19 ms │ 
-      └─────────────┴───────┴───────┴───────┴────────┴────────┴────────┴───────┘
-  
-  [33X[0;0YThe  medians  are  taken  over  ten  runs through the catalogue, each with a
-  randomly  conjugated  copy of every catalogue group, to remove pre-knowledge
-  of the group structure; the column [21XOther[121X pools the remaining 440 orders. The
-  benchmarking  functions  in  the  [11Xtst[111X  folder  of  the package (Section [14X5.2[114X)
-  recompute this table on your machine.[133X
+  currently all orders below 2000000 are covered, except for the order 1966080
+  (452 orders and 8424 groups). New orders will be added in the future.[133X
   
   [33X[0;0YFor     groups     not    constructed    with    [10XPerfectGroup(n,k)[110X,    [5XGAP[105X's
   [10XPerfectIdentification(P)[110X   tests  the  library  groups  of  order  [22X|P|[122X  with
@@ -41,33 +25,15 @@
   
   [33X[0;0YThe method is described in [AD].[133X
   
-  [33X[0;0Y[10XPerfectId[110X  usually identifies a group of a covered order in less than half a
-  second; in a full run of [2XPerfectId_DatabaseTest_small[102X ([14X5.2-1[114X) on the machine
-  above,  the  average  time  per  group was 45 ms, and the slowest group took
-  about 0.4 seconds.[133X
-  
-  [33X[0;0YThe  following  table  compares  [10XPerfectId[110X  with  [5XGAP[105X's  original method for
-  [10XPerfectIdentification[110X,  which  tests [10XIsomorphismGroups(P, PerfectGroup(n,l))[110X
-  for  [22Xl=N,N-1,...[122X  until it finds the group, where [22XN[122X is the number of perfect
-  groups  of  order  [22Xn=|P|[122X.  For  each  order,  both methods were timed on the
-  machine  above on randomly conjugated copies of 20 randomly chosen catalogue
-  groups  (all 7 groups for order 15360). The table shows the median, smallest
-  and  largest  speed-up  factor  ([5XGAP[105X  runtime divided by [10XPerfectId[110X runtime),
-  rounded to two significant digits. The factor depends strongly on the group,
-  since  for [10XPerfectGroup(n,k)[110X the original method needs about [22XN-k[122X isomorphism
-  tests.  For order 172032, one comparison was stopped after 55 minutes; it is
-  counted with a factor of more than 7000.[133X
-  
-      ┌──────────┬───────┬───────┬───────┬───────┬───────┬────────┬────────┐
-      │ Order    │ 15360 │ 30720 │ 43008 │ 61440 │ 86016 │ 122880 │ 172032 │ 
-      ├──────────┼───────┼───────┼───────┼───────┼───────┼────────┼────────┤
-      │ Median   │    67 │   470 │   230 │  1800 │   320 │   2000 │    780 │ 
-      │ Smallest │    20 │    37 │    95 │   270 │    62 │    180 │     57 │ 
-      │ Largest  │  2200 │  3500 │  2300 │ 17000 │  4500 │  10000 │  >7000 │ 
-      └──────────┴───────┴───────┴───────┴───────┴───────┴────────┴────────┘
-  
-  [33X[0;0YThe  benchmarking functions in the [11Xtst[111X folder of the package compare the two
-  methods for a specific group on your machine.[133X
+  [33X[0;0YAs  an  illustration, here are runtimes of the test functions of Section [14X5.2[114X
+  on  an  Apple  M4  with 32 GB of RAM ([5XGAP[105X 4.16.1), which identify a randomly
+  conjugated  copy  of  every  catalogue  group. For the 2520 groups tested by
+  [2XPerfectId_DatabaseTest_small[102X  ([14X5.2-1[114X), the average time per group was 45 ms,
+  and  the  slowest  group took 461 ms. For the orders 245760, 344064, 491520,
+  688128,  983040 and 1376256, tested by [2XPerfectId_DatabaseTest_large[102X ([14X5.2-2[114X),
+  the  average,  median and maximal times per group were 236, 178 and 1030 ms;
+  147,  118  and  879 ms; 376, 295 and 1942 ms; 208, 176 and 1054 ms; 538, 375
+  and 3748 ms; and 288, 262 and 1674 ms.[133X
   
   
   [1X2.2 [33X[0;0YHow PerfectId works[133X[101X
@@ -75,7 +41,7 @@
   [33X[0;0YLet  [22XP[122X be a perfect group of order [22Xn[122X in [2XPerfectIdRange[102X ([14X2.3-2[114X), and let [22XN[122X be
   the number of perfect groups of order [22Xn[122X in the library.[133X
   
-  [30X    [33X[0;6YIf [22XN=1[122X (this holds for 238 of the 450 orders), the answer is [10X[n,1][110X; no
+  [30X    [33X[0;6YIf [22XN=1[122X (this holds for 238 of the 452 orders), the answer is [10X[n,1][110X; no
         invariant needs to be computed.[133X
   
   [30X    [33X[0;6YOtherwise  the  package contains a decision tree for order [22Xn[122X, computed
@@ -248,21 +214,21 @@
   [33X[0;0YReturns  the  list  of orders [22Xn[122X for which [2XPerfectId[102X ([14X2.3-1[114X) identifies every
   perfect  group  of  order [22Xn[122X. At the moment, these are all orders [22Xn < 2000000[122X
   for  which the library of perfect groups contains a group of order [22Xn[122X, except
-  for the three orders 983040, 1376256 and 1966080.[133X
+  for the order 1966080.[133X
   
   [4X[32X  Example  [32X[104X
     [4X[25Xgap>[125X [27Xorders := PerfectIdRange();;[127X[104X
     [4X[25Xgap>[125X [27XLength(orders);[127X[104X
-    [4X[28X450[128X[104X
+    [4X[28X452[128X[104X
     [4X[25Xgap>[125X [27Xorders{[1..10]};[127X[104X
     [4X[28X[ 1, 60, 120, 168, 336, 360, 504, 660, 720, 960 ][128X[104X
     [4X[25Xgap>[125X [27XSum(orders, NrPerfectGroups);[127X[104X
-    [4X[28X4905[128X[104X
+    [4X[28X8424[128X[104X
     [4X[25Xgap>[125X [27XMaximum(List(orders, NrPerfectGroups));[127X[104X
-    [4X[28X1004[128X[104X
+    [4X[28X1880[128X[104X
     [4X[25Xgap>[125X [27XFiltered(orders, n -> NrPerfectGroups(n) >= 50);[127X[104X
     [4X[28X[ 61440, 86016, 122880, 172032, 245760, 344064, 491520, 688128, 737280, [128X[104X
-    [4X[28X  1290240, 1843200 ][128X[104X
+    [4X[28X  983040, 1290240, 1376256, 1843200 ][128X[104X
   [4X[32X[104X
   
   
