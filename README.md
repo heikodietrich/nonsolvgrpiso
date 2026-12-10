@@ -1,4 +1,4 @@
-# NonsolvGrpIso
+# NonsolvGrpIso 1.1
 
 *Identification and isomorphisms for non-solvable groups*
 
