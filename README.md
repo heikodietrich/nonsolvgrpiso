@@ -4,6 +4,8 @@
 
 By Claude Archer and Heiko Dietrich, based on [AD].
 
+The final code has been improved, streamlined, and tested with Claude Pro.
+
 This GAP package provides functions for constructive and non-constructive
 isomorphism testing of finite non-solvable groups. Groups whose perfect
 residuum lies in the class 𝒫 defined below are treated differently from
@@ -33,8 +35,6 @@ package includes:
 
 Future versions will deal with groups whose perfect residuum lies outside 𝒫.
 The algorithms are described in [AD].
-
-The final code has been improved, streamlined, and tested with Claude Pro.
 
 ## Main functions
 
