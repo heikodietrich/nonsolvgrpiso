@@ -10,7 +10,7 @@
 #
 gap> START_TEST("nonsolvgrpiso02.tst");
 
-# doc/_Chapter_noncons.xml:51-66
+# doc/_Chapter_noncons.xml:53-68
 gap> grp := v -> Group( (4,5)^v[1] * (8,9,10,11),
 >        (4,5)^v[2] * (12,13,14,15), (4,5)^v[3] * (16,17,18,19),
 >        (4,5)^v[4] * (6,7), (8,10)(9,11), (12,14)(13,15),

@@ -40,7 +40,7 @@ The algorithms are described in [AD].
 
 | function | returns |
 |---|---|
-| **`IsIsomorphicNonsolvableGroups_inP(G1, G2)`** | `true` or `false` if the non-solvable groups `G1` and `G2` are isomorphic or not, without constructing an isomorphism; `fail` (unsupported) if the perfect residua have the same order and one of them cannot be identified, or if they are isomorphic but do not lie in the class 𝒫 |
+| **`IsIsomorphicNonsolvableGroups_inP(G1, G2)`** | `true` or `false` if the non-solvable groups `G1` and `G2` are isomorphic or not, without constructing an isomorphism; `fail` (unsupported) if the perfect residua have the same order and one of them cannot be identified, or if they are isomorphic but do not lie in the class 𝒫 or have one of the orders 245760, 344064, 491520, 688128, 983040, 1376256 and 1966080 |
 | **`IsomorphismNonsolvableGroups_inP(G1, G2)`** | an isomorphism `G1 -> G2`, or `false` if the groups are not isomorphic; `fail` (unsupported) if the perfect residua are isomorphic but do not lie in 𝒫. Fast if the perfect residua are PSL(2,p) or SL(2,p), slower otherwise |
 | **`PerfectId(P)`** | `[n,k]` such that the perfect group `P` is isomorphic to `PerfectGroup(n,k)`, for all orders `n < 2000000`, or `fail` |
 
@@ -116,7 +116,7 @@ p(p²−1)/2 and p(p²−1), so they are identified by their order, for every pr
 p > 3. Moreover, they can be identified constructively, that is, an
 isomorphism to PSL(2,p) or SL(2,p) can be constructed, with the recog
 package [recog]. For the perfect groups of order 1 < n in `PerfectIdRange()`,
-the package stores |Z(P)|, |Out(P)| and the number of Aut(P)-classes of outer
+except for the orders 245760, 344064, 491520, 688128, 983040, 1376256 and 1966080, the package stores |Z(P)|, |Out(P)| and the number of Aut(P)-classes of outer
 involutions (`gap/isom_in_P/perfect_db.gi`): 129 of these 2519 groups lie
 in 𝒫, and 63 of these are PSL(2,p) or SL(2,p).
 More than 97% of the non-solvable groups of order 60·2^k for k = 4, ..., 9
@@ -222,8 +222,9 @@ Thirty-six further invariants (46 in total) are used at most 24 times each.
 Most of these trees are very shallow: 93 trees have depth 1, 71 have depth 2,
 and the deepest trees (orders 122880 and 1843200) have depth 5.
 
-**The seven large orders.** Their trees (`gap/perfectid/perfectid_large.gi`
-and the files `trees_*_data.g*`) are larger (131 to 3474 nodes, depth 5 to 9)
+**The seven large orders.** Their trees (in the files
+`gap/perfectid/trees_*_data.g*`, with their invariants in
+`gap/perfectid/perfectid_large.gi`) are larger (131 to 3474 nodes, depth 5 to 9)
 and use 94 invariants. Besides invariants of a Sylow 2-subgroup S, of
 maximal subgroups and of conjugacy classes, some of them recurse: they
 identify smaller sections with `PerfectId` itself, for example the quotients
@@ -260,7 +261,8 @@ constructing an isomorphism between them or between their perfect residua.
 It returns `fail` (unsupported) if the perfect residua have the same order
 and one of them cannot be identified (it is neither PSL(2,p) nor SL(2,p),
 and its order is not in `PerfectIdRange()`), or if they are isomorphic but
-do not lie in 𝒫. The supplement flags are compared by constructing an
+do not lie in 𝒫 or have one of the orders 245760, 344064, 491520, 688128, 983040, 1376256 and 1966080 (for
+these orders, the package does not store which groups lie in 𝒫). The supplement flags are compared by constructing an
 isomorphism between the solvable supplements with GAP's `IsomorphismGroups`
 and then deciding whether C_G(P) and Z(P) can be mapped onto each other by
 an automorphism of the supplement (computed with autpgrp for p-groups). The
@@ -277,7 +279,8 @@ isomorphic but do not lie in 𝒫. The returned isomorphism is known to be
 bijective. This is the constructive isomorphism test of [AD]. It is fast
 if the perfect residua are PSL(2,p) or SL(2,p), and can be slow otherwise.
 If the perfect residua have the same order and one of them cannot be
-identified, the function prints `warning: fallback branch, likely to be
+identified, or if they are isomorphic and have one of the orders 245760, 344064, 491520, 688128, 983040, 1376256 and 1966080,
+the function prints `warning: fallback branch, likely to be
 slow` and continues with a slower method. For example, the result can be
 checked as follows:
 
@@ -293,45 +296,6 @@ gap> IsIsomorphicNonsolvableGroups_inP( M, M^(1,2) );   # |M23| not covered
 fail
 gap> iso := IsomorphismNonsolvableGroups_inP( M, M^(1,2) );;
 warning: fallback branch, likely to be slow
-```
-
-## Files
-
-```
-PackageInfo.g, init.g, read.g
-gap/isom_in_P/nonsolviso_in_P.gd   declarations of the isomorphism tests;
-                                   chapters 1, 3, 4 and 5.1 of the manual
-gap/isom_in_P/nonsolviso_in_P.gi   IsIsomorphicNonsolvableGroups_inP,
-                                   IsomorphismNonsolvableGroups_inP
-gap/isom_in_P/perfect_db.gi        |Z(P)|, |Out(P)| and the classes of outer
-                                   involutions of the perfect groups of
-                                   order in PerfectIdRange()
-                                   (nsgi_PerfectDatabase)
-gap/perfectid/perfectid.gd         declarations of PerfectId, PerfectIdRange,
-                                   PerfectId_DatabaseTest_small/_large;
-                                   chapter 2 and
-                                   Section 5.2 of the manual
-gap/perfectid/perfectid.gi         PerfectId, PerfectIdRange,
-                                   PerfectId_DatabaseTest_small/_large,
-                                   method for
-                                   PerfectIdentification
-gap/perfectid/trees.gi             loading and walking the decision trees
-gap/perfectid/invariants.gi        the invariants (record nsgi_Invariants)
-gap/perfectid/build.gi             maintenance: nsgi_BuildTree,
-                                   nsgi_ReplaceSubtree, nsgi_WriteTree,
-                                   nsgi_WriteTrees
-gap/perfectid/trees_data.g         the decision trees (one per order, about
-                                   1.4 MB)
-tst/testall.g                      quick test of the whole package
-tst/isom_in_P.tst                  tests of the isomorphism tests
-tst/perfectid.tst                  tests of PerfectId
-tst/nonsolvgrpiso0*.tst            the examples of the manual (extracted by
-                                   makedoc.g)
-tst/benchmarks.g                   benchmarking functions for PerfectId (not
-                                   part of the package interface)
-makedoc.g                          builds the manual in doc/ (gap makedoc.g)
-doc/                               the manual (PDF, HTML, text);
-                                   doc/nonsolvgrpiso.bib holds the references
 ```
 
 ## Tests
@@ -352,7 +316,7 @@ msecs: ...
 true
 ```
 
-All test files are run with `TestDirectory` (about 8 seconds):
+All test files are run with `TestDirectory` (about 3 minutes):
 
 ```gap
 gap> TestDirectory(DirectoriesPackageLibrary("nonsolvgrpiso", "tst"));
@@ -376,10 +340,10 @@ isomorphism: the images of the generators must define a homomorphism
 
 The full test of `PerfectId` identifies a random conjugate of every catalogue
 group. It is split into two parts: `PerfectId_DatabaseTest_small()` tests
-all orders except 245760, 344064, 491520, 688128, 983040, 1376256 and 1966080 (about
-3 minutes), and `PerfectId_DatabaseTest_large()` tests these orders except 1966080
-(which is tested with `PerfectId_DatabaseTest_large([1966080])`), which have
-many perfect groups:
+all orders except 245760, 344064, 491520, 688128, 983040, 1376256 and 1966080 (about 3 minutes), and
+`PerfectId_DatabaseTest_large()` tests these orders, which have many perfect
+groups, except 1966080 (about half an hour); the order 1966080 is tested with
+`PerfectId_DatabaseTest_large([1966080])` (several hours):
 
 ```gap
 gap> LoadPackage("nonsolvgrpiso");;
@@ -413,6 +377,9 @@ gap> PerfectId_DatabaseTest_small([n]);
 splits the remaining groups. It raises an error if the invariants do not
 separate all groups. `nsgi_WriteTree` adds the tree to
 `gap/perfectid/trees_data.g`, replacing an older tree for the same order.
+The trees of the seven large orders are stored separately, in the files
+`gap/perfectid/trees_*_data.g*`, and are built and written with the
+functions in `gap/perfectid/perfectid_large.gi`.
 New invariants can be added as further components of `nsgi_Invariants`.
 Their values must not depend on the representation of the group, for example
 because they are sorted or `Collected`.

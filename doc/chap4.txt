@@ -23,10 +23,11 @@
   residua  are  [22XPSL(2,p)[122X or [22XSL(2,p)[122X, and can be slow otherwise. If the perfect
   residua  have  the same order and one of them cannot be identified (that is,
   it  is  neither [22XPSL(2,p)[122X nor [22XSL(2,p)[122X, and its order is not in [2XPerfectIdRange[102X
-  ([14X2.3-2[114X)),  then  the  function  prints the warning [10Xwarning: fallback branch,
-  likely  to  be  slow[110X  and continues with a slower method, which decides with
-  [10XIsomorphismGroups[110X  and  [10XAutomorphismGroup[110X  whether  the  perfect residua are
-  isomorphic and lie in 𝒫.[133X
+  ([14X2.3-2[114X)),  or  if  they  are  isomorphic  and have one of the orders 245760,
+  344064,  491520,  688128,  983040,  1376256  and  1966080, then the function
+  prints the warning [10Xwarning: fallback branch, likely to be slow[110X and continues
+  with   a   slower   method,   which   decides   with  [10XIsomorphismGroups[110X  and
+  [10XAutomorphismGroup[110X whether the perfect residua are isomorphic and lie in 𝒫.[133X
   
   [33X[0;0YFor  the  groups of the example in Chapter [14X3[114X, we check that the result is an
   isomorphism:  [10XGroupHomomorphismByImages[110X  returns  [9Xfail[109X  if the images of the

@@ -161,7 +161,9 @@
 #!   nor <M>SL(2,p)</M>, and its order is not in
 #!   <Ref Func="PerfectIdRange"/>), or if the perfect residua are isomorphic
 #!   but do not lie in the class &calP; of Section
-#!   <Ref Sect="Section_classP"/>.  If the groups have different orders, or
+#!   <Ref Sect="Section_classP"/> or have one of the orders 245760, 344064, 491520, 688128, 983040, 1376256 and 1966080
+#!   (for these orders, the package does not store which groups lie in
+#!   &calP;).  If the groups have different orders, or
 #!   if their perfect residua have different orders or are identified as
 #!   non-isomorphic, then <K>false</K> is returned, also if the perfect
 #!   residua do not lie in &calP;.  An error is raised if <A>G1</A> or
@@ -229,7 +231,8 @@ DeclareGlobalFunction( "IsIsomorphicNonsolvableGroups_inP" );
 #!   can be slow otherwise.  If the perfect residua have the same order and
 #!   one of them cannot be identified (that is, it is neither
 #!   <M>PSL(2,p)</M> nor <M>SL(2,p)</M>, and its order is not in
-#!   <Ref Func="PerfectIdRange"/>), then the function prints the warning
+#!   <Ref Func="PerfectIdRange"/>), or if they are isomorphic and have one
+#!   of the orders 245760, 344064, 491520, 688128, 983040, 1376256 and 1966080, then the function prints the warning
 #!   <C>warning: fallback branch, likely to be slow</C> and continues with a
 #!   slower method, which decides with <C>IsomorphismGroups</C> and
 #!   <C>AutomorphismGroup</C> whether the perfect residua are isomorphic and
@@ -316,7 +319,7 @@ DeclareGlobalFunction( "IsomorphismNonsolvableGroups_inP" );
 #!   milliseconds.  It returns <K>true</K> if every input in the file
 #!   produces the stored output; otherwise it prints the differences and
 #!   returns <K>false</K>.  All test files are run with <C>TestDirectory</C> (about
-#!   8 seconds):
+#!   3 minutes):
 #! @BeginLog
 #! gap> TestDirectory(DirectoriesPackageLibrary("nonsolvgrpiso", "tst"));
 #! @EndLog

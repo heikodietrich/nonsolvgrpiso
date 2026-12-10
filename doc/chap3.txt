@@ -16,7 +16,9 @@
   the  perfect residua of [3XG1[103X and [3XG2[103X have the same order and one of them cannot
   be identified (that is, it is neither [22XPSL(2,p)[122X nor [22XSL(2,p)[122X, and its order is
   not in [2XPerfectIdRange[102X ([14X2.3-2[114X)), or if the perfect residua are isomorphic but
-  do  not  lie  in  the  class  𝒫 of Section [14X1.3[114X. If the groups have different
+  do  not  lie in the class 𝒫 of Section [14X1.3[114X or have one of the orders 245760,
+  344064,  491520,  688128, 983040, 1376256 and 1966080 (for these orders, the
+  package  does not store which groups lie in 𝒫). If the groups have different
   orders,  or if their perfect residua have different orders or are identified
   as  non-isomorphic,  then  [9Xfalse[109X is returned, also if the perfect residua do
   not lie in 𝒫. An error is raised if [3XG1[103X or [3XG2[103X is solvable.[133X

@@ -39,7 +39,7 @@
   [33X[0;0Y[10XTest[110X  prints  the  name of the test file and its runtime in milliseconds. It
   returns  [9Xtrue[109X  if  every  input  in  the  file  produces  the stored output;
   otherwise  it  prints  the differences and returns [9Xfalse[109X. All test files are
-  run with [10XTestDirectory[110X (about 8 seconds):[133X
+  run with [10XTestDirectory[110X (about 3 minutes):[133X
   
   [4X[32X  Example  [32X[104X
     [4X[25Xgap>[125X [27XTestDirectory(DirectoriesPackageLibrary("nonsolvgrpiso", "tst"));[127X[104X
