@@ -25,14 +25,14 @@ X", "2", [ 2, 0, 0 ], 1, 6, "identification of perfect groups",
   [ "\033[1X\033[33X\033[0;-2YOverview\033[133X\033[101X", "2.1", 
       [ 2, 1, 0 ], 7, 6, "overview", "X8389AD927B74BA4A" ], 
   [ "\033[1X\033[33X\033[0;-2YHow PerfectId works\033[133X\033[101X", "2.2", 
-      [ 2, 2, 0 ], 45, 6, "how perfectid works", "X7C20F9627D3A8DB7" ], 
+      [ 2, 2, 0 ], 47, 6, "how perfectid works", "X7C20F9627D3A8DB7" ], 
   [ 
       "\033[1X\033[33X\033[0;-2YThe functions PerfectId and PerfectIdRange\033[13\
-3X\033[101X", "2.3", [ 2, 3, 0 ], 105, 7, 
+3X\033[101X", "2.3", [ 2, 3, 0 ], 123, 8, 
       "the functions perfectid and perfectidrange", "X8262A33D839E82D5" ], 
   [ 
       "\033[1X\033[33X\033[0;-2YA new method for PerfectIdentification\033[133X\\
-033[101X", "2.4", [ 2, 4, 0 ], 240, 9, 
+033[101X", "2.4", [ 2, 4, 0 ], 258, 10, 
       "a new method for perfectidentification", "X872E157386C0EAE2" ], 
   [ 
       "\033[1X\033[33X\033[0;-2YNon-constructive isomorphism testing for perfect \
@@ -63,9 +63,9 @@ dua in \360\235\222\253\033[133X\033[101X", "4", [ 4, 0, 0 ], 1, 13,
   [ "References", "bib", [ "Bib", 0, 0 ], 1, 18, "references", 
       "X7A6F98FD85F02BFE" ], 
   [ "Index", "ind", [ "Ind", 0, 0 ], 1, 19, "index", "X83A0356F839C696F" ], 
-  [ "\033[2XPerfectId\033[102X", "2.3-1", [ 2, 3, 1 ], 108, 7, "perfectid", 
+  [ "\033[2XPerfectId\033[102X", "2.3-1", [ 2, 3, 1 ], 126, 8, "perfectid", 
       "X7D2ABECE7C20959A" ], 
-  [ "\033[2XPerfectIdRange\033[102X", "2.3-2", [ 2, 3, 2 ], 216, 9, 
+  [ "\033[2XPerfectIdRange\033[102X", "2.3-2", [ 2, 3, 2 ], 234, 9, 
       "perfectidrange", "X7BA9BA8A8409E4B5" ], 
   [ "\033[2XIsIsomorphicNonsolvableGroups_inP\033[102X", "3.1-1", 
       [ 3, 1, 1 ], 9, 11, "isisomorphicnonsolvablegroups_inp", 

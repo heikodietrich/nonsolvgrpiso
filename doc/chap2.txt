@@ -40,7 +40,9 @@
   688128,  983040 and 1376256, tested by [2XPerfectId_DatabaseTest_large[102X ([14X5.2-2[114X),
   the  average,  median and maximal times per group were 236, 178 and 1030 ms;
   147,  118  and  879 ms; 376, 295 and 1942 ms; 208, 176 and 1054 ms; 538, 375
-  and 3748 ms; and 288, 262 and 1674 ms.[133X
+  and 3748 ms; and 288, 262 and 1674 ms. For the order 1966080, without the 50
+  groups  that  need  [10XIsomorphismGroups[110X (see Section [14X2.2[114X), they were 1855, 638
+  and 122843 ms.[133X
   
   
   [1X2.2 [33X[0;0YHow PerfectId works[133X[101X
@@ -79,11 +81,23 @@
   the  class  profiles  of  quotients by characteristic central subgroups, the
   order of [22X[Soc(P),P][122X, and several invariants of a Sylow [22X2[122X-subgroup [22XS[122X, such as
   its  conjugacy  classes  with  their  centralisers, its Frattini series, and
-  [22X|Aut(S)|[122X.  Altogether  46 invariants are used. The trees are cost-sensitive:
-  at  each  node the invariant was chosen to keep the expected runtime low, so
-  that  expensive  invariants are only evaluated for small sets of candidates.
-  Most  trees  have depth one or two; the deepest trees, for the orders 122880
-  (258 groups) and 1843200 (113 groups), have depth five.[133X
+  [22X|Aut(S)|[122X.  Except  for  the  seven  orders  245760,  344064, 491520, 688128,
+  983040,  1376256  and  1966080, altogether 46 invariants are used. The trees
+  are  cost-sensitive:  at  each  node  the  invariant  was chosen to keep the
+  expected  runtime  low,  so that expensive invariants are only evaluated for
+  small  sets  of  candidates.  Most of these trees have depth one or two; the
+  deepest  trees, for the orders 122880 (258 groups) and 1843200 (113 groups),
+  have depth five.[133X
+  
+  [33X[0;0YThe  trees  for  the seven orders above are larger (131 to 3474 nodes, depth
+  five to nine) and use 94 invariants. Some of these invariants are recursive:
+  they  identify  smaller  sections with [2XPerfectId[102X ([14X2.3-1[114X) itself, for example
+  the quotients [22XP/N[122X by the minimal normal subgroups or by central subgroups [22XN[122X,
+  and  the perfect residua of the maximal subgroups. For the order 1966080 the
+  trees  also  use  the  following  invariant:  let  [22XS[122X  be a Sylow [22X2[122X-subgroup,
+  [22XL=N_P(S)[122X,  and [22Xt[122X of order [22X3[122X generating a Sylow [22X3[122X-subgroup of [22XL[122X; the value is
+  the  multiset  of [22X[|H|, |N_L(H)|][122X, where [22XH[122X runs over the subgroups [22X⟨ a, a^t⟩[122X
+  of [22XS[122X with [22Xa[122X of order [22X4[122X and [22Xa a^t a^t^2=1[122X.[133X
   
   [33X[0;0YSeven nodes, for 16 groups of the orders 7200, 61440, 122880 and 172032, use
   the  standard  presentation  of  a  Sylow  [22X2[122X-subgroup  computed by the [5XANUPQ[105X
@@ -93,7 +107,11 @@
   later  version of [5XANUPQ[105X), these nodes use the invariants of an older version
   of  the  tree  instead, which identify the same groups, but more slowly. The
   node  that  separates  the  groups  3  and  4 of order 122880 also keeps its
-  previous invariant as such a fallback.[133X
+  previous  invariant  as  such  a  fallback.  The trees of the orders 344064,
+  688128, 983040, 1376256 and 1966080 also use the standard presentation; most
+  of these nodes have no fallback, so if the [10Xpq[110X program fails there, [2XPerfectId[102X
+  ([14X2.3-1[114X)  repeats  the  walk  once with a new copy of [22XP[122X and otherwise returns
+  [9Xfail[109X.[133X
   
   [33X[0;0YThe invariants are computed in a permutation representation: groups that are
   not  permutation  groups  (for  example  matrix groups or finitely presented

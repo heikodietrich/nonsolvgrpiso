@@ -56,7 +56,9 @@
 #!   <Ref Func="PerfectId_DatabaseTest_large"/>, the average, median and
 #!   maximal times per group were 236, 178 and 1030 ms; 147, 118 and
 #!   879 ms; 376, 295 and 1942 ms; 208, 176 and 1054 ms; 538, 375 and
-#!   3748 ms; and 288, 262 and 1674 ms.
+#!   3748 ms; and 288, 262 and 1674 ms.  For the order 1966080, without the
+#!   50 groups that need <C>IsomorphismGroups</C> (see Section
+#!   <Ref Sect="Section_HowItWorks"/>), they were 1855, 638 and 122843 ms.
 
 #! @Section How PerfectId works
 #! @SectionLabel HowItWorks
@@ -101,13 +103,27 @@
 #!   quotients by characteristic central subgroups, the order of
 #!   <M>[Soc(P),P]</M>, and several invariants of a Sylow <M>2</M>-subgroup
 #!   <M>S</M>, such as its conjugacy classes with their centralisers, its
-#!   Frattini series, and <M>|Aut(S)|</M>.  Altogether 46 invariants are
-#!   used.  The trees are
+#!   Frattini series, and <M>|Aut(S)|</M>.  Except for the seven orders
+#!   245760, 344064, 491520, 688128, 983040, 1376256 and 1966080, altogether
+#!   46 invariants are used.  The trees are
 #!   cost-sensitive: at each node the invariant was chosen to keep the expected
 #!   runtime low, so that expensive invariants are only evaluated for small
-#!   sets of candidates.  Most trees have depth one or two; the deepest
-#!   trees, for the orders 122880 (258 groups) and 1843200 (113 groups),
-#!   have depth five.
+#!   sets of candidates.  Most of these trees have depth one or two; the
+#!   deepest trees, for the orders 122880 (258 groups) and 1843200 (113
+#!   groups), have depth five.
+#!   <P/>
+#!   The trees for the seven orders above are larger (131 to 3474 nodes,
+#!   depth five to nine) and use 94 invariants.  Some of these invariants
+#!   are recursive: they identify smaller sections with
+#!   <Ref Func="PerfectId"/> itself, for example the quotients <M>P/N</M> by
+#!   the minimal normal subgroups or by central subgroups <M>N</M>, and the
+#!   perfect residua of the maximal subgroups.  For the order 1966080 the
+#!   trees also use the following invariant: let <M>S</M> be a Sylow
+#!   <M>2</M>-subgroup, <M>L=N_P(S)</M>, and <M>t</M> of order <M>3</M>
+#!   generating a Sylow <M>3</M>-subgroup of <M>L</M>; the value is the
+#!   multiset of <M>[|H|, |N_L(H)|]</M>, where <M>H</M> runs over the
+#!   subgroups <M>\langle a, a^t\rangle</M> of <M>S</M> with <M>a</M> of
+#!   order <M>4</M> and <M>a a^t a^{t^2}=1</M>.
 #!   <P/>
 #!   Seven nodes, for 16 groups of the orders 7200, 61440, 122880 and
 #!   172032, use the standard presentation of a Sylow <M>2</M>-subgroup
@@ -119,7 +135,11 @@
 #!   these nodes use the invariants of an older version of the tree instead,
 #!   which identify the same groups, but more slowly.  The node that
 #!   separates the groups 3 and 4 of order 122880 also keeps its previous
-#!   invariant as such a fallback.
+#!   invariant as such a fallback.  The trees of the orders 344064, 688128,
+#!   983040, 1376256 and 1966080 also use the standard presentation; most of
+#!   these nodes have no fallback, so if the <C>pq</C> program fails there,
+#!   <Ref Func="PerfectId"/> repeats the walk once with a new copy of
+#!   <M>P</M> and otherwise returns <K>fail</K>.
 #!   <P/>
 #!   The invariants are computed in a permutation representation: groups
 #!   that are not permutation groups (for example matrix groups or finitely

@@ -15,9 +15,13 @@ package includes:
    identification test for perfect groups; it identifies every perfect group
    of order less than 2000000 with a group in GAP's library
    of perfect groups [HP89, Hul22] (part of GAP 4.16 and earlier, and of the
-   PerfGrp package [PerfGrp] for later versions of GAP). The average
-   identification time is 45 ms (49 ms for the orders with more than one
-   perfect group; Apple M4, GAP 4.16.1).
+   PerfGrp package [PerfGrp] for later versions of GAP). Except for the
+   seven orders 245760, 344064, 491520, 688128, 983040, 1376256 and 1966080,
+   which have many perfect groups, the average identification time is 45 ms
+   (49 ms for the orders with more than one perfect group; Apple M4, GAP
+   4.16.1). For the first six of these orders the average is between 0.15
+   and 0.54 s, and for 1966080 it is 1.9 s, not counting 50 groups for which
+   `IsomorphismGroups` is used (see (1) below).
 2. **Non-constructive isomorphism testing for perfect residua in 𝒫:**
    `IsIsomorphicNonsolvableGroups_inP` decides whether two non-solvable groups
    whose perfect residua lie in 𝒫 are isomorphic. This requires that the
@@ -196,8 +200,10 @@ cannot happen for a correct input; the full values are stored rather than
 hashes, so such a mismatch is always detected.
 
 **The invariants** (`gap/perfectid/invariants.gi`) are cheap structural
-data. The most frequently used, by number of tree nodes (including the
-nodes of the fallback subtrees, see below), are:
+data. In the trees for all orders except the seven large orders 245760,
+344064, 491520, 688128, 983040, 1376256 and 1966080, the most frequently
+used, by number of tree nodes (including the nodes of the fallback subtrees,
+see below), are:
 
 | invariant | nodes | what it is |
 |---|---|---|
@@ -213,8 +219,20 @@ nodes of the fallback subtrees, see below), are:
 | `involution_class_sizes` | 26 | the class sizes of the involutions, computed from the classes of a Sylow 2-subgroup |
 
 Thirty-six further invariants (46 in total) are used at most 24 times each.
-Most trees are very shallow: 93 trees have depth 1, 71 have depth 2, and the
-deepest trees (orders 122880 and 1843200) have depth 5.
+Most of these trees are very shallow: 93 trees have depth 1, 71 have depth 2,
+and the deepest trees (orders 122880 and 1843200) have depth 5.
+
+**The seven large orders.** Their trees (`gap/perfectid/perfectid_large.gi`
+and the files `trees_*_data.g*`) are larger (131 to 3474 nodes, depth 5 to 9)
+and use 94 invariants. Besides invariants of a Sylow 2-subgroup S, of
+maximal subgroups and of conjugacy classes, some of them recurse: they
+identify smaller sections with `PerfectId` itself, for example the quotients
+G/N by the minimal normal subgroups N or by central subgroups, and the
+perfect residua of the maximal subgroups. Another one, the *t-invariant*
+(`large_sylow2_t_orbit_subgroups`, used for order 1966080 when N_G(S) has
+a Sylow 3-subgroup ⟨t⟩ of order 3), is the multiset of [|H|, |N_L(H)|],
+where L = N_G(S) and H runs over the subgroups ⟨a, a^t⟩ of S with a of
+order 4 and a·a^t·a^(t²) = 1.
 
 **ANUPQ.** Seven nodes (the packets {1,2} of order 7200, {58,59} of order
 61440, {79,80}, {86,87}, {138,139} of order 122880, and {56,59},
@@ -224,7 +242,11 @@ standard presentation of a Sylow 2-subgroup, computed by ANUPQ's
 program fails, the invariant returns `fail`, and the walk continues in the
 `fallback` subtree of the node, which holds the invariants used before. The
 node that separates the groups 3 and 4 of order 122880 also keeps its
-previous invariant as such a fallback.
+previous invariant as such a fallback. The trees of the large orders 344064,
+688128, 983040, 1376256 and 1966080 also use `sylow2_standard_code`; most
+of these nodes have no fallback, so if the `pq` program fails there,
+`PerfectId` repeats the walk once on a new copy of the group and otherwise
+returns `fail`.
 
 The trees are cost-sensitive: at every node the invariant was chosen to keep
 the expected runtime low, so expensive invariants are only evaluated on the
