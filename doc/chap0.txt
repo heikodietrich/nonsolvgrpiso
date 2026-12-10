@@ -6,10 +6,10 @@
            [1X Identification and isomorphisms for non-solvable groups [101X
   
   
-                                     1.0.2
+                                      1.1
   
   
-                                8 December 2026
+                                10 December 2026
   
   
                                  Claude Archer
@@ -22,6 +22,16 @@
       Email:    [7Xmailto:claudearcher@yahoo.fr[107X
   Heiko Dietrich
       Email:    [7Xmailto:heiko.dietrich@monash.edu[107X
+  
+  -------------------------------------------------------
+  [1XCopyright[101X
+  [33X[0;0Y© 2026 by Claude Archer and Heiko Dietrich[133X
+  
+  [33X[0;0Y[5XNonsolvGrpIso[105X  is  free  software;  you can redistribute it and/or modify it
+  under  the  terms of the GNU General Public License as published by the Free
+  Software  Foundation;  either  version 2 of the License, or (at your option)
+  any later version.[133X
+  
   
   -------------------------------------------------------
   

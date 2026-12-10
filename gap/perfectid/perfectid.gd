@@ -20,10 +20,19 @@
 #!   and <Cite Key="PerfGrp"/>). For covered orders,
 #!   <Ref Func="PerfectId"/> returns <C>[n,k]</C> exactly when the input group
 #!   <M>P</M> is isomorphic to <C>PerfectGroup(n,k)</C>. It evaluates an adaptive chain
-#!   of invariants instead of constructing an explicit isomorphism.
+#!   of invariants instead of constructing an explicit isomorphism, except
+#!   for 50 groups of order 1966080, where the last step decides between 2
+#!   or 4 candidates with <C>IsomorphismGroups</C> (which can be slow) and
+#!   accepts only a checked isomorphism; these are the groups
+#!   <C>PerfectGroup(1966080,k)</C> for <M>k</M> in
+#!   54, 58, 176, 179, 283, 284, 518, 519, 523, 524, 525, 526, 527, 528,
+#!   529, 530, 531, 532, 533, 534, 536, 537, 542, 543, 544, 545, 1539,
+#!   1541, 1660, 1662, 1673, 1674, 1681, 1682, 2727, 2728, 2730, 2732,
+#!   2805, 2806, 2866, 2867, 2882, 2883, 2920, 2921, 5644, 5647, 5713,
+#!   5716.
 #!   <Ref Func="PerfectIdRange"/> lists the covered orders: currently all
-#!   orders below 2000000 are covered, except for the order 1966080
-#!   (452 orders and 8424 groups). New orders
+#!   orders below 2000000 are covered
+#!   (453 orders and 15768 groups). New orders
 #!   will be added in the future.
 #!   <P/>
 #!   For groups not constructed with <C>PerfectGroup(n,k)</C>, &GAP;'s
@@ -56,7 +65,7 @@
 #!   groups of order <M>n</M> in the library.
 #!   <List>
 #!   <Item>
-#!     If <M>N=1</M> (this holds for 238 of the 452 orders), the answer is
+#!     If <M>N=1</M> (this holds for 238 of the 453 orders), the answer is
 #!     <C>[n,1]</C>; no invariant needs to be computed.
 #!   </Item>
 #!   <Item>
@@ -240,22 +249,22 @@ DeclareGlobalFunction("PerfectId");
 #!   Returns the list of orders <M>n</M> for which <Ref Func="PerfectId"/>
 #!   identifies every perfect group of order <M>n</M>.  At the moment, these
 #!   are all orders <M>n &lt; 2000000</M> for which the library of perfect
-#!   groups contains a group of order <M>n</M>, except for the order 1966080.
+#!   groups contains a group of order <M>n</M>.
 DeclareGlobalFunction("PerfectIdRange");
 
 #! @BeginExampleSession
 #! gap> orders := PerfectIdRange();;
 #! gap> Length(orders);
-#! 452
+#! 453
 #! gap> orders{[1..10]};
 #! [ 1, 60, 120, 168, 336, 360, 504, 660, 720, 960 ]
 #! gap> Sum(orders, NrPerfectGroups);
-#! 8424
+#! 15768
 #! gap> Maximum(List(orders, NrPerfectGroups));
-#! 1880
+#! 7344
 #! gap> Filtered(orders, n -> NrPerfectGroups(n) >= 50);
 #! [ 61440, 86016, 122880, 172032, 245760, 344064, 491520, 688128, 737280, 
-#!   983040, 1290240, 1376256, 1843200 ]
+#!   983040, 1290240, 1376256, 1843200, 1966080 ]
 #! @EndExampleSession
 
 #! @Section A new method for PerfectIdentification
@@ -285,15 +294,20 @@ DeclareGlobalFunction("PerfectIdRange");
 #!   <Ref Func="PerfectId_DatabaseTest_large"/> tests the six orders
 #!   245760, 344064, 491520, 688128, 983040 and 1376256, which have many
 #!   perfect groups (582, 291, 1004, 508, 1880 and 1639) and have separate
-#!   decision trees, and <Ref Func="PerfectId_DatabaseTest_small"/>
-#!   tests all other orders in <Ref Func="PerfectIdRange"/>.
+#!   decision trees (the order 1966080, with 7344 groups and a separate
+#!   decision tree, is tested only if it is given in the argument), and
+#!   <Ref Func="PerfectId_DatabaseTest_small"/> tests all other orders in
+#!   <Ref Func="PerfectIdRange"/>.  Note that
+#!   <Ref Func="PerfectId_DatabaseTest_small"/> takes a few minutes,
+#!   <Ref Func="PerfectId_DatabaseTest_large"/> about half an hour, and
+#!   <C>PerfectId_DatabaseTest_large([1966080])</C> several hours.
 
 #! @Arguments [orders]
 #! @Returns <K>true</K> if all identifications are correct, <K>false</K>
 #!   otherwise
 #! @Description
 #!   Runs over all orders <M>n</M> in <Ref Func="PerfectIdRange"/> except for
-#!   245760, 344064, 491520, 688128, 983040 and 1376256 (or over the list
+#!   245760, 344064, 491520, 688128, 983040, 1376256 and 1966080 (or over the list
 #!   <A>orders</A>) and
 #!   over all <M>k</M>, and identifies a random conjugate of each library
 #!   group <C>PerfectGroup(n,k)</C>.
@@ -349,7 +363,8 @@ DeclareGlobalFunction("PerfectId_DatabaseTest_small");
 #! @Description
 #!   The same as <Ref Func="PerfectId_DatabaseTest_small"/>, for the six
 #!   orders 245760, 344064, 491520, 688128, 983040 and 1376256, which have
-#!   many perfect groups (or for the list <A>orders</A>); in addition, the average,
+#!   many perfect groups (or for the list <A>orders</A>, which may contain
+#!   1966080); in addition, the average,
 #!   median and maximal runtime is printed for every order.
 DeclareGlobalFunction("PerfectId_DatabaseTest_large");
 

@@ -30,8 +30,7 @@
 #!     (Chapter <Ref Chap="Chapter_perfectid"/>):
 #!     <Ref Func="PerfectId"/> is a non-constructive identification test
 #!     for perfect groups; it identifies every perfect group of order less
-#!     than <M>2000000</M>, except for the three orders 983040, 1376256 and
-#!     1966080, with a group in the
+#!     than <M>2000000</M> with a group in the
 #!     library of perfect groups
 #!     <Cite Key="HP89"/>, <Cite Key="Hul22"/>; this library is part of
 #!     &GAP; 4.16 and earlier, and of the <Package>PerfGrp</Package> package
@@ -68,7 +67,7 @@
 
 #! @Section Requirements
 #! @SectionLabel Requirements
-#!   The package requires &GAP; 4.13 or later and the following packages.
+#!   The package requires &GAP; 4.16.1 or later and the following packages.
 #!   <List>
 #!   <Mark><Package>autpgrp</Package></Mark>
 #!   <Item>
@@ -96,6 +95,11 @@
 #!     by <Ref Func="IsomorphismNonsolvableGroups_inP"/> to construct an
 #!     isomorphism between the perfect residua <Cite Key="recog"/>.
 #!   </Item>
+#!   <Mark><Package>tomlib</Package></Mark>
+#!   <Item>
+#!     Tables of marks, used by &GAP;'s computation of maximal subgroups for
+#!     some invariants of <Ref Func="PerfectId"/>.
+#!   </Item>
 #!   </List>
 #!   All computations are carried out in permutation groups: groups in other
 #!   representations, for example matrix groups or finitely presented groups,
@@ -121,7 +125,8 @@
 #!   <M>SL(2,p)</M> can be constructed, with the <Package>recog</Package>
 #!   package <Cite Key="recog"/>.  For the perfect groups of order
 #!   <M>n&gt;1</M> in <Ref Func="PerfectIdRange"/>, except for the orders
-#!   245760, 344064, 491520, 688128, 983040 and 1376256, the package stores
+#!   245760, 344064, 491520, 688128, 983040, 1376256 and 1966080, the
+#!   package stores
 #!   whether they lie in &calP;: 129 of these 2519 groups lie in &calP;,
 #!   and 63 of these are isomorphic to <M>PSL(2,p)</M> or <M>SL(2,p)</M>.
 #!   <P/>

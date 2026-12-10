@@ -12,9 +12,16 @@
   [HP89],  [Hul22] and [Hul26]). For covered orders, [2XPerfectId[102X ([14X2.3-1[114X) returns
   [10X[n,k][110X  exactly when the input group [22XP[122X is isomorphic to [10XPerfectGroup(n,k)[110X. It
   evaluates  an  adaptive  chain  of  invariants  instead  of  constructing an
-  explicit  isomorphism.  [2XPerfectIdRange[102X  ([14X2.3-2[114X)  lists  the  covered orders:
-  currently all orders below 2000000 are covered, except for the order 1966080
-  (452 orders and 8424 groups). New orders will be added in the future.[133X
+  explicit  isomorphism, except for 50 groups of order 1966080, where the last
+  step  decides between 2 or 4 candidates with [10XIsomorphismGroups[110X (which can be
+  slow)  and  accepts  only  a  checked  isomorphism;  these  are  the  groups
+  [10XPerfectGroup(1966080,k)[110X  for [22Xk[122X in 54, 58, 176, 179, 283, 284, 518, 519, 523,
+  524,  525,  526, 527, 528, 529, 530, 531, 532, 533, 534, 536, 537, 542, 543,
+  544,  545, 1539, 1541, 1660, 1662, 1673, 1674, 1681, 1682, 2727, 2728, 2730,
+  2732,  2805,  2806,  2866,  2867,  2882, 2883, 2920, 2921, 5644, 5647, 5713,
+  5716.  [2XPerfectIdRange[102X ([14X2.3-2[114X) lists the covered orders: currently all orders
+  below  2000000 are covered (453 orders and 15768 groups). New orders will be
+  added in the future.[133X
   
   [33X[0;0YFor     groups     not    constructed    with    [10XPerfectGroup(n,k)[110X,    [5XGAP[105X's
   [10XPerfectIdentification(P)[110X   tests  the  library  groups  of  order  [22X|P|[122X  with
@@ -41,7 +48,7 @@
   [33X[0;0YLet  [22XP[122X be a perfect group of order [22Xn[122X in [2XPerfectIdRange[102X ([14X2.3-2[114X), and let [22XN[122X be
   the number of perfect groups of order [22Xn[122X in the library.[133X
   
-  [30X    [33X[0;6YIf [22XN=1[122X (this holds for 238 of the 452 orders), the answer is [10X[n,1][110X; no
+  [30X    [33X[0;6YIf [22XN=1[122X (this holds for 238 of the 453 orders), the answer is [10X[n,1][110X; no
         invariant needs to be computed.[133X
   
   [30X    [33X[0;6YOtherwise  the  package contains a decision tree for order [22Xn[122X, computed
@@ -213,22 +220,21 @@
   
   [33X[0;0YReturns  the  list  of orders [22Xn[122X for which [2XPerfectId[102X ([14X2.3-1[114X) identifies every
   perfect  group  of  order [22Xn[122X. At the moment, these are all orders [22Xn < 2000000[122X
-  for  which the library of perfect groups contains a group of order [22Xn[122X, except
-  for the order 1966080.[133X
+  for which the library of perfect groups contains a group of order [22Xn[122X.[133X
   
   [4X[32X  Example  [32X[104X
     [4X[25Xgap>[125X [27Xorders := PerfectIdRange();;[127X[104X
     [4X[25Xgap>[125X [27XLength(orders);[127X[104X
-    [4X[28X452[128X[104X
+    [4X[28X453[128X[104X
     [4X[25Xgap>[125X [27Xorders{[1..10]};[127X[104X
     [4X[28X[ 1, 60, 120, 168, 336, 360, 504, 660, 720, 960 ][128X[104X
     [4X[25Xgap>[125X [27XSum(orders, NrPerfectGroups);[127X[104X
-    [4X[28X8424[128X[104X
+    [4X[28X15768[128X[104X
     [4X[25Xgap>[125X [27XMaximum(List(orders, NrPerfectGroups));[127X[104X
-    [4X[28X1880[128X[104X
+    [4X[28X7344[128X[104X
     [4X[25Xgap>[125X [27XFiltered(orders, n -> NrPerfectGroups(n) >= 50);[127X[104X
     [4X[28X[ 61440, 86016, 122880, 172032, 245760, 344064, 491520, 688128, 737280, [128X[104X
-    [4X[28X  983040, 1290240, 1376256, 1843200 ][128X[104X
+    [4X[28X  983040, 1290240, 1376256, 1843200, 1966080 ][128X[104X
   [4X[32X[104X
   
   

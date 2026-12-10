@@ -13,10 +13,10 @@
   
   [31X1[131X   [33X[0;6Y[13XIdentification  of  perfect groups[113X (Chapter [14X2[114X): [2XPerfectId[102X ([14X2.3-1[114X) is a
         non-constructive identification test for perfect groups; it identifies
-        every  perfect  group of order less than [22X2000000[122X, except for the three
-        orders  983040,  1376256  and  1966080, with a group in the library of
-        perfect  groups  [HP89], [Hul22]; this library is part of [5XGAP[105X 4.16 and
-        earlier, and of the [5XPerfGrp[105X package [Hul26] for later versions of [5XGAP[105X.[133X
+        every  perfect  group  of  order less than [22X2000000[122X with a group in the
+        library of perfect groups [HP89], [Hul22]; this library is part of [5XGAP[105X
+        4.16  and  earlier,  and  of  the  [5XPerfGrp[105X  package  [Hul26] for later
+        versions of [5XGAP[105X.[133X
   
   [31X2[131X   [33X[0;6Y[13XNon-constructive isomorphism testing for perfect residua in 𝒫[113X (Chapter
         [14X3[114X):  [2XIsIsomorphicNonsolvableGroups_inP[102X  ([14X3.1-1[114X)  decides  whether  two
@@ -41,7 +41,7 @@
   
   [1X1.2 [33X[0;0YRequirements[133X[101X
   
-  [33X[0;0YThe package requires [5XGAP[105X 4.13 or later and the following packages.[133X
+  [33X[0;0YThe package requires [5XGAP[105X 4.16.1 or later and the following packages.[133X
   
   [8X[5Xautpgrp[105X[108X
         [33X[0;6YAutomorphism groups of [22Xp[122X-groups: the automorphism groups of supplement
@@ -61,6 +61,10 @@
         [33X[0;6YConstructive   recognition   of   [22XPSL(2,p)[122X   and   [22XSL(2,p)[122X,   used  by
         [2XIsomorphismNonsolvableGroups_inP[102X  ([14X4.1-1[114X)  to construct an isomorphism
         between the perfect residua [NS+26].[133X
+  
+  [8X[5Xtomlib[105X[108X
+        [33X[0;6YTables  of  marks,  used by [5XGAP[105X's computation of maximal subgroups for
+        some invariants of [2XPerfectId[102X ([14X2.3-1[114X).[133X
   
   [33X[0;0YAll  computations  are  carried  out  in permutation groups: groups in other
   representations, for example matrix groups or finitely presented groups, are
@@ -82,9 +86,9 @@
   prime  [22Xp>3[122X.  Moreover,  they  can  be identified constructively, that is, an
   isomorphism  to  [22XPSL(2,p)[122X  or  [22XSL(2,p)[122X  can  be  constructed, with the [5Xrecog[105X
   package  [NS+26].  For  the  perfect  groups  of order [22Xn>1[122X in [2XPerfectIdRange[102X
-  ([14X2.3-2[114X),  except  for  the orders 245760, 344064, 491520, 688128, 983040 and
-  1376256,  the package stores whether they lie in 𝒫: 129 of these 2519 groups
-  lie in 𝒫, and 63 of these are isomorphic to [22XPSL(2,p)[122X or [22XSL(2,p)[122X.[133X
+  ([14X2.3-2[114X),  except  for  the  orders  245760,  344064, 491520, 688128, 983040,
+  1376256  and 1966080, the package stores whether they lie in 𝒫: 129 of these
+  2519 groups lie in 𝒫, and 63 of these are isomorphic to [22XPSL(2,p)[122X or [22XSL(2,p)[122X.[133X
   
   [33X[0;0YFor  the  orders considered in [AD], most non-solvable groups have a perfect
   residuum  in  𝒫;  for  example,  more than [22X97[122X% of the non-solvable groups of

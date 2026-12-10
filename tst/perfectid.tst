@@ -1,13 +1,11 @@
 gap> START_TEST("perfectid.tst");
 gap> orders := PerfectIdRange();;
 gap> Length(orders);
-452
+453
 gap> Sum(orders, NrPerfectGroups);
-8424
-gap> orders = Filtered(SizesPerfectGroups(), n -> n <> 1966080);
+15768
+gap> orders = SizesPerfectGroups();
 true
-gap> Filtered(SizesPerfectGroups(), n -> not n in orders);
-[ 1966080 ]
 
 # PerfectId tests whether the group is perfect if this is not yet known
 gap> G := Group(GeneratorsOfGroup(PerfectGroup(7680, 3)));;
@@ -27,8 +25,7 @@ gap> G := SymmetricGroup(5);; IsPerfectGroup(G);; PerfectId(G);
 fail
 gap> PerfectId(SymmetricGroup(6), rec(return_record := true)).status;
 "not_perfect"
-gap> G := Group(GeneratorsOfGroup(PerfectGroup(1966080, 1)));;
-gap> PerfectId(G, rec(IsPerfect := true, return_record := true)).status;
+gap> PerfectId(PSL(2, 128), rec(IsPerfect := true, return_record := true)).status;
 "order_not_covered"
 
 # orders with a single perfect group need no invariants

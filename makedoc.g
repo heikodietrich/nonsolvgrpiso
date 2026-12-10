@@ -24,6 +24,12 @@ AutoDoc(rec(
     scan_dirs := [ ],
   ),
   scaffold := rec(MainPage := true, bib := "nonsolvgrpiso.bib",
+    TitlePage := rec(Copyright := Concatenation(
+      "&copyright; 2026 by Claude Archer and Heiko Dietrich<P/>",
+      "&NonsolvGrpIso; is free software; you can redistribute it and/or ",
+      "modify it under the terms of the GNU General Public License as ",
+      "published by the Free Software Foundation; either version 2 of the ",
+      "License, or (at your option) any later version.")),
     # &calP; is the class \mathcal{P} of perfect groups
     entities := rec(calP := Concatenation(
       "<Alt Only=\"LaTeX\"><M>\\mathcal{P}</M></Alt>",

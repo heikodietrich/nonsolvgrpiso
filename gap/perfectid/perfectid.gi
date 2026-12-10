@@ -130,7 +130,12 @@ end);
 InstallGlobalFunction(PerfectId_DatabaseTest_large, function(arg)
   local orders;
   if Length(arg) = 0 then
-    orders := nsgi_LargeCoveredOrders();
+    # 1966080 only on request: some of its groups need IsomorphismGroups
+    orders := Filtered(nsgi_LargeCoveredOrders(), n -> n <> 1966080);
+    if 1966080 in nsgi_LargeCoveredOrders() then
+      Print("the order 1966080 is excluded; test it with ",
+            "PerfectId_DatabaseTest_large([1966080])\n");
+    fi;
   else
     orders := arg[1];
   fi;

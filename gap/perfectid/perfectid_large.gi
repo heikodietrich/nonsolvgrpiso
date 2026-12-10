@@ -43,7 +43,7 @@ BindGlobal("nsgi_LargeOrders",
   [245760, 344064, 491520, 688128, 983040, 1376256, 1966080]);
 
 ##  The files containing the trees, with the orders whose trees they hold.
-##  The orders 983040 and 1376256 (and later 1966080), which have many
+##  The orders 983040, 1376256 and 1966080, which have many
 ##  groups, have one file each, separate from the trees for the first four
 ##  orders: identifying a group of one order never reads the files of the
 ##  other orders, so their performance is not affected.  A file must hold trees for exactly the
@@ -53,7 +53,8 @@ BindGlobal("nsgi_LargeOrders",
 BindGlobal("nsgi_LargeTreeFiles", [
   ["trees_large_data.g", [245760, 344064, 491520, 688128]],
   ["trees_983040_data.g", [983040]],
-  ["trees_1376256_data.g", [1376256]] ]);
+  ["trees_1376256_data.g", [1376256]],
+  ["trees_1966080_data.g.gz", [1966080]] ]);
 
 ##  Session cache: cache.files[i] is the list of tree records in the i-th
 ##  file of nsgi_LargeTreeFiles (unbound until that file has been read).
@@ -249,6 +250,43 @@ nsgi_Invariants.large_sylow2_t_orbit_subgroups := function(G)
     fi;
   od;
   return Collected(List(Hs, H -> [Size(H), Size(Normalizer(P, H))]));
+end;
+
+##  The same value as large_sylow2_t_orbit_subgroups, computed faster: t is
+##  a non-identity generator of T, the subgroups in X are collected as
+##  sorted element lists, and the normaliser N_L(T) acts on X (it maps t to
+##  t or t^-1, which define the same set X), with |N_L(H)| constant on its
+##  orbits; so one normaliser is computed for each orbit, counted with the
+##  orbit length.
+nsgi_Invariants.large_sylow2_t_orbit_subgroups_fast := function(G)
+  local S, L, iso, P, Sp, t, seen, a, b, res, o, H, NT;
+  S := SylowSubgroup(G, 2);
+  L := Normalizer(G, S);
+  if Size(L) mod 9 = 0 or Size(L) mod 3 <> 0 or not IsSolvableGroup(L) then
+    return fail;
+  fi;
+  iso := IsomorphismPcGroup(L);
+  P := Image(iso);
+  Sp := Image(iso, S);
+  t := Image(iso, First(GeneratorsOfGroup(SylowSubgroup(L, 3)),
+                        x -> not IsOne(x)));
+  seen := [];
+  for a in Sp do
+    if Order(a) = 4 then
+      b := a^t;
+      if IsOne(a * b * b^t) then
+        AddSet(seen, AsSSortedList(Subgroup(P, [a, b])));
+      fi;
+    fi;
+  od;
+  res := [];
+  NT := Normalizer(P, Subgroup(P, [t]));
+  for o in Orbits(NT, seen, OnSets) do
+    H := Subgroup(P, o[1]);
+    Append(res, ListWithIdenticalEntries(Length(o),
+                                         [Size(H), Size(Normalizer(P, H))]));
+  od;
+  return Collected(res);
 end;
 
 ##  Let Omega_1(Z(G)) = <z> have order 2, and S a Sylow 2-subgroup with
@@ -1453,21 +1491,71 @@ end;
 ##  invariants using ANUPQ (large_sylow2_maximal_codes); no other invariant
 ##  has been found that separates them in reasonable time.  If ANUPQ fails,
 ##  the tree walk uses the fallback subtree, in which an isomorphism test
-##  separates them.
+##  separates them.  The sets for order 1966080 are not separated by any
+##  invariant found so far (ANUPQ fails on their Sylow 2-subgroups); there
+##  the isomorphism test is the last node on the path, without fallback.
 ##  For each such set there is an invariant large_isomorphism_n_k1_..._km,
 ##  which is only used in the tree node for exactly these groups: it returns
 ##  the first k_i (i < m) such that G is isomorphic to PerfectGroup(n,k_i),
 ##  and k_m otherwise.  Since G is isomorphic to exactly one of these
 ##  groups, this identifies G; but IsomorphismGroups takes about a minute.
+##  For order 1966080 the result is not deduced by elimination: the
+##  invariant returns k_i only for an isomorphism to PerfectGroup(n,k_i)
+##  that has been checked (a homomorphism whose images generate), and fail
+##  if there is none; IsomorphismGroups has been seen to return fail for
+##  isomorphic groups of this order.
 ##
 BindGlobal("nsgi_LargeIsomorphismBlocks", [
-  [245760, [27, 28]], [245760, [268, 269]] ]);
+  [245760, [27, 28]], [245760, [268, 269]],
+  [1966080, [54, 58]], [1966080, [176, 179]], [1966080, [283, 284]],
+  [1966080, [518, 519]], [1966080, [523, 525, 531, 532]],
+  [1966080, [524, 527]], [1966080, [526, 528, 529, 534]],
+  [1966080, [530, 533]], [1966080, [536, 537]], [1966080, [542, 545]],
+  [1966080, [543, 544]], [1966080, [1539, 1541]], [1966080, [1660, 1662]],
+  [1966080, [1673, 1674]], [1966080, [1681, 1682]], [1966080, [2727, 2728]],
+  [1966080, [2730, 2732]], [1966080, [2805, 2806]], [1966080, [2866, 2867]],
+  [1966080, [2882, 2883]], [1966080, [2920, 2921]], [1966080, [5644, 5647]],
+  [1966080, [5713, 5716]] ]);
 
 BindGlobal("nsgi_LargeIsomorphismStage", block ->
   Concatenation("large_isomorphism_", String(block[1]), "_",
                 JoinStringsWithSeparator(List(block[2], String), "_")));
 
+##  Whether iso is an isomorphism from G onto H (checked): the images of the
+##  generators of G define a homomorphism onto H, and |G| = |H|.
+BindGlobal("nsgi_LargeIsCheckedIsomorphism", function(iso, G, H)
+  local gens, imgs;
+  gens := MappingGeneratorsImages(iso)[1];
+  imgs := MappingGeneratorsImages(iso)[2];
+  return Size(G) = Size(H) and Size(Subgroup(G, gens)) = Size(G) and
+         Size(Subgroup(H, imgs)) = Size(H) and
+         GroupHomomorphismByImages(G, H, gens, imgs) <> fail;
+end);
+
 Perform(nsgi_LargeIsomorphismBlocks, function(block)
+  if block[1] = 1966080 then
+    nsgi_Invariants.(nsgi_LargeIsomorphismStage(block)) := function(G)
+      local k, H, iso;
+      Info(InfoWarning, 1, "PerfectId: the groups ", block[2], " of order ",
+           block[1], " are not separated by invariants; ",
+           "using IsomorphismGroups, which may take very long");
+      for k in block[2] do
+        H := Group(GeneratorsOfGroup(PerfectGroup(block[1], k)));
+        iso := IsomorphismGroups(G, H);
+        if iso <> fail and nsgi_LargeIsCheckedIsomorphism(iso, G, H) then
+          return k;
+        fi;
+        # IsomorphismGroups(G, H) has returned fail for isomorphic groups
+        # where IsomorphismGroups(H, G) found an isomorphism
+        iso := IsomorphismGroups(H, G);
+        if iso <> fail and nsgi_LargeIsCheckedIsomorphism(iso, H, G) then
+          return k;
+        fi;
+      od;
+      return fail;
+    end;
+    return;
+  fi;
   nsgi_Invariants.(nsgi_LargeIsomorphismStage(block)) := function(G)
     local k;
     for k in block[2]{[1 .. Length(block[2]) - 1]} do
@@ -1708,12 +1796,15 @@ end);
 ##  rewritten with the trees for its orders (sorted by order); the other
 ##  files are not changed.  The trees are used in the current session.
 BindGlobal("nsgi_LargeWriteTrees", function(trees)
-  local i, ts, file, out, t;
+  local i, ts, file, gz, out, t;
   trees := SortedList(trees, function(a, b) return a.order < b.order; end);
   for i in [1 .. Length(nsgi_LargeTreeFiles)] do
     ts := Filtered(trees, t -> t.order in nsgi_LargeTreeFiles[i][2]);
     if ts <> [] then
       file := nsgi_LargeTreeFilePath(i);
+      # a .gz file is written uncompressed and then compressed with gzip
+      gz := EndsWith(file, ".gz");
+      if gz then file := file{[1 .. Length(file) - 3]}; fi;
       # without formatting: no indentation, which would dominate the size
       out := OutputTextFile(file, false);
       SetPrintFormattingStatus(out, false);
@@ -1728,6 +1819,7 @@ BindGlobal("nsgi_LargeWriteTrees", function(trees)
       od;
       PrintTo(out, "\n];\n");
       CloseStream(out);
+      if gz then Exec(Concatenation("gzip -f ", file)); fi;
       Unbind(nsgi_LargeCache.files[i]);
     fi;
   od;

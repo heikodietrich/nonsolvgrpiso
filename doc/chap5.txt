@@ -57,9 +57,13 @@
   [33X[0;0YThere     are     two     test     functions    for    [2XPerfectId[102X    ([14X2.3-1[114X):
   [2XPerfectId_DatabaseTest_large[102X  ([14X5.2-2[114X)  tests  the six orders 245760, 344064,
   491520,  688128,  983040  and  1376256, which have many perfect groups (582,
-  291,  1004,  508,  1880  and  1639)  and  have  separate decision trees, and
-  [2XPerfectId_DatabaseTest_small[102X    ([14X5.2-1[114X)    tests   all   other   orders   in
-  [2XPerfectIdRange[102X ([14X2.3-2[114X).[133X
+  291,  1004,  508, 1880 and 1639) and have separate decision trees (the order
+  1966080, with 7344 groups and a separate decision tree, is tested only if it
+  is  given  in  the argument), and [2XPerfectId_DatabaseTest_small[102X ([14X5.2-1[114X) tests
+  all     other     orders    in    [2XPerfectIdRange[102X    ([14X2.3-2[114X).    Note    that
+  [2XPerfectId_DatabaseTest_small[102X     ([14X5.2-1[114X)     takes     a     few    minutes,
+  [2XPerfectId_DatabaseTest_large[102X    ([14X5.2-2[114X)    about    half    an   hour,   and
+  [10XPerfectId_DatabaseTest_large([1966080])[110X several hours.[133X
   
   [1X5.2-1 PerfectId_DatabaseTest_small[101X
   
@@ -67,8 +71,9 @@
   [6XReturns:[106X  [33X[0;10Y[9Xtrue[109X if all identifications are correct, [9Xfalse[109X otherwise[133X
   
   [33X[0;0YRuns  over all orders [22Xn[122X in [2XPerfectIdRange[102X ([14X2.3-2[114X) except for 245760, 344064,
-  491520, 688128, 983040 and 1376256 (or over the list [3Xorders[103X) and over all [22Xk[122X,
-  and identifies a random conjugate of each library group [10XPerfectGroup(n,k)[110X.[133X
+  491520,  688128,  983040,  1376256 and 1966080 (or over the list [3Xorders[103X) and
+  over  all  [22Xk[122X,  and  identifies  a  random  conjugate  of  each library group
+  [10XPerfectGroup(n,k)[110X.[133X
   
   [33X[0;0YThe   test   groups   are   constructed   as   follows.  The  library  group
   [10XPerfectGroup(n,k)[110X  is  a  permutation group, say of degree [22Xd[122X. Its generators
@@ -121,8 +126,8 @@
   
   [33X[0;0YThe same as [2XPerfectId_DatabaseTest_small[102X ([14X5.2-1[114X), for the six orders 245760,
   344064,  491520,  688128, 983040 and 1376256, which have many perfect groups
-  (or  for  the  list  [3Xorders[103X);  in  addition, the average, median and maximal
-  runtime is printed for every order.[133X
+  (or  for  the  list  [3Xorders[103X,  which  may  contain 1966080); in addition, the
+  average, median and maximal runtime is printed for every order.[133X
   
   [33X[0;0YThe  folder  [11Xtst[111X of the package contains further benchmarking functions that
   are   useful   for   debugging   and   runtime  comparisons;  see  the  file

@@ -6,8 +6,8 @@ SetPackageInfo( rec(
 
 PackageName := "NonsolvGrpIso",
 Subtitle := "Identification and isomorphisms for non-solvable groups",
-Version := "1.0.2",
-Date := "08/12/2026", # dd/mm/yyyy format
+Version := "1.1",
+Date := "10/12/2026", # dd/mm/yyyy format
 License := "GPL-2.0-or-later",
 
 Persons := [
@@ -63,9 +63,10 @@ PackageDoc := rec(
 ),
 
 Dependencies := rec(
-  GAP := ">= 4.13",
+  GAP := ">= 4.16.1",
   NeededOtherPackages := [ [ "anupq", ">= 3.3" ], [ "autpgrp", ">= 1.11" ],
-                           [ "CRISP", ">= 1.4.8" ], [ "recog", ">= 1.4" ] ],
+                           [ "CRISP", ">= 1.4.8" ], [ "recog", ">= 1.4" ],
+                           [ "tomlib", ">= 1.2" ] ],
   SuggestedOtherPackages := [ ],
   ExternalConditions := [ ],
 ),

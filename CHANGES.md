@@ -1,5 +1,15 @@
 # Changes in the NonsolvGrpIso package
 
+## Version 1.1 (10/12/2026)
+
+* `PerfectId` now also identifies the 7344 perfect groups of order
+  1966080, with a separate decision tree (stored compressed).
+  `PerfectIdRange()` now covers all orders below 2000000, that is, 15768
+  groups of 453 orders.
+* `PerfectId_DatabaseTest_large([1966080])` tests this order; it is not
+  tested by default.
+* The package now requires GAP 4.16.1 or later and the package tomlib.
+
 ## Version 1.0.2 (08/12/2026)
 
 * `PerfectId` now also identifies the perfect groups of the orders 983040

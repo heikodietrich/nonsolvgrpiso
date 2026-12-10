@@ -1,10 +1,10 @@
 # TODO
 
 * `gap/isom_in_P/perfect_db.gi` has no entries yet for the perfect groups of
-  the orders 245760, 344064, 491520, 688128, 983040 and 1376256, which were
-  added to `PerfectIdRange()` in versions 1.0.1 and 1.0.2. The entries `[n, k,
-  |Z(P)|, |Out(P)|, nr]` are needed for all 582 + 291 + 1004 + 508 + 1880 +
-  1639 = 5904 groups
+  the orders 245760, 344064, 491520, 688128, 983040, 1376256 and 1966080,
+  which were added to `PerfectIdRange()` in versions 1.0.1, 1.0.2 and
+  1.1. The entries `[n, k, |Z(P)|, |Out(P)|, nr]` are needed for all
+  582 + 291 + 1004 + 508 + 1880 + 1639 + 7344 = 13248 groups
   `P = PerfectGroup(n,k)` of these orders. Until they are added, the
   isomorphism tests cannot decide whether a perfect residuum of one of these
   orders lies in the class 𝒫: if both perfect residua are identified as the
@@ -14,3 +14,16 @@
   these orders in `tst/isom_in_P.tst` and in the comments of
   `gap/isom_in_P/perfect_db.gi`, `gap/isom_in_P/nonsolviso_in_P.gi` and
   `gap/isom_in_P/nonsolviso_in_P.gd`.
+
+* `PerfectId` for the order 1966080: the invariants in the tree do not
+  separate 50 of the 7344 groups, which form 23 blocks (see
+  `nsgi_LargeIsomorphismBlocks` in `gap/perfectid/perfectid_large.gi`).
+  For these, the last node of the tree tests isomorphism with each group
+  of the block with `IsomorphismGroups` (in both directions) and returns
+  `k` only for a checked isomorphism, otherwise `fail`. This is correct
+  but can be very slow (more than 2 hours for copies of the groups 1662
+  and 1673). Canonical invariants separating these groups are still
+  needed. Note: `IsomorphismGroups(G, P)` returned `fail` for a conjugate
+  `G` of `P = PerfectGroup(1966080, 5644)`, while `IsomorphismGroups(P, G)`
+  found an isomorphism; hence the result `fail` of `IsomorphismGroups` is
+  not used to exclude a candidate.
