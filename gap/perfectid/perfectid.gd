@@ -21,15 +21,19 @@
 #!   <Ref Func="PerfectId"/> returns <C>[n,k]</C> exactly when the input group
 #!   <M>P</M> is isomorphic to <C>PerfectGroup(n,k)</C>. It evaluates an adaptive chain
 #!   of invariants instead of constructing an explicit isomorphism, except
-#!   for 50 groups of order 1966080, where the last step decides between 2
-#!   or 4 candidates with <C>IsomorphismGroups</C> (which can be slow) and
-#!   accepts only a checked isomorphism; these are the groups
-#!   <C>PerfectGroup(1966080,k)</C> for <M>k</M> in
-#!   54, 58, 176, 179, 283, 284, 518, 519, 523, 524, 525, 526, 527, 528,
-#!   529, 530, 531, 532, 533, 534, 536, 537, 542, 543, 544, 545, 1539,
-#!   1541, 1660, 1662, 1673, 1674, 1681, 1682, 2727, 2728, 2730, 2732,
-#!   2805, 2806, 2866, 2867, 2882, 2883, 2920, 2921, 5644, 5647, 5713,
-#!   5716.
+#!   for 65 groups of order 1966080, where the last step decides between 2
+#!   to 4 candidates by an isomorphism test and accepts only a checked
+#!   isomorphism. For the following 45 groups <C>PerfectGroup(1966080,k)</C>
+#!   it tests isomorphism of Sylow 2-subgroups (a few seconds); the
+#!   candidates are the groups with <M>k</M> in
+#!   {54, 58}, {63, 73}, {71, 72}, {148, 155}, {151, 161}, {153, 160},
+#!   {176, 179}, {197, 200, 205}, {241, 242}, {283, 284}, {518, 519},
+#!   {523, 525, 531, 532}, {524, 527}, {526, 528, 529, 534}, {530, 533},
+#!   {536, 537}, {542, 545}, {543, 544}, {1673, 1674}, {1681, 1682}.
+#!   For the following 20 groups it uses <C>IsomorphismGroups</C> (which
+#!   can be slow); the candidates are the groups with <M>k</M> in
+#!   {1539, 1541}, {1660, 1662}, {2727, 2728}, {2730, 2732}, {2805, 2806},
+#!   {2866, 2867}, {2882, 2883}, {2920, 2921}, {5644, 5647}, {5713, 5716}.
 #!   <Ref Func="PerfectIdRange"/> lists the covered orders: currently all
 #!   orders below 2000000 are covered
 #!   (453 orders and 15768 groups). New orders
@@ -57,8 +61,8 @@
 #!   maximal times per group were 236, 178 and 1030 ms; 147, 118 and
 #!   879 ms; 376, 295 and 1942 ms; 208, 176 and 1054 ms; 538, 375 and
 #!   3748 ms; and 288, 262 and 1674 ms.  For the order 1966080, without the
-#!   50 groups that need <C>IsomorphismGroups</C> (see Section
-#!   <Ref Sect="Section_HowItWorks"/>), they were 1855, 638 and 122843 ms.
+#!   20 groups that need <C>IsomorphismGroups</C> (see Section
+#!   <Ref Sect="Section_HowItWorks"/>), they were 1678, 639 and 63869 ms.
 
 #! @Section How PerfectId works
 #! @SectionLabel HowItWorks

@@ -151,13 +151,15 @@ end);
 
 BindGlobal("nsgi_Invariants", rec());
 
-##  [ |Z(G)|, IdGroup(Z(G)) ]  (the second entry is fail if IdGroup is not
-##  available for groups of order |Z(G)|).
+##  [ |Z(G)|, IdGroup(Z(G)) ]  (the second entry is fail if |Z(G)| > 256).
+##  IdGroup is available for all orders up to 256; the fixed bound keeps the
+##  stored tree values valid if IdGroup becomes available for further
+##  orders, such as 2^9, in the future.
 nsgi_Invariants.centre := function(G)
   local z, id;
   z := Centre(G);
   id := fail;
-  if IdGroupsAvailable(Size(z)) then
+  if Size(z) <= 256 then
     id := IdGroup(z);
   fi;
   return [Size(z), id];

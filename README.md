@@ -1,4 +1,4 @@
-# NonsolvGrpIso 1.1
+# NonsolvGrpIso 1.2
 
 *Identification and isomorphisms for non-solvable groups*
 
@@ -22,7 +22,7 @@ package includes:
    which have many perfect groups, the average identification time is 45 ms
    (49 ms for the orders with more than one perfect group; Apple M4, GAP
    4.16.1). For the first six of these orders the average is between 0.15
-   and 0.54 s, and for 1966080 it is 1.9 s, not counting 50 groups for which
+   and 0.54 s, and for 1966080 it is 1.7 s, not counting 20 groups for which
    `IsomorphismGroups` is used (see (1) below).
 2. **Non-constructive isomorphism testing for perfect residua in 𝒫:**
    `IsIsomorphicNonsolvableGroups_inP` decides whether two non-solvable groups
@@ -127,9 +127,9 @@ non-solvable groups of order less than 23040 have a perfect residuum in 𝒫
 ## (1) Identification of perfect groups
 
 `PerfectId(P)` returns `[n,k]` such that the perfect group `P` is isomorphic
-to `PerfectGroup(n,k)`, using isomorphism invariants; only for 50 of the 7344
-groups of order 1966080 does it use `IsomorphismGroups` as a last step, which
-can be slow (see below). It currently
+to `PerfectGroup(n,k)`, using isomorphism invariants; only for 65 of the 7344
+groups of order 1966080 does it use an isomorphism test as a last step, which
+for 20 of them can be slow (see below). It currently
 identifies every perfect group of order less than 2000000, that is,
 all 15768 groups of the 453 orders returned by `PerfectIdRange()`; for groups
 of other orders it returns `fail`. Extending the functionality to further
@@ -185,14 +185,19 @@ Let `G` be a perfect group of order `n` covered by the catalogue.
 isomorphic to exactly one `PerfectGroup(n,k)`. Every invariant has the same
 value on isomorphic groups. So at each node the value of `G` equals the value
 stored for `PerfectGroup(n,k)`, and the walk follows the path of that group
-to its leaf. No isomorphism test is needed, except for 50 groups of order
-1966080, where the last node decides between 2 or 4 candidates with
-`IsomorphismGroups` and accepts only a checked isomorphism (it prints a
-warning). These are the groups `PerfectGroup(1966080,k)` for k in
-54, 58, 176, 179, 283, 284, 518, 519, 523, 524, 525, 526, 527, 528, 529,
-530, 531, 532, 533, 534, 536, 537, 542, 543, 544, 545, 1539, 1541, 1660,
-1662, 1673, 1674, 1681, 1682, 2727, 2728, 2730, 2732, 2805, 2806, 2866,
-2867, 2882, 2883, 2920, 2921, 5644, 5647, 5713, 5716.
+to its leaf. No isomorphism test is needed, except for 65 groups of order
+1966080, where the last node decides between 2 to 4 candidates by an
+isomorphism test and accepts only a checked isomorphism. For the following
+45 groups `PerfectGroup(1966080,k)` it tests isomorphism of Sylow
+2-subgroups (a few seconds); the candidates are the groups with k in
+{54, 58}, {63, 73}, {71, 72}, {148, 155}, {151, 161}, {153, 160},
+{176, 179}, {197, 200, 205}, {241, 242}, {283, 284}, {518, 519},
+{523, 525, 531, 532}, {524, 527}, {526, 528, 529, 534}, {530, 533},
+{536, 537}, {542, 545}, {543, 544}, {1673, 1674}, {1681, 1682}.
+For the following 20 groups it uses `IsomorphismGroups` (which can be slow;
+it prints a warning); the candidates are the groups with k in
+{1539, 1541}, {1660, 1662}, {2727, 2728}, {2730, 2732}, {2805, 2806},
+{2866, 2867}, {2882, 2883}, {2920, 2921}, {5644, 5647}, {5713, 5716}.
 If a value is ever not found,
 the walk continues in the `fallback` subtree of the node if there is one
 (see below); otherwise `PerfectId` reports `no_match` and returns `fail`. This

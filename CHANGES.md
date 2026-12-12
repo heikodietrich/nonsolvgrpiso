@@ -1,5 +1,11 @@
 # Changes in the NonsolvGrpIso package
 
+## Version 1.2 (13/12/2026)
+
+* `PerfectId` for the order 1966080: `IsomorphismGroups` is now used for
+  only 20 of the 7344 groups (before: 50). The maximal runtime for the
+  other groups is now about 1 minute (before: 2 minutes).
+
 ## Version 1.1 (10/12/2026)
 
 * `PerfectId` now also identifies the 7344 perfect groups of order

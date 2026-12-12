@@ -16,8 +16,13 @@
   `gap/isom_in_P/nonsolviso_in_P.gd`.
 
 * `PerfectId` for the order 1966080: the invariants in the tree do not
-  separate 50 of the 7344 groups, which form 23 blocks (see
-  `nsgi_LargeIsomorphismBlocks` in `gap/perfectid/perfectid_large.gi`).
+  separate 20 of the 7344 groups, which form 10 blocks (see
+  `nsgi_LargeIsomorphismBlocks` in `gap/perfectid/perfectid_large.gi`;
+  45 further groups are decided by isomorphism tests of their Sylow
+  2-subgroups, see `nsgi_LargeSylow2IsomorphismBlocks`). For the 10
+  blocks, `PatheticIsomorphism` on the Sylow 2-subgroups as pc groups is
+  either too slow or stops with "Collector not large enough" (autpgrp calls
+  `PQuotient(F, p, 1)`, whose collector has 256 generators).
   For these, the last node of the tree tests isomorphism with each group
   of the block with `IsomorphismGroups` (in both directions) and returns
   `k` only for a checked isomorphism, otherwise `fail`. This is correct

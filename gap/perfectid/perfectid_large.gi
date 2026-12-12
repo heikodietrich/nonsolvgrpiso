@@ -1492,8 +1492,9 @@ end;
 ##  has been found that separates them in reasonable time.  If ANUPQ fails,
 ##  the tree walk uses the fallback subtree, in which an isomorphism test
 ##  separates them.  The sets for order 1966080 are not separated by any
-##  invariant found so far (ANUPQ fails on their Sylow 2-subgroups); there
-##  the isomorphism test is the last node on the path, without fallback.
+##  invariant found so far (ANUPQ fails on their Sylow 2-subgroups), nor by
+##  the isomorphism tests of Sylow 2-subgroups below; there the isomorphism
+##  test is the last node on the path, without fallback.
 ##  For each such set there is an invariant large_isomorphism_n_k1_..._km,
 ##  which is only used in the tree node for exactly these groups: it returns
 ##  the first k_i (i < m) such that G is isomorphic to PerfectGroup(n,k_i),
@@ -1507,12 +1508,7 @@ end;
 ##
 BindGlobal("nsgi_LargeIsomorphismBlocks", [
   [245760, [27, 28]], [245760, [268, 269]],
-  [1966080, [54, 58]], [1966080, [176, 179]], [1966080, [283, 284]],
-  [1966080, [518, 519]], [1966080, [523, 525, 531, 532]],
-  [1966080, [524, 527]], [1966080, [526, 528, 529, 534]],
-  [1966080, [530, 533]], [1966080, [536, 537]], [1966080, [542, 545]],
-  [1966080, [543, 544]], [1966080, [1539, 1541]], [1966080, [1660, 1662]],
-  [1966080, [1673, 1674]], [1966080, [1681, 1682]], [1966080, [2727, 2728]],
+  [1966080, [1539, 1541]], [1966080, [1660, 1662]], [1966080, [2727, 2728]],
   [1966080, [2730, 2732]], [1966080, [2805, 2806]], [1966080, [2866, 2867]],
   [1966080, [2882, 2883]], [1966080, [2920, 2921]], [1966080, [5644, 5647]],
   [1966080, [5713, 5716]] ]);
@@ -1565,6 +1561,66 @@ Perform(nsgi_LargeIsomorphismBlocks, function(block)
       fi;
     od;
     return block[2][Length(block[2])];
+  end;
+end);
+
+
+#############################################################################
+##
+##  Isomorphism tests of Sylow 2-subgroups
+##
+##  For each set [k_1, ..., k_m] of groups of order n in
+##  nsgi_LargeSylow2IsomorphismBlocks, the Sylow 2-subgroups of the groups
+##  PerfectGroup(n,k_i) are pairwise non-isomorphic.  For the first seven
+##  sets this follows from their different standard presentations
+##  (sylow2_standard_code, computed with ANUPQ); for the others it was shown
+##  with PatheticIsomorphism (pairwise, and on random isomorphic copies).
+##  The invariant large_sylow2_isomorphism_n_k1_..._km is only used in the
+##  tree node for exactly these groups.  It computes a Sylow 2-subgroup S of
+##  G as a pc group and returns the first k_i such that PatheticIsomorphism
+##  finds an isomorphism from S onto a Sylow 2-subgroup of
+##  PerfectGroup(n,k_i) that has been checked (as in
+##  nsgi_LargeIsCheckedIsomorphism); fail if there is none.  Since G is
+##  isomorphic to exactly one of these groups and their Sylow 2-subgroups
+##  are pairwise non-isomorphic, a checked isomorphism identifies G; the
+##  result is never deduced by elimination.
+##  PatheticIsomorphism is called directly: for p-groups of order > 2000,
+##  IsomorphismGroups uses ANUPQ if it is loaded, and pq fails on these
+##  2-groups of order 2^17.  Each call takes a few seconds.
+##
+BindGlobal("nsgi_LargeSylow2IsomorphismBlocks", [
+  [1966080, [63, 73]], [1966080, [148, 155]], [1966080, [151, 161]],
+  [1966080, [197, 200, 205]], [1966080, [153, 160]], [1966080, [241, 242]],
+  [1966080, [71, 72]],
+  [1966080, [54, 58]], [1966080, [176, 179]], [1966080, [283, 284]],
+  [1966080, [518, 519]], [1966080, [523, 525, 531, 532]],
+  [1966080, [524, 527]], [1966080, [526, 528, 529, 534]],
+  [1966080, [530, 533]], [1966080, [536, 537]], [1966080, [542, 545]],
+  [1966080, [543, 544]], [1966080, [1673, 1674]], [1966080, [1681, 1682]] ]);
+
+BindGlobal("nsgi_LargeSylow2IsomorphismStage", block ->
+  Concatenation("large_sylow2_isomorphism_", String(block[1]), "_",
+                JoinStringsWithSeparator(List(block[2], String), "_")));
+
+##  A Sylow 2-subgroup of G as a pc group.
+BindGlobal("nsgi_LargeSylow2PcGroup", G ->
+  PcGroupWithPcgs(Pcgs(SylowSubgroup(G, 2))));
+
+Perform(nsgi_LargeSylow2IsomorphismBlocks, function(block)
+  nsgi_Invariants.(nsgi_LargeSylow2IsomorphismStage(block)) := function(G)
+    local S, k, T, iso;
+    if not IsBoundGlobal("PatheticIsomorphism") then
+      return fail;
+    fi;
+    S := nsgi_LargeSylow2PcGroup(G);
+    for k in block[2] do
+      T := nsgi_LargeSylow2PcGroup(PerfectGroup(block[1], k));
+      iso := ValueGlobal("PatheticIsomorphism")(S, T);
+      if iso <> fail and nsgi_LargeIsCheckedIsomorphism(iso, S, T) then
+        return k;
+      fi;
+    od;
+    return fail;
   end;
 end);
 
@@ -1702,6 +1758,15 @@ BindGlobal("nsgi_LargeBuildSubtree", function(arg)
     if Length(ids) = 1 then
       return ids[1];
     fi;
+    # a Sylow 2-subgroup isomorphism node, see
+    # nsgi_LargeSylow2IsomorphismBlocks (preferred to all invariants)
+    block := First(nsgi_LargeSylow2IsomorphismBlocks, b ->
+                   b[1] = n and Set(b[2]) = Set(ids));
+    if block <> fail then
+      return rec(stage := nsgi_LargeSylow2IsomorphismStage(block),
+                 values := ShallowCopy(block[2]),
+                 children := ShallowCopy(block[2]));
+    fi;
     fast := Filtered(stages, s -> ForAll(ids, k ->
               not IsBound(data[k].times.(s)) or
               data[k].times.(s) <= options.max_time));
@@ -1773,7 +1838,8 @@ BindGlobal("nsgi_LargePathCosts", function(tree, data)
     cost := 0;
     while not IsInt(node) do
       if not IsBound(data[k].vals.(node.stage)) then
-        # an isomorphism test node, see nsgi_LargeIsomorphismBlocks
+        # an isomorphism test node, see nsgi_LargeIsomorphismBlocks and
+        # nsgi_LargeSylow2IsomorphismBlocks
         node := k;
         break;
       fi;

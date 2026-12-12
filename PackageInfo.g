@@ -6,8 +6,8 @@ SetPackageInfo( rec(
 
 PackageName := "NonsolvGrpIso",
 Subtitle := "Identification and isomorphisms for non-solvable groups",
-Version := "1.1",
-Date := "10/12/2026", # dd/mm/yyyy format
+Version := "1.2",
+Date := "13/12/2026", # dd/mm/yyyy format
 License := "GPL-2.0-or-later",
 
 Persons := [
