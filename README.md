@@ -421,7 +421,7 @@ tests return `fail`.
 
 ## References
 
-* [AD] C. Archer and H. Dietrich, *Supplement flags and isomorphisms of non-solvable groups*, in preparation.
+* [AD] C. Archer and H. Dietrich, *Supplement flags and isomorphisms of non-solvable groups*, https://arxiv.org/abs/2612.17827 (submitted).
 * [ANUPQ] G. Gamble, W. Nickel, E. O'Brien and M. Horn, *ANUPQ, ANU
   p-Quotient*, Version 3.3.3, 2025, GAP package,
   https://gap-packages.github.io/anupq/.
