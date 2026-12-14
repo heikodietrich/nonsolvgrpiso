@@ -12,7 +12,7 @@
   [HP89],  [Hul22] and [Hul26]). For covered orders, [2XPerfectId[102X ([14X2.3-1[114X) returns
   [10X[n,k][110X  exactly when the input group [22XP[122X is isomorphic to [10XPerfectGroup(n,k)[110X. It
   evaluates  an  adaptive  chain  of  invariants  instead  of  constructing an
-  explicit  isomorphism, except for 65 groups of order 1966080, where the last
+  explicit  isomorphism, except for 61 groups of order 1966080, where the last
   step  decides  between  2 to 4 candidates by an isomorphism test and accepts
   only    a    checked    isomorphism.    For    the   following   45   groups
   [10XPerfectGroup(1966080,k)[110X  it  tests  isomorphism  of Sylow 2-subgroups (a few
@@ -20,12 +20,15 @@
   72},  {148, 155}, {151, 161}, {153, 160}, {176, 179}, {197, 200, 205}, {241,
   242},  {283,  284}, {518, 519}, {523, 525, 531, 532}, {524, 527}, {526, 528,
   529,  534},  {530,  533},  {536, 537}, {542, 545}, {543, 544}, {1673, 1674},
-  {1681,  1682}.  For the following 20 groups it uses [10XIsomorphismGroups[110X (which
-  can  be  slow); the candidates are the groups with [22Xk[122X in {1539, 1541}, {1660,
-  1662}, {2727, 2728}, {2730, 2732}, {2805, 2806}, {2866, 2867}, {2882, 2883},
-  {2920,  2921},  {5644, 5647}, {5713, 5716}. [2XPerfectIdRange[102X ([14X2.3-2[114X) lists the
-  covered  orders:  currently all orders below 2000000 are covered (453 orders
-  and 15768 groups). New orders will be added in the future.[133X
+  {1681,  1682}.  For the following 16 groups it uses [10XIsomorphismGroups[110X (which
+  can  be  slow); the candidates are the groups with [22Xk[122X in {2727, 2728}, {2730,
+  2732}, {2805, 2806}, {2866, 2867}, {2882, 2883}, {2920, 2921}, {5644, 5647},
+  {5713,  5716}.  The  groups  with  [22Xk[122X  in  {1539,  1541} and {1660, 1662} are
+  separated  by an invariant (about 2.5 s in total): for a Sylow 2-subgroup [22XS[122X,
+  [22XM  = Z(S) ∩ γ_4(S)[122X and [22XQ = S/M[122X, the multiset of the orders [22X|Aut(Q/N)|[122X, where
+  [22XN[122X runs over the subgroups of order 2 of [22Xγ_3(Q)[122X. [2XPerfectIdRange[102X ([14X2.3-2[114X) lists
+  the  covered  orders:  currently  all  orders below 2000000 are covered (453
+  orders and 15768 groups). New orders will be added in the future.[133X
   
   [33X[0;0YFor     groups     not    constructed    with    [10XPerfectGroup(n,k)[110X,    [5XGAP[105X's
   [10XPerfectIdentification(P)[110X   tests  the  library  groups  of  order  [22X|P|[122X  with
@@ -44,8 +47,8 @@
   688128,  983040 and 1376256, tested by [2XPerfectId_DatabaseTest_large[102X ([14X5.2-2[114X),
   the  average,  median and maximal times per group were 236, 178 and 1030 ms;
   147,  118  and  879 ms; 376, 295 and 1942 ms; 208, 176 and 1054 ms; 538, 375
-  and 3748 ms; and 288, 262 and 1674 ms. For the order 1966080, without the 20
-  groups  that  need  [10XIsomorphismGroups[110X (see Section [14X2.2[114X), they were 1678, 639
+  and 3748 ms; and 288, 262 and 1674 ms. For the order 1966080, without the 16
+  groups  that  need  [10XIsomorphismGroups[110X (see Section [14X2.2[114X), they were 1679, 640
   and 63869 ms.[133X
   
   
@@ -94,14 +97,14 @@
   have depth five.[133X
   
   [33X[0;0YThe  trees  for  the seven orders above are larger (131 to 3474 nodes, depth
-  five to nine) and use 94 invariants. Some of these invariants are recursive:
-  they  identify  smaller  sections with [2XPerfectId[102X ([14X2.3-1[114X) itself, for example
-  the quotients [22XP/N[122X by the minimal normal subgroups or by central subgroups [22XN[122X,
-  and  the perfect residua of the maximal subgroups. For the order 1966080 the
-  trees  also  use  the  following  invariant:  let  [22XS[122X  be a Sylow [22X2[122X-subgroup,
-  [22XL=N_P(S)[122X,  and [22Xt[122X of order [22X3[122X generating a Sylow [22X3[122X-subgroup of [22XL[122X; the value is
-  the  multiset  of [22X[|H|, |N_L(H)|][122X, where [22XH[122X runs over the subgroups [22X⟨ a, a^t⟩[122X
-  of [22XS[122X with [22Xa[122X of order [22X4[122X and [22Xa a^t a^t^2=1[122X.[133X
+  five  to nine) and use more than 90 invariants. Some of these invariants are
+  recursive: they identify smaller sections with [2XPerfectId[102X ([14X2.3-1[114X) itself, for
+  example  the  quotients  [22XP/N[122X  by  the minimal normal subgroups or by central
+  subgroups [22XN[122X, and the perfect residua of the maximal subgroups. For the order
+  1966080  the  trees  also  use  the  following  invariant:  let [22XS[122X be a Sylow
+  [22X2[122X-subgroup,  [22XL=N_P(S)[122X,  and [22Xt[122X of order [22X3[122X generating a Sylow [22X3[122X-subgroup of [22XL[122X;
+  the  value  is  the  multiset  of  [22X[|H|,  |N_L(H)|][122X,  where  [22XH[122X runs over the
+  subgroups [22X⟨ a, a^t⟩[122X of [22XS[122X with [22Xa[122X of order [22X4[122X and [22Xa a^t a^t^2=1[122X.[133X
   
   [33X[0;0YSeven nodes, for 16 groups of the orders 7200, 61440, 122880 and 172032, use
   the  standard  presentation  of  a  Sylow  [22X2[122X-subgroup  computed by the [5XANUPQ[105X

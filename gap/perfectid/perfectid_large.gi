@@ -1494,7 +1494,10 @@ end;
 ##  separates them.  The sets for order 1966080 are not separated by any
 ##  invariant found so far (ANUPQ fails on their Sylow 2-subgroups), nor by
 ##  the isomorphism tests of Sylow 2-subgroups below; there the isomorphism
-##  test is the last node on the path, without fallback.
+##  test is the last node on the path, without fallback.  (The sets
+##  {1539, 1541} and {1660, 1662} of order 1966080 were in this list
+##  until version 1.3; they are now separated by the invariant
+##  large_sylow2_quotient_aut_orders, see below.)
 ##  For each such set there is an invariant large_isomorphism_n_k1_..._km,
 ##  which is only used in the tree node for exactly these groups: it returns
 ##  the first k_i (i < m) such that G is isomorphic to PerfectGroup(n,k_i),
@@ -1508,7 +1511,7 @@ end;
 ##
 BindGlobal("nsgi_LargeIsomorphismBlocks", [
   [245760, [27, 28]], [245760, [268, 269]],
-  [1966080, [1539, 1541]], [1966080, [1660, 1662]], [1966080, [2727, 2728]],
+  [1966080, [2727, 2728]],
   [1966080, [2730, 2732]], [1966080, [2805, 2806]], [1966080, [2866, 2867]],
   [1966080, [2882, 2883]], [1966080, [2920, 2921]], [1966080, [5644, 5647]],
   [1966080, [5713, 5716]] ]);
@@ -1623,6 +1626,49 @@ Perform(nsgi_LargeSylow2IsomorphismBlocks, function(block)
     return fail;
   end;
 end);
+
+
+#############################################################################
+##
+##  Automorphism group orders of quotients of a Sylow 2-subgroup
+##
+##  Let S be a Sylow 2-subgroup of G (as a pc group), M = Z(S) meet
+##  gamma_4(S) (gamma_i the lower central series), Q = S/M, and
+##  L = gamma_3(Q).  The invariant large_sylow2_quotient_aut_orders is the
+##  multiset of the orders |Aut(Q/N)|, where N runs over all subgroups of
+##  order 2 of L; the orders are computed with AutomorphismGroupPGroup
+##  (autpgrp).  (If S or Q has nilpotency class less than 3, the last term
+##  of the lower central series is used instead of gamma_4(S) or
+##  gamma_3(Q).)
+##
+##  The value depends only on the isomorphism type of G: the Sylow
+##  2-subgroups of G are conjugate, M is characteristic in S, L is
+##  characteristic in Q, and the multiset runs over all subgroups N of
+##  order 2 of L, so no choice is made; |Aut(Q/N)| depends only on the
+##  isomorphism type of Q/N.  Collected sorts the integers.
+##
+##  It separates the groups PerfectGroup(1966080,k) for k in {1539, 1541}
+##  and in {1660, 1662}, which no other invariant found so far separates:
+##  in both cases |M| = 4 and |Q| = 2^15, and the values are
+##  [ [2^30, 6], [2^35*3^2, 1] ] and [ [2^29, 6], [2^35*3^2, 1] ] for 1539
+##  and 1541, and [ [2^32, 6], [2^42*3^2, 1] ] and
+##  [ [2^33, 6], [2^42*3^2, 1] ] for 1660 and 1662.  (Magma confirms that
+##  the quotients Q are not isomorphic, and that the six quotients Q/N
+##  with different values are not isomorphic.)  The values were checked on
+##  three random conjugates of each of the four groups.  It takes about
+##  1.5 s; it is only used in the tree nodes for these two pairs.
+##
+nsgi_Invariants.large_sylow2_quotient_aut_orders := function(G)
+  local S, L, M, Q;
+  S := nsgi_LargeSylow2PcGroup(G);
+  L := LowerCentralSeries(S);
+  M := Intersection(Centre(S), L[Minimum(4, Length(L))]);
+  Q := PcGroupWithPcgs(Pcgs(S / M));
+  L := LowerCentralSeries(Q);
+  L := L[Minimum(3, Length(L))];
+  return Collected(List(Filtered(AllSubgroups(L), N -> Size(N) = 2), N ->
+    AutomorphismGroupPGroup(PcGroupWithPcgs(Pcgs(Q / N))).size));
+end;
 
 
 #############################################################################

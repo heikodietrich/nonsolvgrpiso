@@ -21,7 +21,7 @@
 #!   <Ref Func="PerfectId"/> returns <C>[n,k]</C> exactly when the input group
 #!   <M>P</M> is isomorphic to <C>PerfectGroup(n,k)</C>. It evaluates an adaptive chain
 #!   of invariants instead of constructing an explicit isomorphism, except
-#!   for 65 groups of order 1966080, where the last step decides between 2
+#!   for 61 groups of order 1966080, where the last step decides between 2
 #!   to 4 candidates by an isomorphism test and accepts only a checked
 #!   isomorphism. For the following 45 groups <C>PerfectGroup(1966080,k)</C>
 #!   it tests isomorphism of Sylow 2-subgroups (a few seconds); the
@@ -30,10 +30,15 @@
 #!   {176, 179}, {197, 200, 205}, {241, 242}, {283, 284}, {518, 519},
 #!   {523, 525, 531, 532}, {524, 527}, {526, 528, 529, 534}, {530, 533},
 #!   {536, 537}, {542, 545}, {543, 544}, {1673, 1674}, {1681, 1682}.
-#!   For the following 20 groups it uses <C>IsomorphismGroups</C> (which
+#!   For the following 16 groups it uses <C>IsomorphismGroups</C> (which
 #!   can be slow); the candidates are the groups with <M>k</M> in
-#!   {1539, 1541}, {1660, 1662}, {2727, 2728}, {2730, 2732}, {2805, 2806},
-#!   {2866, 2867}, {2882, 2883}, {2920, 2921}, {5644, 5647}, {5713, 5716}.
+#!   {2727, 2728}, {2730, 2732}, {2805, 2806}, {2866, 2867}, {2882, 2883},
+#!   {2920, 2921}, {5644, 5647}, {5713, 5716}.
+#!   The groups with <M>k</M> in {1539, 1541} and {1660, 1662} are
+#!   separated by an invariant (about 2.5 s in total): for a Sylow
+#!   2-subgroup <M>S</M>, <M>M = Z(S) \cap \gamma_4(S)</M> and
+#!   <M>Q = S/M</M>, the multiset of the orders <M>|Aut(Q/N)|</M>, where
+#!   <M>N</M> runs over the subgroups of order 2 of <M>\gamma_3(Q)</M>.
 #!   <Ref Func="PerfectIdRange"/> lists the covered orders: currently all
 #!   orders below 2000000 are covered
 #!   (453 orders and 15768 groups). New orders
@@ -61,8 +66,8 @@
 #!   maximal times per group were 236, 178 and 1030 ms; 147, 118 and
 #!   879 ms; 376, 295 and 1942 ms; 208, 176 and 1054 ms; 538, 375 and
 #!   3748 ms; and 288, 262 and 1674 ms.  For the order 1966080, without the
-#!   20 groups that need <C>IsomorphismGroups</C> (see Section
-#!   <Ref Sect="Section_HowItWorks"/>), they were 1678, 639 and 63869 ms.
+#!   16 groups that need <C>IsomorphismGroups</C> (see Section
+#!   <Ref Sect="Section_HowItWorks"/>), they were 1679, 640 and 63869 ms.
 
 #! @Section How PerfectId works
 #! @SectionLabel HowItWorks
@@ -117,7 +122,7 @@
 #!   groups), have depth five.
 #!   <P/>
 #!   The trees for the seven orders above are larger (131 to 3474 nodes,
-#!   depth five to nine) and use 94 invariants.  Some of these invariants
+#!   depth five to nine) and use more than 90 invariants.  Some of these invariants
 #!   are recursive: they identify smaller sections with
 #!   <Ref Func="PerfectId"/> itself, for example the quotients <M>P/N</M> by
 #!   the minimal normal subgroups or by central subgroups <M>N</M>, and the

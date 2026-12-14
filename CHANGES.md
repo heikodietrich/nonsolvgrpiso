@@ -1,5 +1,14 @@
 # Changes in the NonsolvGrpIso package
 
+## Version 1.3 (14/12/2026)
+
+* `PerfectId` for the order 1966080: the groups 1539 and 1541, and 1660
+  and 1662, are now separated by a new invariant
+  (`large_sylow2_quotient_aut_orders`, about 2.5 s per group in total)
+  instead of `IsomorphismGroups`, which needed minutes to hours and more
+  than 6 GB of memory. `IsomorphismGroups` is now used for 16 of the 7344
+  groups (before: 20).
+
 ## Version 1.2 (13/12/2026)
 
 * `PerfectId` for the order 1966080: `IsomorphismGroups` is now used for

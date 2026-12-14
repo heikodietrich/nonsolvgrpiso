@@ -1,4 +1,4 @@
-# NonsolvGrpIso 1.2
+# NonsolvGrpIso 1.3
 
 *Identification and isomorphisms for non-solvable groups*
 
@@ -22,7 +22,7 @@ package includes:
    which have many perfect groups, the average identification time is 45 ms
    (49 ms for the orders with more than one perfect group; Apple M4, GAP
    4.16.1). For the first six of these orders the average is between 0.15
-   and 0.54 s, and for 1966080 it is 1.7 s, not counting 20 groups for which
+   and 0.54 s, and for 1966080 it is 1.7 s, not counting 16 groups for which
    `IsomorphismGroups` is used (see (1) below).
 2. **Non-constructive isomorphism testing for perfect residua in 𝒫:**
    `IsIsomorphicNonsolvableGroups_inP` decides whether two non-solvable groups
@@ -127,9 +127,9 @@ non-solvable groups of order less than 23040 have a perfect residuum in 𝒫
 ## (1) Identification of perfect groups
 
 `PerfectId(P)` returns `[n,k]` such that the perfect group `P` is isomorphic
-to `PerfectGroup(n,k)`, using isomorphism invariants; only for 65 of the 7344
+to `PerfectGroup(n,k)`, using isomorphism invariants; only for 61 of the 7344
 groups of order 1966080 does it use an isomorphism test as a last step, which
-for 20 of them can be slow (see below). It currently
+for 16 of them can be slow (see below). It currently
 identifies every perfect group of order less than 2000000, that is,
 all 15768 groups of the 453 orders returned by `PerfectIdRange()`; for groups
 of other orders it returns `fail`. Extending the functionality to further
@@ -185,7 +185,7 @@ Let `G` be a perfect group of order `n` covered by the catalogue.
 isomorphic to exactly one `PerfectGroup(n,k)`. Every invariant has the same
 value on isomorphic groups. So at each node the value of `G` equals the value
 stored for `PerfectGroup(n,k)`, and the walk follows the path of that group
-to its leaf. No isomorphism test is needed, except for 65 groups of order
+to its leaf. No isomorphism test is needed, except for 61 groups of order
 1966080, where the last node decides between 2 to 4 candidates by an
 isomorphism test and accepts only a checked isomorphism. For the following
 45 groups `PerfectGroup(1966080,k)` it tests isomorphism of Sylow
@@ -194,10 +194,12 @@ isomorphism test and accepts only a checked isomorphism. For the following
 {176, 179}, {197, 200, 205}, {241, 242}, {283, 284}, {518, 519},
 {523, 525, 531, 532}, {524, 527}, {526, 528, 529, 534}, {530, 533},
 {536, 537}, {542, 545}, {543, 544}, {1673, 1674}, {1681, 1682}.
-For the following 20 groups it uses `IsomorphismGroups` (which can be slow;
+For the following 16 groups it uses `IsomorphismGroups` (which can be slow;
 it prints a warning); the candidates are the groups with k in
-{1539, 1541}, {1660, 1662}, {2727, 2728}, {2730, 2732}, {2805, 2806},
-{2866, 2867}, {2882, 2883}, {2920, 2921}, {5644, 5647}, {5713, 5716}.
+{2727, 2728}, {2730, 2732}, {2805, 2806}, {2866, 2867}, {2882, 2883},
+{2920, 2921}, {5644, 5647}, {5713, 5716}.
+The groups with k in {1539, 1541} and {1660, 1662} are separated by the
+invariant `large_sylow2_quotient_aut_orders` (about 2.5 s in total, see below).
 If a value is ever not found,
 the walk continues in the `fallback` subtree of the node if there is one
 (see below); otherwise `PerfectId` reports `no_match` and returns `fail`. This
@@ -230,7 +232,7 @@ and the deepest trees (orders 122880 and 1843200) have depth 5.
 **The seven large orders.** Their trees (in the files
 `gap/perfectid/trees_*_data.g*`, with their invariants in
 `gap/perfectid/perfectid_large.gi`) are larger (131 to 3474 nodes, depth 5 to 9)
-and use 94 invariants. Besides invariants of a Sylow 2-subgroup S, of
+and use more than 90 invariants. Besides invariants of a Sylow 2-subgroup S, of
 maximal subgroups and of conjugacy classes, some of them recurse: they
 identify smaller sections with `PerfectId` itself, for example the quotients
 G/N by the minimal normal subgroups N or by central subgroups, and the
@@ -238,7 +240,15 @@ perfect residua of the maximal subgroups. Another one, the *t-invariant*
 (`large_sylow2_t_orbit_subgroups`, used for order 1966080 when N_G(S) has
 a Sylow 3-subgroup ⟨t⟩ of order 3), is the multiset of [|H|, |N_L(H)|],
 where L = N_G(S) and H runs over the subgroups ⟨a, a^t⟩ of S with a of
-order 4 and a·a^t·a^(t²) = 1.
+order 4 and a·a^t·a^(t²) = 1. The invariant
+`large_sylow2_quotient_aut_orders` separates the groups 1539 and 1541, and
+1660 and 1662, of order 1966080: with S as a pc group,
+M = Z(S) ∩ γ₄(S) and Q = S/M (of order 2^15), it is the multiset of the
+orders |Aut(Q/N)| (computed with autpgrp), where N runs over the subgroups
+of order 2 of γ₃(Q). The Sylow 2-subgroups of these groups agree in all
+other invariants that were tried (sections, class and centraliser data,
+|Aut(S)|), and the isomorphism tests of the Sylow 2-subgroups are too
+slow.
 
 **ANUPQ.** Seven nodes (the packets {1,2} of order 7200, {58,59} of order
 61440, {79,80}, {86,87}, {138,139} of order 122880, and {56,59},
