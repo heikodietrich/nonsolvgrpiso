@@ -1,4 +1,4 @@
-# NonsolvGrpIso 1.3
+# NonsolvGrpIso 1.4dev
 
 *Identification and isomorphisms for non-solvable groups*
 
@@ -32,6 +32,11 @@ package includes:
    `IsomorphismNonsolvableGroups_inP` constructs an isomorphism between two
    non-solvable groups whose perfect residua lie in 𝒫, if the groups are
    isomorphic.
+4. **Hybrid groups:** a hybrid group represents a finite non-solvable group
+   by a perfect permutation group, a solvable pc group, and the data that
+   connects them. `HybridGroup` constructs a hybrid group from such data,
+   and `IsomorphismHybridGroup` converts a non-solvable permutation group
+   into a hybrid group. There is no restriction on the perfect residuum.
 
 Future versions will deal with groups whose perfect residuum lies outside 𝒫.
 The algorithms are described in [AD].
@@ -43,6 +48,8 @@ The algorithms are described in [AD].
 | **`IsIsomorphicNonsolvableGroups_inP(G1, G2)`** | `true` or `false` if the non-solvable groups `G1` and `G2` are isomorphic or not, without constructing an isomorphism; `fail` (unsupported) if the perfect residua have the same order and one of them cannot be identified, or if they are isomorphic but do not lie in the class 𝒫 or have one of the orders 245760, 344064, 491520, 688128, 983040, 1376256 and 1966080 |
 | **`IsomorphismNonsolvableGroups_inP(G1, G2)`** | an isomorphism `G1 -> G2`, or `false` if the groups are not isomorphic; `fail` (unsupported) if the perfect residua are isomorphic but do not lie in 𝒫. Fast if the perfect residua are PSL(2,p) or SL(2,p), slower otherwise |
 | **`PerfectId(P)`** | `[n,k]` such that the perfect group `P` is isomorphic to `PerfectGroup(n,k)`, for all orders `n < 2000000`, or `fail` |
+| **`HybridGroup(P, S, U, f, alpha)`** | the hybrid group defined by the perfect permutation group `P`, the solvable group `S`, its normal subgroup `U`, an injective homomorphism `f: U -> P`, and the action `alpha` of `S` on `P` |
+| **`IsomorphismHybridGroup(G[, opt])`** | an isomorphism from the non-solvable permutation group `G` to a hybrid group; the record `opt` selects how the solvable supplement is chosen |
 
 Both isomorphism tests return `false` if the groups have different orders,
 or if their perfect residua have different orders or are identified as
@@ -77,8 +84,14 @@ Further public functions: `PerfectIdRange()` (the orders covered by
 `PerfectId`), `PerfectId_DatabaseTest_small()` and
 `PerfectId_DatabaseTest_large()` (see *Tests*). The package also
 installs a method for GAP's attribute `PerfectIdentification`, which uses
-`PerfectId` for the covered orders. All other functions and variables are
-internal and start with `nsgi_`.
+`PerfectId` for the covered orders. For hybrid groups (see (4)), the further
+public functions are `HybridGroupNC(P, S, U, f, alpha)` (like `HybridGroup`,
+without checking the input), `HybridGroupEmbedding(H, nr)` (the embeddings
+of `P` and `S` into the hybrid group `H`), the attribute
+`HybridGroupSupplementInfo(H)` (how `IsomorphismHybridGroup` chose the
+supplement), and the filters `IsHybridGroup` and `IsHybridGroupElement`.
+All other functions and variables are internal; except for further filters
+such as `IsHybridGroupElementRep`, their names start with `nsgi_`.
 
 ## Requirements
 
@@ -97,9 +110,10 @@ The package requires GAP 4.16.1 or later and the following packages:
 * **tomlib**: tables of marks, used by GAP's computation of maximal subgroups
   for some invariants of `PerfectId`.
 
-All computations are carried out in permutation groups: groups in other
-representations (for example matrix groups or finitely presented groups) are
-first converted with `IsomorphismPermGroup`. For large matrix groups, this
+The identification and the isomorphism tests carry out all computations in
+permutation groups: groups in other representations (for example matrix
+groups or finitely presented groups) are first converted with
+`IsomorphismPermGroup`. For large matrix groups, this
 conversion can take considerably longer than the actual identification or
 isomorphism test.
 
@@ -313,11 +327,49 @@ gap> iso := IsomorphismNonsolvableGroups_inP( M, M^(1,2) );;
 warning: fallback branch, likely to be slow
 ```
 
+## (4) Hybrid groups
+
+A hybrid group describes a non-solvable group G with perfect residuum P by a
+permutation group isomorphic to P, a pc group isomorphic to a solvable
+supplement S to P in G, and the data that connects them; see Chapter 5 of the
+manual. `HybridGroup(P, S, U, f, alpha)` constructs a hybrid group from such
+data, and `IsomorphismHybridGroup(G)` converts a non-solvable permutation
+group `G` into a hybrid group; its optional record chooses the supplement (the
+methods `"inP"` and `"sylow"`, or a given supplement). For example, if P = A5
+and the generator of the cyclic group S of order 2 acts on P as the
+transposition (4,5), then the hybrid group is isomorphic to S5:
+
+```gap
+gap> P := AlternatingGroup( 5 );;
+gap> S := CyclicGroup( IsPcGroup, 2 );;
+gap> U := TrivialSubgroup( S );;
+gap> f := GroupHomomorphismByImages( U, P, [], [] );;
+gap> H := HybridGroup( P, S, U, f, [ (4,5) ] );
+<hybrid group of size 120 with 3 generators>
+gap> GeneratorsOfGroup( H );
+[ (f1, ()), (1, (1,2,3,4,5)), (1, (3,4,5)) ]
+gap> G := PGL(2,11);;
+gap> iso := IsomorphismHybridGroup( G );;
+gap> HybridGroupSupplementInfo( Image( iso ) );
+rec( Method := "inP" )
+gap> g := G.1 * G.2;;
+gap> PreImagesRepresentative( iso, Image( iso, g ) ) = g;
+true
+```
+
+The elements of a hybrid group are pairs of an element of S and a permutation
+in P, so they are short even if the group has no faithful permutation
+representation of small degree; the manual gives an example in which every
+faithful permutation representation has degree at least 2^30. If a group is
+given as a permutation group of small degree, it is usually better to compute
+in this permutation group with GAP's algorithms for permutation groups.
+
 ## Tests
 
 The folder `tst` contains the test files `isom_in_P.tst` (the isomorphism
-tests), `perfectid.tst` (`PerfectId` and `PerfectIdRange`), and
-`nonsolvgrpiso0*.tst` (the examples of the manual, extracted by `makedoc.g`).
+tests), `perfectid.tst` (`PerfectId` and `PerfectIdRange`), `hybrid.tst`
+(hybrid groups), and `nonsolvgrpiso0*.tst` (the examples of the manual,
+extracted by `makedoc.g`).
 A single test file is run with GAP's function `Test`, which prints the name
 of the test file and its runtime in milliseconds, and returns `true` if every
 input in the file produces the stored output; otherwise it prints the

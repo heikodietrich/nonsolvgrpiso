@@ -277,6 +277,9 @@ DeclareGlobalFunction( "IsomorphismNonsolvableGroups_inP" );
 #! true
 #! @EndExampleSession
 
+#! @Chapter Hybrid groups
+#! @ChapterLabel hybrid
+
 #! @Chapter Testing the package
 #! @ChapterLabel testing
 
@@ -299,6 +302,10 @@ DeclareGlobalFunction( "IsomorphismNonsolvableGroups_inP" );
 #!   <Mark><F>perfectid.tst</F></Mark>
 #!   <Item>
 #!     Tests of <Ref Func="PerfectId"/> and <Ref Func="PerfectIdRange"/>.
+#!   </Item>
+#!   <Mark><F>hybrid.tst</F></Mark>
+#!   <Item>
+#!     Tests of hybrid groups, see Chapter <Ref Chap="Chapter_hybrid"/>.
 #!   </Item>
 #!   <Mark><F>nonsolvgrpiso*.tst</F></Mark>
 #!   <Item>

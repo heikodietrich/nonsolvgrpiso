@@ -39,12 +39,12 @@
   
   [33X[0;0YThe method is described in [AD].[133X
   
-  [33X[0;0YAs  an  illustration, here are runtimes of the test functions of Section [14X5.2[114X
+  [33X[0;0YAs  an  illustration, here are runtimes of the test functions of Section [14X6.2[114X
   on  an  Apple  M4  with 32 GB of RAM ([5XGAP[105X 4.16.1), which identify a randomly
   conjugated  copy  of  every  catalogue  group. For the 2520 groups tested by
-  [2XPerfectId_DatabaseTest_small[102X  ([14X5.2-1[114X), the average time per group was 45 ms,
+  [2XPerfectId_DatabaseTest_small[102X  ([14X6.2-1[114X), the average time per group was 45 ms,
   and  the  slowest  group took 461 ms. For the orders 245760, 344064, 491520,
-  688128,  983040 and 1376256, tested by [2XPerfectId_DatabaseTest_large[102X ([14X5.2-2[114X),
+  688128,  983040 and 1376256, tested by [2XPerfectId_DatabaseTest_large[102X ([14X6.2-2[114X),
   the  average,  median and maximal times per group were 236, 178 and 1030 ms;
   147,  118  and  879 ms; 376, 295 and 1942 ms; 208, 176 and 1054 ms; 538, 375
   and 3748 ms; and 288, 262 and 1674 ms. For the order 1966080, without the 16

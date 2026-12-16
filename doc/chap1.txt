@@ -38,6 +38,10 @@
   [33X[0;0YThe  final  code  has been refactored, improved, and tested with Claude Pro;
   this manual has also been created with the assistance of Claude Pro.[133X
   
+  [33X[0;0YThe   package   also   provides   [13Xhybrid  groups[113X  (Chapter  [14X5[114X):  this  is  a
+  representation  of finite non-solvable groups by a perfect permutation group
+  and a solvable pc group. There is no restriction on the perfect residuum.[133X
+  
   
   [1X1.2 [33X[0;0YRequirements[133X[101X
   

@@ -3,8 +3,9 @@
 ##  makedoc.g                                          nonsolvgrpiso package
 ##
 ##  Builds the manual in doc/ from the comments in the files
-##  gap/isom_in_P/nonsolviso_in_P.gd and gap/perfectid/perfectid.gd, and
-##  extracts the examples of the manual into tst/nonsolvgrpiso*.tst:
+##  gap/isom_in_P/nonsolviso_in_P.gd, gap/perfectid/perfectid.gd and
+##  gap/hybrid/hybrid.gd, and extracts the examples of the manual into
+##  tst/nonsolvgrpiso*.tst:
 ##
 ##    gap makedoc.g
 ##
@@ -20,7 +21,8 @@ fi;
 AutoDoc(rec(
   autodoc := rec(
     files := [ "gap/isom_in_P/nonsolviso_in_P.gd",
-               "gap/perfectid/perfectid.gd" ],
+               "gap/perfectid/perfectid.gd",
+               "gap/hybrid/hybrid.gd" ],
     scan_dirs := [ ],
   ),
   scaffold := rec(MainPage := true, bib := "nonsolvgrpiso.bib",

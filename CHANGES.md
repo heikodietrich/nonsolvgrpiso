@@ -1,5 +1,15 @@
 # Changes in the NonsolvGrpIso package
 
+## Version 1.4dev (unreleased)
+
+* New: hybrid groups (Chapter 5 of the manual). A hybrid group represents a
+  finite non-solvable group by a perfect permutation group, a solvable pc
+  group, and the data that connects them. `HybridGroup` and `HybridGroupNC`
+  construct hybrid groups from such data, and `IsomorphismHybridGroup`
+  converts a non-solvable permutation group into a hybrid group. Further new
+  functions are `HybridGroupEmbedding` and `HybridGroupSupplementInfo`.
+* New test file `tst/hybrid.tst`.
+
 ## Version 1.3 (14/12/2026)
 
 * `PerfectId` for the order 1966080: the groups 1539 and 1541, and 1660

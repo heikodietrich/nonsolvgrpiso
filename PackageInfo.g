@@ -6,8 +6,8 @@ SetPackageInfo( rec(
 
 PackageName := "NonsolvGrpIso",
 Subtitle := "Identification and isomorphisms for non-solvable groups",
-Version := "1.3",
-Date := "14/12/2026", # dd/mm/yyyy format
+Version := "1.4dev",
+Date := "16/12/2026", # dd/mm/yyyy format
 License := "GPL-2.0-or-later",
 
 Persons := [
@@ -49,9 +49,10 @@ BannerString := Concatenation(
 AbstractHTML   :=
   "Constructive and non-constructive isomorphism tests for finite \
 non-solvable groups whose perfect residuum lies in a class of perfect groups \
-that contains PSL(2,p) and SL(2,p), and the identification of perfect groups \
+that contains PSL(2,p) and SL(2,p), the identification of perfect groups \
 of order less than 2000000 (except for seven orders) in the library of perfect \
-groups.",
+groups, and hybrid groups, which represent a finite non-solvable group by a \
+perfect permutation group and a solvable pc group.",
 
 PackageDoc := rec(
   BookName  := "NonsolvGrpIso",
@@ -76,6 +77,6 @@ AvailabilityTest := ReturnTrue,
 TestFile := "tst/testall.g",
 
 Keywords := [ "isomorphism testing", "non-solvable groups", "perfect groups",
-              "perfect residuum", "identification" ],
+              "perfect residuum", "identification", "hybrid groups" ],
 
 ));

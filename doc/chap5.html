@@ -5,7 +5,7 @@
 
 <html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en">
 <head>
-<title>GAP (NonsolvGrpIso) - Chapter 5: Testing the package</title>
+<title>GAP (NonsolvGrpIso) - Chapter 5: Hybrid groups</title>
 <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
 <meta name="generator" content="GAPDoc2HTML" />
 <link rel="stylesheet" type="text/css" href="manual.css" />
@@ -15,133 +15,307 @@
 <body class="chap5"  onload="jscontent()">
 
 
-<div class="chlinktop"><span class="chlink1">Goto Chapter: </span><a href="chap0.html">Top</a>  <a href="chap1.html">1</a>  <a href="chap2.html">2</a>  <a href="chap3.html">3</a>  <a href="chap4.html">4</a>  <a href="chap5.html">5</a>  <a href="chapBib.html">Bib</a>  <a href="chapInd.html">Ind</a>  </div>
+<div class="chlinktop"><span class="chlink1">Goto Chapter: </span><a href="chap0.html">Top</a>  <a href="chap1.html">1</a>  <a href="chap2.html">2</a>  <a href="chap3.html">3</a>  <a href="chap4.html">4</a>  <a href="chap5.html">5</a>  <a href="chap6.html">6</a>  <a href="chapBib.html">Bib</a>  <a href="chapInd.html">Ind</a>  </div>
 
-<div class="chlinkprevnexttop">&nbsp;<a href="chap0.html">[Top of Book]</a>&nbsp;  <a href="chap0.html#contents">[Contents]</a>&nbsp;  &nbsp;<a href="chap4.html">[Previous Chapter]</a>&nbsp;  &nbsp;<a href="chapBib.html">[Next Chapter]</a>&nbsp;  </div>
+<div class="chlinkprevnexttop">&nbsp;<a href="chap0.html">[Top of Book]</a>&nbsp;  <a href="chap0.html#contents">[Contents]</a>&nbsp;  &nbsp;<a href="chap4.html">[Previous Chapter]</a>&nbsp;  &nbsp;<a href="chap6.html">[Next Chapter]</a>&nbsp;  </div>
 
 <p id="mathjaxlink" class="pcenter"></p>
-<p><a id="X8565820884661FE8" name="X8565820884661FE8"></a></p>
-<div class="ChapSects"><a href="chap5.html#X8565820884661FE8">5 <span class="Heading">Testing the package</span></a>
-<div class="ContSect"><span class="tocline"><span class="nocss">&nbsp;</span><a href="chap5.html#X814A7A537F964CA9">5.1 <span class="Heading">The test files</span></a>
+<p><a id="X7B53DC9B7FFC4762" name="X7B53DC9B7FFC4762"></a></p>
+<div class="ChapSects"><a href="chap5.html#X7B53DC9B7FFC4762">5 <span class="Heading">Hybrid groups</span></a>
+<div class="ContSect"><span class="tocline"><span class="nocss">&nbsp;</span><a href="chap5.html#X8401AC7F85C914DF">5.1 <span class="Heading">Definition of hybrid groups</span></a>
 </span>
 </div>
-<div class="ContSect"><span class="tocline"><span class="nocss">&nbsp;</span><a href="chap5.html#X80E3193C819031DE">5.2 <span class="Heading">Testing PerfectId</span></a>
+<div class="ContSect"><span class="tocline"><span class="nocss">&nbsp;</span><a href="chap5.html#X810EDA3686501FDD">5.2 <span class="Heading">Hybrid groups from abstract data</span></a>
 </span>
 <div class="ContSSBlock">
-<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap5.html#X7E570DE383F87770">5.2-1 PerfectId_DatabaseTest_small</a></span>
-<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap5.html#X7C95E1D985146828">5.2-2 PerfectId_DatabaseTest_large</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap5.html#X7E7AAF37840E2501">5.2-1 HybridGroup</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap5.html#X7FE020AA7F125738">5.2-2 HybridGroupEmbedding</a></span>
 </div></div>
+<div class="ContSect"><span class="tocline"><span class="nocss">&nbsp;</span><a href="chap5.html#X7E406D3B7C534379">5.3 <span class="Heading">Hybrid groups from permutation groups</span></a>
+</span>
+<div class="ContSSBlock">
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap5.html#X8428E3FB7959A53E">5.3-1 IsomorphismHybridGroup</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap5.html#X7C17129686945082">5.3-2 HybridGroupSupplementInfo</a></span>
+</div></div>
+<div class="ContSect"><span class="tocline"><span class="nocss">&nbsp;</span><a href="chap5.html#X7D625DB17A626132">5.4 <span class="Heading">Hybrid groups without small permutation representations</span></a>
+</span>
+</div>
 </div>
 
-<h3>5 <span class="Heading">Testing the package</span></h3>
+<h3>5 <span class="Heading">Hybrid groups</span></h3>
 
-<p><a id="X814A7A537F964CA9" name="X814A7A537F964CA9"></a></p>
+<p>This chapter describes hybrid groups, which represent a finite non-solvable group by a perfect permutation group, a solvable pc group, and the data that connects them. Hybrid groups can be constructed from abstract data, with <code class="func">HybridGroup</code> (<a href="chap5.html#X7E7AAF37840E2501"><span class="RefLink">5.2-1</span></a>), and from a permutation group, with <code class="func">IsomorphismHybridGroup</code> (<a href="chap5.html#X8428E3FB7959A53E"><span class="RefLink">5.3-1</span></a>). They are useful for groups that have no faithful permutation representation of small degree, see Section <a href="chap5.html#X7D625DB17A626132"><span class="RefLink">5.4</span></a>. Tests of all functions in this chapter are in the file <code class="file">tst/hybrid.tst</code>.</p>
 
-<h4>5.1 <span class="Heading">The test files</span></h4>
+<p><a id="X8401AC7F85C914DF" name="X8401AC7F85C914DF"></a></p>
 
-<p>The folder <code class="file">tst</code> of the package contains the following test files.</p>
+<h4>5.1 <span class="Heading">Definition of hybrid groups</span></h4>
+
+<p>Let <span class="SimpleMath">G</span> be a non-solvable group with perfect residuum <span class="SimpleMath">P</span>, let <span class="SimpleMath">S</span> be a solvable supplement to <span class="SimpleMath">P</span> in <span class="SimpleMath">G</span>, that is, <span class="SimpleMath">G=PS</span>, and let <span class="SimpleMath">U=S∩ P</span>. A <em>hybrid group</em> describes <span class="SimpleMath">G</span> by a permutation group isomorphic to <span class="SimpleMath">P</span>, a pc group isomorphic to <span class="SimpleMath">S</span>, and the data that connects these two groups. It is defined by a tuple <span class="SimpleMath">(P,S,U,f,α)</span>, where</p>
+
+
+<ul>
+<li><p><span class="SimpleMath">P</span> is a nontrivial perfect permutation group, <span class="SimpleMath">S</span> is a solvable group, and <span class="SimpleMath">U</span> is a normal subgroup of <span class="SimpleMath">S</span>;</p>
+
+</li>
+<li><p><span class="SimpleMath">f: U-&gt; P</span> is an injective homomorphism and <span class="SimpleMath">α: S-&gt; Aut(P)</span> is a homomorphism, such that <span class="SimpleMath">α(u)</span> is conjugation by <span class="SimpleMath">f(u)</span> for all <span class="SimpleMath">u∈ U</span>, and <span class="SimpleMath">f(u^s)=f(u)^{α(s)}</span> for all <span class="SimpleMath">u∈ U</span> and <span class="SimpleMath">s∈ S</span>.</p>
+
+</li>
+</ul>
+<p>Let <span class="SimpleMath">T</span> be a transversal of <span class="SimpleMath">U</span> in <span class="SimpleMath">S</span>; every <span class="SimpleMath">s∈ S</span> can uniquely be written as <span class="SimpleMath">s=head(s) tail(s)</span> with <span class="SimpleMath">head(s)∈ T</span> and <span class="SimpleMath">tail(s)∈ U</span>. The hybrid group consists of all pairs <span class="SimpleMath">(h,p)</span> with <span class="SimpleMath">h∈ T</span> and <span class="SimpleMath">p∈ P</span>, and the multiplication is</p>
+
+<p class="pcenter">(h,p)(k,q) = (head(hk), f(tail(hk)) p^{α(k)} q).</p>
+
+<p>The perfect residuum of this group is <span class="SimpleMath">{(1,p) : p∈ P}</span>, which is isomorphic to <span class="SimpleMath">P</span>, and the elements <span class="SimpleMath">(head(s),f(tail(s)))</span> with <span class="SimpleMath">s∈ S</span> form a supplement isomorphic to <span class="SimpleMath">S</span>. The elements of a hybrid group are displayed as pairs <code class="code">(h, p)</code>, where a trivial <span class="SimpleMath">h</span> is displayed as <code class="code">1</code>.</p>
+
+<p><a id="X810EDA3686501FDD" name="X810EDA3686501FDD"></a></p>
+
+<h4>5.2 <span class="Heading">Hybrid groups from abstract data</span></h4>
+
+<p><a id="X7E7AAF37840E2501" name="X7E7AAF37840E2501"></a></p>
+
+<h5>5.2-1 HybridGroup</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; HybridGroup</code>( <var class="Arg">P</var>, <var class="Arg">S</var>, <var class="Arg">U</var>, <var class="Arg">f</var>, <var class="Arg">alpha</var> )</td><td class="tdright">(&nbsp;function&nbsp;)</td></tr></table></div>
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; HybridGroupNC</code>( <var class="Arg">P</var>, <var class="Arg">S</var>, <var class="Arg">U</var>, <var class="Arg">f</var>, <var class="Arg">alpha</var> )</td><td class="tdright">(&nbsp;function&nbsp;)</td></tr></table></div>
+<p>Returns: a hybrid group</p>
+
+<p>This function returns the hybrid group defined by the tuple <span class="SimpleMath">(P,S,U,f,α)</span>, see Section <a href="chap5.html#X8401AC7F85C914DF"><span class="RefLink">5.1</span></a>. Here <var class="Arg">P</var> is a nontrivial perfect permutation group, <var class="Arg">S</var> is a finite solvable group, <var class="Arg">U</var> is a normal subgroup of <var class="Arg">S</var>, and <var class="Arg">f</var> is an injective homomorphism from <var class="Arg">U</var> to <var class="Arg">P</var>. The homomorphism <span class="SimpleMath">α</span> is given by <var class="Arg">alpha</var> in one of two ways:</p>
+
+
+<ul>
+<li><p>a homomorphism from <var class="Arg">S</var> to the automorphism group of <var class="Arg">P</var>, or</p>
+
+</li>
+<li><p>a list of permutations, with one entry for each element of <code class="code">Pcgs( <var class="Arg">S</var> )</code>: the <span class="SimpleMath">k</span>-th element of <code class="code">Pcgs( <var class="Arg">S</var> )</code> acts on <var class="Arg">P</var> as conjugation by the <span class="SimpleMath">k</span>-th entry. Only the action on <var class="Arg">P</var> matters, so the permutations do not have to satisfy the relations of <var class="Arg">S</var>.</p>
+
+</li>
+</ul>
+<p>An error is raised if the input does not define a hybrid group; the function <code class="code">HybridGroupNC</code> does not check this. The relative orders of <code class="code">Pcgs( <var class="Arg">S</var> )</code> must be primes; a pc group without this property can be replaced by an isomorphic one with <code class="code">IsomorphismRefinedPcGroup</code>. The group <var class="Arg">S</var> is stored as a pc group whose pcgs contains a pcgs of <var class="Arg">U</var>; if <var class="Arg">S</var> is not of this form, then it is replaced by an isomorphic pc group, see <code class="func">HybridGroupEmbedding</code> (<a href="chap5.html#X7FE020AA7F125738"><span class="RefLink">5.2-2</span></a>).</p>
+
+<p>If <span class="SimpleMath">U=1</span>, then the hybrid group is the semidirect product of <span class="SimpleMath">S</span> and <span class="SimpleMath">P</span> defined by <span class="SimpleMath">α</span>. We take <span class="SimpleMath">P=A_5</span> and let the generator of the cyclic group <span class="SimpleMath">S</span> of order 2 act on <span class="SimpleMath">P</span> as conjugation by <span class="SimpleMath">(4,5)</span>, so the hybrid group is isomorphic to <span class="SimpleMath">S_5</span>. Its elements are pairs <code class="code">(h, p)</code>, where <code class="code">h</code> is an element of the pc group <span class="SimpleMath">S</span> and <code class="code">p</code> is a permutation in <span class="SimpleMath">P</span>.</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">P := AlternatingGroup( 5 );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">S := CyclicGroup( IsPcGroup, 2 );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">U := TrivialSubgroup( S );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">f := GroupHomomorphismByImages( U, P, [], [] );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">H := HybridGroup( P, S, U, f, [ (4,5) ] );</span>
+&lt;hybrid group of size 120 with 3 generators&gt;
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">GeneratorsOfGroup( H );</span>
+[ (f1, ()), (1, (1,2,3,4,5)), (1, (3,4,5)) ]
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">x := H.1 * H.2;</span>
+(f1, (1,2,3,4,5))
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">[ x^2, x^-1, Order( x ) ];</span>
+[ (1, (1,3)(2,4)), (f1, (1,4,5,3,2)), 4 ]
+</pre></div>
+
+<p>The automorphisms <span class="SimpleMath">α(s)</span> do not have to be induced by permutations of the points of <span class="SimpleMath">P</span>. The Mathieu group <span class="SimpleMath">M_10</span> contains <span class="SimpleMath">P=A_6</span> as a subgroup of index 2, and it is a non-split extension of <span class="SimpleMath">P</span>, so here <span class="SimpleMath">U≠ 1</span>. We use an automorphism <span class="SimpleMath">b</span> of order 4 of <span class="SimpleMath">P</span> that maps <span class="SimpleMath">(1,2,3)</span> to a product of two 3-cycles; then <span class="SimpleMath">b^2</span> is conjugation by an involution <span class="SimpleMath">u∈ P</span>. We take the cyclic group <span class="SimpleMath">S</span> of order 4, where the generator acts as <span class="SimpleMath">b</span>, and <span class="SimpleMath">f</span> maps the square of the generator to <span class="SimpleMath">u</span>.</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">P := AlternatingGroup( 6 );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">A := AutomorphismGroup( P );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">b := First( A, a -&gt; Order( a ) = 4 and NrMovedPoints( (1,2,3)^a ) = 6 );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">u := First( P, u -&gt; Order( u ) = 2 and</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">                   ForAll( GeneratorsOfGroup( P ), p -&gt; p^u = (p^b)^b ) );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">S := CyclicGroup( IsPcGroup, 4 );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">U := Subgroup( S, [ S.1^2 ] );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">f := GroupHomomorphismByImages( U, P, [ S.1^2 ], [ u ] );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">alpha := GroupHomomorphismByImages( S, A, [ S.1 ], [ b ] );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">H := HybridGroup( P, S, U, f, alpha );</span>
+&lt;hybrid group of size 720 with 3 generators&gt;
+</pre></div>
+
+<p>To construct an isomorphism from <span class="SimpleMath">H</span> to <span class="SimpleMath">M_10</span>, we let <span class="SimpleMath">H</span> act by conjugation on the 10 Sylow 3-subgroups of its perfect residuum, using the embedding of <span class="SimpleMath">P</span> into <span class="SimpleMath">H</span> (see <code class="func">HybridGroupEmbedding</code> (<a href="chap5.html#X7FE020AA7F125738"><span class="RefLink">5.2-2</span></a>)). This action is faithful, and its image is isomorphic to <code class="code">MathieuGroup( 10 )</code>.</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">e1 := HybridGroupEmbedding( H, 1 );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Q := Set( SylowSubgroup( P, 3 ), q -&gt; Image( e1, q ) );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">hom := ActionHomomorphism( H, Orbit( H, Q, OnSets ), OnSets );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">[ NrMovedPoints( Image( hom ) ), Size( Image( hom ) ) ];</span>
+[ 10, 720 ]
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">iso := hom * IsomorphismGroups( Image( hom ), MathieuGroup( 10 ) );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">IsBijective( iso );</span>
+true
+</pre></div>
+
+<p><a id="X7FE020AA7F125738" name="X7FE020AA7F125738"></a></p>
+
+<h5>5.2-2 HybridGroupEmbedding</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; HybridGroupEmbedding</code>( <var class="Arg">H</var>, <var class="Arg">nr</var> )</td><td class="tdright">(&nbsp;function&nbsp;)</td></tr></table></div>
+<p>Returns: an injective homomorphism</p>
+
+<p>Let <var class="Arg">H</var> be the hybrid group defined by the tuple <span class="SimpleMath">(P,S,U,f,α)</span>. This function returns the embedding <span class="SimpleMath">P-&gt; H</span>, <span class="SimpleMath">p↦ (1,p)</span>, if <var class="Arg">nr</var> is 1, and the embedding <span class="SimpleMath">S-&gt; H</span>, <span class="SimpleMath">s↦ (head(s),f(tail(s)))</span>, if <var class="Arg">nr</var> is 2. The sources of these embeddings are the groups <span class="SimpleMath">P</span> and <span class="SimpleMath">S</span> that were used to construct <var class="Arg">H</var>.</p>
+
+<p>If <span class="SimpleMath">U≠ 1</span>, then <span class="SimpleMath">U</span> is identified with its image under <span class="SimpleMath">f</span> in <span class="SimpleMath">P</span>. The following hybrid group is the central product of <span class="SimpleMath">SL(2,5)</span> and the cyclic group <span class="SimpleMath">S</span> of order 4: here <span class="SimpleMath">U</span> has order 2, <span class="SimpleMath">f</span> maps <span class="SimpleMath">U</span> to the centre of <span class="SimpleMath">P</span>, and <span class="SimpleMath">α</span> is trivial.</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">P := Image( IsomorphismPermGroup( SL(2,5) ) );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">z := First( Centre( P ), x -&gt; Order( x ) = 2 );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">S := CyclicGroup( IsPcGroup, 4 );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">U := Subgroup( S, [ S.1^2 ] );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">f := GroupHomomorphismByImages( U, P, [ S.1^2 ], [ z ] );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">H := HybridGroup( P, S, U, f, [ (), () ] );</span>
+&lt;hybrid group of size 240 with 3 generators&gt;
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">e1 := HybridGroupEmbedding( H, 1 );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">e2 := HybridGroupEmbedding( H, 2 );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">s := Image( e2, S.1 );</span>
+(f1, ())
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">s^2 = Image( e1, z );</span>
+true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">ForAll( GeneratorsOfGroup( P ),</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">           p -&gt; s * Image( e1, p ) = Image( e1, p ) * s );</span>
+true
+</pre></div>
+
+<p><a id="X7E406D3B7C534379" name="X7E406D3B7C534379"></a></p>
+
+<h4>5.3 <span class="Heading">Hybrid groups from permutation groups</span></h4>
+
+<p><a id="X8428E3FB7959A53E" name="X8428E3FB7959A53E"></a></p>
+
+<h5>5.3-1 IsomorphismHybridGroup</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; IsomorphismHybridGroup</code>( <var class="Arg">G</var>[, <var class="Arg">opt</var>] )</td><td class="tdright">(&nbsp;function&nbsp;)</td></tr></table></div>
+<p>Returns: an isomorphism from <var class="Arg">G</var> to a hybrid group</p>
+
+<p>For a non-solvable permutation group <var class="Arg">G</var>, this function returns an isomorphism from <var class="Arg">G</var> to a hybrid group <span class="SimpleMath">H</span> defined by the perfect residuum <span class="SimpleMath">P</span> of <var class="Arg">G</var> and a solvable supplement <span class="SimpleMath">S</span> to <span class="SimpleMath">P</span> in <var class="Arg">G</var>. The isomorphism maps <span class="SimpleMath">p∈ P</span> to <span class="SimpleMath">(1,p)</span>, unless the option <code class="code">ReduceDegree</code> is used. Other finite groups first have to be converted to permutation groups, for example, with <code class="code">IsomorphismPermGroup</code>.</p>
+
+<p>The supplement <span class="SimpleMath">S</span> is determined with one of the following methods. By default, the method <code class="code">"inP"</code> is used if <span class="SimpleMath">P</span> is known to lie in the class 𝒫 (see Section <a href="chap1.html#X814C2E6E7CF6C0DC"><span class="RefLink">1.3</span></a>), and the method <code class="code">"sylow"</code> otherwise. A method can be chosen with the optional record <var class="Arg">opt</var>; then an error is raised if it cannot be applied.</p>
 
 
 <dl>
-<dt><strong class="Mark"><code class="file">isom_in_P.tst</code></strong></dt>
-<dd><p>Tests of <code class="func">IsIsomorphicNonsolvableGroups_inP</code> (<a href="chap3.html#X809E05667D8E7736"><span class="RefLink">3.1-1</span></a>) and <code class="func">IsomorphismNonsolvableGroups_inP</code> (<a href="chap4.html#X821EA956790EA7D0"><span class="RefLink">4.1-1</span></a>): both functions are compared on pairs of isomorphic and non-isomorphic groups, including groups with <span class="SimpleMath">G=PC_G(P)</span> and <span class="SimpleMath">G&gt;PC_G(P)</span>, perfect residua <span class="SimpleMath">PSL(2,p)</span> and <span class="SimpleMath">SL(2,p)</span>, perfect residua outside 𝒫, and perfect residua that cannot be identified. Every map returned by <code class="func">IsomorphismNonsolvableGroups_inP</code> (<a href="chap4.html#X821EA956790EA7D0"><span class="RefLink">4.1-1</span></a>) is checked to be an isomorphism, by computing it as a homomorphism from the images of the generators with <code class="code">GroupHomomorphismByImages</code> (which verifies that it is a homomorphism) and testing that it is bijective.</p>
+<dt><strong class="Mark"><code class="code">rec( Method := "inP" )</code></strong></dt>
+<dd><p><span class="SimpleMath">P</span> must be known to lie in 𝒫. Then <span class="SimpleMath">S</span> is the supplement of the supplement flag of <var class="Arg">G</var> <a href="chapBib.html#biBAD">[AD]</a>: if <span class="SimpleMath">C=C_G(P)</span>, then <span class="SimpleMath">S=C</span> if <span class="SimpleMath">G=PC</span>, and <span class="SimpleMath">S=⟨ C,x⟩</span> for some <span class="SimpleMath">x∈ G∖ PC</span> with <span class="SimpleMath">x^2∈ C</span> otherwise. Here <span class="SimpleMath">S∩ P=Z(P)</span>.</p>
 
 </dd>
-<dt><strong class="Mark"><code class="file">perfectid.tst</code></strong></dt>
-<dd><p>Tests of <code class="func">PerfectId</code> (<a href="chap2.html#X7D2ABECE7C20959A"><span class="RefLink">2.3-1</span></a>) and <code class="func">PerfectIdRange</code> (<a href="chap2.html#X7BA9BA8A8409E4B5"><span class="RefLink">2.3-2</span></a>).</p>
+<dt><strong class="Mark"><code class="code">rec( Method := "sylow", Primes := r )</code></strong></dt>
+<dd><p>Starting with <span class="SimpleMath">S=G</span>, the group <span class="SimpleMath">S</span> is replaced by the normaliser in <span class="SimpleMath">S</span> of a Sylow <span class="SimpleMath">q</span>-subgroup of <span class="SimpleMath">S∩ P</span>, where <span class="SimpleMath">q</span> runs through the list <code class="code">r</code> of primes, followed by the other prime divisors of <span class="SimpleMath">|P|</span>. Then <span class="SimpleMath">S∩ P</span> is nilpotent. If <code class="code">Primes</code> is not given, then an ordering of the prime divisors of <span class="SimpleMath">|P|</span> is used for which <span class="SimpleMath">|S∩ P|</span> is as small as possible.</p>
 
 </dd>
-<dt><strong class="Mark"><code class="file">nonsolvgrpiso*.tst</code></strong></dt>
-<dd><p>The examples of this manual, extracted by <code class="file">makedoc.g</code>.</p>
+<dt><strong class="Mark"><code class="code">rec( Supplement := S )</code></strong></dt>
+<dd><p>The given solvable supplement <code class="code">S</code> to <span class="SimpleMath">P</span> in <var class="Arg">G</var> is used.</p>
 
 </dd>
 </dl>
-<p>A single test file is run with <strong class="pkg">GAP</strong>'s function <code class="code">Test</code>, for example the tests of the isomorphism tests (about 2 seconds):</p>
+<p>For the first two methods, <span class="SimpleMath">S</span> is unique up to conjugation in <var class="Arg">G</var>. If <var class="Arg">opt</var> has the component <code class="code">ReduceDegree := true</code>, then <span class="SimpleMath">P</span> is replaced by an isomorphic permutation group of smaller degree, if one can be found easily.</p>
+
+<p>In the following examples, <code class="code">supp</code> describes the structure of the supplement <span class="SimpleMath">S</span> used by an isomorphism. For <span class="SimpleMath">G=PGL(2,11)</span>, the perfect residuum <span class="SimpleMath">P=PSL(2,11)</span> lies in 𝒫 and <span class="SimpleMath">C_G(P)=1</span>, so the default method <code class="code">"inP"</code> yields a supplement of order 2.</p>
 
 
 <div class="example"><pre>
-<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">LoadPackage("nonsolvgrpiso");;</span>
-<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Test(Filename(DirectoriesPackageLibrary("nonsolvgrpiso", "tst"),</span>
-<span class="GAPprompt">&gt;</span> <span class="GAPinput">                 "isom_in_P.tst"));</span>
-isom_in_P.tst
-msecs: ...
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">supp := iso -&gt; StructureDescription(</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">                     Source( HybridGroupEmbedding( Image( iso ), 2 ) ) );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">G := PGL(2,11);;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">iso := IsomorphismHybridGroup( G );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Image( iso );</span>
+&lt;hybrid group of size 1320 with 4 generators&gt;
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">g := G.1 * G.2;;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">PreImagesRepresentative( iso, Image( iso, g ) ) = g;</span>
+true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">supp( iso );</span>
+"C2"
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">supp( IsomorphismHybridGroup( G, rec( Method := "sylow" ) ) );</span>
+"C2 x C2"
+</pre></div>
+
+<p>The perfect residuum <span class="SimpleMath">A_6</span> of <span class="SimpleMath">M_10</span> does not lie in 𝒫, so the default is the method <code class="code">"sylow"</code>; the supplement depends on the ordering of the primes.</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">M := MathieuGroup( 10 );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">supp( IsomorphismHybridGroup( M ) );</span>
+"C4"
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">supp( IsomorphismHybridGroup( M, rec( Primes := [ 2 ] ) ) );</span>
+"QD16"
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">IsomorphismHybridGroup( M, rec( Method := "inP" ) );</span>
+Error, IsomorphismHybridGroup: the perfect residuum of &lt;G&gt; does not lie in the\
+ class P
+</pre></div>
+
+<p>Every solvable supplement can be given. The following two complements to <span class="SimpleMath">A_6</span> in <span class="SimpleMath">S_6</span> are not conjugate in <span class="SimpleMath">S_6</span>, and the same permutation is represented by different elements of the two hybrid groups.</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">G := SymmetricGroup( 6 );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">iso1 := IsomorphismHybridGroup( G, rec( Supplement := Group( (1,2) ) ) );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">iso2 := IsomorphismHybridGroup( G,</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">               rec( Supplement := Group( (1,2)(3,4)(5,6) ) ) );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">[ Image( iso1, (1,2,3,4,5,6) ), Image( iso2, (1,2,3,4,5,6) ) ];</span>
+[ (f1, (1,3,4,5,6)), (f1, (1,3,5)) ]
+</pre></div>
+
+<p>With <code class="code">ReduceDegree := true</code>, the permutations in the hybrid group lie in a group of smaller degree. Here <var class="Arg">G</var> is the regular permutation representation of <span class="SimpleMath">S_5</span>, of degree 120, and <span class="SimpleMath">P=A_5</span> acts on 6 points in the hybrid group.</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">reg := RegularActionHomomorphism( SymmetricGroup( 5 ) );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">G := Image( reg );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">g := Image( reg, (1,2,3,4,5) );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">iso := IsomorphismHybridGroup( G, rec( ReduceDegree := true ) );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Image( iso, g );</span>
+(1, (2,3,4,5,6))
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">PreImagesRepresentative( iso, Image( iso, g ) ) = g;</span>
 true
 </pre></div>
 
-<p><code class="code">Test</code> prints the name of the test file and its runtime in milliseconds. It returns <code class="keyw">true</code> if every input in the file produces the stored output; otherwise it prints the differences and returns <code class="keyw">false</code>. All test files are run with <code class="code">TestDirectory</code> (about 3 minutes):</p>
+<p><a id="X7C17129686945082" name="X7C17129686945082"></a></p>
+
+<h5>5.3-2 HybridGroupSupplementInfo</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; HybridGroupSupplementInfo</code>( <var class="Arg">H</var> )</td><td class="tdright">(&nbsp;attribute&nbsp;)</td></tr></table></div>
+<p>Returns: a record</p>
+
+<p>For a hybrid group <var class="Arg">H</var> constructed by <code class="func">IsomorphismHybridGroup</code> (<a href="chap5.html#X8428E3FB7959A53E"><span class="RefLink">5.3-1</span></a>), this attribute is a record that describes how the supplement <span class="SimpleMath">S</span> was determined. Its component <code class="code">Method</code> is <code class="code">"inP"</code>, <code class="code">"sylow"</code>, or <code class="code">"supplement"</code>; for the last two methods, it also has the component <code class="code">Primes</code> or <code class="code">Supplement</code>, respectively. The record can be used as optional argument of <code class="func">IsomorphismHybridGroup</code> (<a href="chap5.html#X8428E3FB7959A53E"><span class="RefLink">5.3-1</span></a>).</p>
+
+<p>For <span class="SimpleMath">G=S_7</span>, the default is the method <code class="code">"sylow"</code>, and the ordering of the primes is stored; we use it for a conjugate of <span class="SimpleMath">G</span>.</p>
 
 
 <div class="example"><pre>
-<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">TestDirectory(DirectoriesPackageLibrary("nonsolvgrpiso", "tst"));</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">G := SymmetricGroup( 7 );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">opt := HybridGroupSupplementInfo( Image( IsomorphismHybridGroup( G ) ) );</span>
+rec( Method := "sylow", Primes := [ 7, 3, 2, 5 ] )
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">supp( IsomorphismHybridGroup( G^(1,8), opt ) );</span>
+"C6"
 </pre></div>
 
-<p>The file <code class="file">tst/testall.g</code> also runs all test files, but it is meant for automatic testing and quits <strong class="pkg">GAP</strong> afterwards; so reading it, or calling <code class="code">TestPackage("nonsolvgrpiso")</code>, ends the <strong class="pkg">GAP</strong> session. It can be started from a terminal in the folder of the package with <code class="code">gap -q tst/testall.g</code>. For the full test of <code class="func">PerfectId</code> (<a href="chap2.html#X7D2ABECE7C20959A"><span class="RefLink">2.3-1</span></a>), see Section <a href="chap5.html#X80E3193C819031DE"><span class="RefLink">5.2</span></a>.</p>
+<p><a id="X7D625DB17A626132" name="X7D625DB17A626132"></a></p>
 
-<p><a id="X80E3193C819031DE" name="X80E3193C819031DE"></a></p>
+<h4>5.4 <span class="Heading">Hybrid groups without small permutation representations</span></h4>
 
-<h4>5.2 <span class="Heading">Testing PerfectId</span></h4>
-
-<p>There are two test functions for <code class="func">PerfectId</code> (<a href="chap2.html#X7D2ABECE7C20959A"><span class="RefLink">2.3-1</span></a>): <code class="func">PerfectId_DatabaseTest_large</code> (<a href="chap5.html#X7C95E1D985146828"><span class="RefLink">5.2-2</span></a>) tests the six orders 245760, 344064, 491520, 688128, 983040 and 1376256, which have many perfect groups (582, 291, 1004, 508, 1880 and 1639) and have separate decision trees (the order 1966080, with 7344 groups and a separate decision tree, is tested only if it is given in the argument), and <code class="func">PerfectId_DatabaseTest_small</code> (<a href="chap5.html#X7E570DE383F87770"><span class="RefLink">5.2-1</span></a>) tests all other orders in <code class="func">PerfectIdRange</code> (<a href="chap2.html#X7BA9BA8A8409E4B5"><span class="RefLink">2.3-2</span></a>). Note that <code class="func">PerfectId_DatabaseTest_small</code> (<a href="chap5.html#X7E570DE383F87770"><span class="RefLink">5.2-1</span></a>) takes a few minutes, <code class="func">PerfectId_DatabaseTest_large</code> (<a href="chap5.html#X7C95E1D985146828"><span class="RefLink">5.2-2</span></a>) about half an hour, and <code class="code">PerfectId_DatabaseTest_large([1966080])</code> several hours.</p>
-
-<p><a id="X7E570DE383F87770" name="X7E570DE383F87770"></a></p>
-
-<h5>5.2-1 PerfectId_DatabaseTest_small</h5>
-
-<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; PerfectId_DatabaseTest_small</code>( [<var class="Arg">orders</var>] )</td><td class="tdright">(&nbsp;function&nbsp;)</td></tr></table></div>
-<p>Returns: <code class="keyw">true</code> if all identifications are correct, <code class="keyw">false</code> otherwise</p>
-
-<p>Runs over all orders <span class="SimpleMath">n</span> in <code class="func">PerfectIdRange</code> (<a href="chap2.html#X7BA9BA8A8409E4B5"><span class="RefLink">2.3-2</span></a>) except for 245760, 344064, 491520, 688128, 983040, 1376256 and 1966080 (or over the list <var class="Arg">orders</var>) and over all <span class="SimpleMath">k</span>, and identifies a random conjugate of each library group <code class="code">PerfectGroup(n,k)</code>.</p>
-
-<p>The test groups are constructed as follows. The library group <code class="code">PerfectGroup(n,k)</code> is a permutation group, say of degree <span class="SimpleMath">d</span>. Its generators are conjugated by a random element of the symmetric group of degree <span class="SimpleMath">d</span>, and the test group <span class="SimpleMath">G</span> is the group generated by the conjugated generators. Thus <span class="SimpleMath">G</span> is a permutation group of the same degree as the library group, and no attributes are stored for <span class="SimpleMath">G</span> (in particular, not the identifier <code class="code">PerfectIdentification</code>). Then <code class="code">IsPerfectGroup(G)</code> is set to <code class="keyw">true</code>, and only the call <code class="code">PerfectId(G)</code> is timed.</p>
-
-<p>A line is printed for every order, and a warning for every wrong identification. At the end, the function prints the number of wrong identifications, the average runtime per group, and the 30 slowest groups with their (wall-clock) runtimes. On an Apple M4, the full test takes about 3 minutes.</p>
-
-<p>For example, for the orders 960, 7680 and 15360:</p>
+<p>Every faithful permutation representation of the dihedral group <span class="SimpleMath">S</span> of order <span class="SimpleMath">2^{n+1}</span> has degree at least <span class="SimpleMath">2^n</span>, and so has every faithful permutation representation of a hybrid group defined by a tuple <span class="SimpleMath">(P,S,U,f,α)</span>. In the following example, <span class="SimpleMath">P=A_5</span>, <span class="SimpleMath">U=1</span>, the reflection <code class="code">S.1</code> acts on <span class="SimpleMath">P</span> as <span class="SimpleMath">(4,5)</span>, and the rotations act trivially; this group has a faithful permutation representation of degree <span class="SimpleMath">2^n+5</span>. For <span class="SimpleMath">n=30</span>, a permutation of this degree needs about 4 GB of memory if it is encoded naively, as the list of images of the points with 4 bytes per point, whereas an element of the hybrid group needs less than 300 bytes, and we can easily compute with these elements. Here <code class="code">H.2</code> is a rotation of order <span class="SimpleMath">2^{30}</span>, and <code class="code">H.32</code> is <span class="SimpleMath">(1,(1,2,3,4,5))</span>.</p>
 
 
 <div class="example"><pre>
-<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">PerfectId_DatabaseTest_small([960, 7680, 15360]);</span>
-order 960 with 2 groups
-order 7680 with 5 groups
-order 15360 with 7 groups
-
-14 groups, 0 wrong identifications
-average time per group: 13 ms
-average time per group, orders with more than one group: 13 ms
-the 14 slowest groups:
-  1.  [ 15360, 6 ]        22 ms
-  2.  [ 15360, 7 ]        22 ms
-  3.  [ 15360, 3 ]        20 ms
-  4.  [ 15360, 5 ]        20 ms
-  5.  [ 15360, 4 ]        15 ms
-  6.  [ 7680, 1 ]         14 ms
-  7.  [ 7680, 2 ]         14 ms
-  8.  [ 7680, 3 ]         14 ms
-  9.  [ 7680, 5 ]         12 ms
- 10.  [ 7680, 4 ]         11 ms
- 11.  [ 960, 1 ]           9 ms
- 12.  [ 960, 2 ]           7 ms
- 13.  [ 15360, 1 ]         3 ms
- 14.  [ 15360, 2 ]         3 ms
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">example := function( n )</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">     local P, S, U, f;</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">     P := AlternatingGroup( 5 );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">     S := DihedralGroup( IsPcGroup, 2^(n+1) );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">     U := TrivialSubgroup( S );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">     f := GroupHomomorphismByImages( U, P, [], [] );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">     return HybridGroup( P, S, U, f,</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">                Concatenation( [ (4,5) ], List( [ 1 .. n ], k -&gt; () ) ) );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">   end;;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">H := example( 30 );</span>
+&lt;hybrid group of size 128849018880 with 33 generators&gt;
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Order( H.2 * H.32 ) = 5 * 2^30;</span>
+true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">ForAll( List( [ 1 .. 1000 ], i -&gt; Random( H ) ),</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">           g -&gt; g^Order( g ) = One( H ) );</span>
 true
 </pre></div>
 
-<p><a id="X7C95E1D985146828" name="X7C95E1D985146828"></a></p>
-
-<h5>5.2-2 PerfectId_DatabaseTest_large</h5>
-
-<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; PerfectId_DatabaseTest_large</code>( [<var class="Arg">orders</var>] )</td><td class="tdright">(&nbsp;function&nbsp;)</td></tr></table></div>
-<p>Returns: <code class="keyw">true</code> if all identifications are correct, <code class="keyw">false</code> otherwise</p>
-
-<p>The same as <code class="func">PerfectId_DatabaseTest_small</code> (<a href="chap5.html#X7E570DE383F87770"><span class="RefLink">5.2-1</span></a>), for the six orders 245760, 344064, 491520, 688128, 983040 and 1376256, which have many perfect groups (or for the list <var class="Arg">orders</var>, which may contain 1966080); in addition, the average, median and maximal runtime is printed for every order.</p>
-
-<p>The folder <code class="file">tst</code> of the package contains further benchmarking functions that are useful for debugging and runtime comparisons; see the file <code class="file">tst/benchmarks.g</code>.</p>
+<p>For small degrees, it is usually better to compute in a permutation group with the algorithms of <strong class="pkg">GAP</strong> for permutation groups.</p>
 
 
-<div class="chlinkprevnextbot">&nbsp;<a href="chap0.html">[Top of Book]</a>&nbsp;  <a href="chap0.html#contents">[Contents]</a>&nbsp;  &nbsp;<a href="chap4.html">[Previous Chapter]</a>&nbsp;  &nbsp;<a href="chapBib.html">[Next Chapter]</a>&nbsp;  </div>
+<div class="chlinkprevnextbot">&nbsp;<a href="chap0.html">[Top of Book]</a>&nbsp;  <a href="chap0.html#contents">[Contents]</a>&nbsp;  &nbsp;<a href="chap4.html">[Previous Chapter]</a>&nbsp;  &nbsp;<a href="chap6.html">[Next Chapter]</a>&nbsp;  </div>
 
 
-<div class="chlinkbot"><span class="chlink1">Goto Chapter: </span><a href="chap0.html">Top</a>  <a href="chap1.html">1</a>  <a href="chap2.html">2</a>  <a href="chap3.html">3</a>  <a href="chap4.html">4</a>  <a href="chap5.html">5</a>  <a href="chapBib.html">Bib</a>  <a href="chapInd.html">Ind</a>  </div>
+<div class="chlinkbot"><span class="chlink1">Goto Chapter: </span><a href="chap0.html">Top</a>  <a href="chap1.html">1</a>  <a href="chap2.html">2</a>  <a href="chap3.html">3</a>  <a href="chap4.html">4</a>  <a href="chap5.html">5</a>  <a href="chap6.html">6</a>  <a href="chapBib.html">Bib</a>  <a href="chapInd.html">Ind</a>  </div>
 
 <hr />
 <p class="foot">generated by <a href="https://www.math.rwth-aachen.de/~Frank.Luebeck/GAPDoc">GAPDoc2HTML</a></p>

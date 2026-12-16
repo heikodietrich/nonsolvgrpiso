@@ -12,3 +12,7 @@ ReadPackage("nonsolvgrpiso", "gap/perfectid/build.gi");
 ##  gap/isom_in_P: isomorphism tests for non-solvable groups
 ReadPackage("nonsolvgrpiso", "gap/isom_in_P/perfect_db.gi");
 ReadPackage("nonsolvgrpiso", "gap/isom_in_P/nonsolviso_in_P.gi");
+
+##  gap/hybrid: hybrid groups
+ReadPackage("nonsolvgrpiso", "gap/hybrid/hybrid.gi");
+ReadPackage("nonsolvgrpiso", "gap/hybrid/supplement.gi");

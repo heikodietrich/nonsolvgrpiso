@@ -6,10 +6,10 @@
            [1X Identification and isomorphisms for non-solvable groups [101X
   
   
-                                      1.3
+                                     1.4dev
   
   
-                                14 December 2026
+                                16 December 2026
   
   
                                  Claude Archer
@@ -55,11 +55,20 @@
   4 [33X[0;0YConstructive isomorphism testing for perfect residua in 𝒫[133X
     4.1 [33X[0;0YThe constructive isomorphism test[133X
       4.1-1 IsomorphismNonsolvableGroups_inP
-  5 [33X[0;0YTesting the package[133X
-    5.1 [33X[0;0YThe test files[133X
-    5.2 [33X[0;0YTesting PerfectId[133X
-      5.2-1 PerfectId_DatabaseTest_small
-      5.2-2 PerfectId_DatabaseTest_large
+  5 [33X[0;0YHybrid groups[133X
+    5.1 [33X[0;0YDefinition of hybrid groups[133X
+    5.2 [33X[0;0YHybrid groups from abstract data[133X
+      5.2-1 HybridGroup
+      5.2-2 HybridGroupEmbedding
+    5.3 [33X[0;0YHybrid groups from permutation groups[133X
+      5.3-1 IsomorphismHybridGroup
+      5.3-2 HybridGroupSupplementInfo
+    5.4 [33X[0;0YHybrid groups without small permutation representations[133X
+  6 [33X[0;0YTesting the package[133X
+    6.1 [33X[0;0YThe test files[133X
+    6.2 [33X[0;0YTesting PerfectId[133X
+      6.2-1 PerfectId_DatabaseTest_small
+      6.2-2 PerfectId_DatabaseTest_large
   
   
   [32X
