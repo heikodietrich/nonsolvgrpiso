@@ -101,6 +101,18 @@
 #!     some invariants of <Ref Func="PerfectId"/>.
 #!   </Item>
 #!   </List>
+#!   For reasons of size, the library of perfect groups of &GAP; 4.16 and of
+#!   the <Package>PerfGrp</Package> package does not contain the groups of
+#!   the orders 1376256 and 1966080 by default; they are in the files
+#!   <F>perf27.grp</F> and <F>perf33.grp</F> available from
+#!   <URL>https://github.com/hulpke/extraperfect</URL>.
+#!   <Ref Func="PerfectId"/> does not need these files, except for 61 of
+#!   the 7344 groups of order 1966080, which it identifies by comparison with
+#!   groups of the library (see Section <Ref Sect="Section_HowItWorks"/>);
+#!   for these, &GAP; asks for the file <F>perf33.grp</F>.  Install it in the
+#!   <F>grp</F> directory of &GAP; 4.16, or in the <F>data</F> directory of
+#!   the <Package>PerfGrp</Package> package for later versions of &GAP;.
+#!   <P/>
 #!   All computations are carried out in permutation groups: groups in other
 #!   representations, for example matrix groups or finitely presented groups,
 #!   are first converted with <C>IsomorphismPermGroup</C>.  For large matrix

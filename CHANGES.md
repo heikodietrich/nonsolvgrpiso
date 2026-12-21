@@ -8,6 +8,10 @@
   built with GitHub Actions; the generated manual is no longer kept in the
   repository; the bibliography and the README contain links (DOIs, URLs);
   the release archive is now called `NonsolvGrpIso-<version>.tar.gz`.
+* The README and the manual explain that 61 of the groups of order 1966080
+  need the file `perf33.grp` of the library of perfect groups, which is not
+  distributed with GAP by default; the tests no longer need the file
+  `perf27.grp` (groups of order 1376256) if it is not installed.
 
 ## Version 1.3 (14/12/2026)
 

@@ -97,6 +97,16 @@ The package requires GAP 4.16.1 or later and the following packages:
 * **tomlib**: tables of marks, used by GAP's computation of maximal subgroups
   for some invariants of `PerfectId`.
 
+For reasons of size, the library of perfect groups of GAP 4.16 and of the
+PerfGrp package does not contain the groups of the orders 1376256 and 1966080
+by default; they are in the files `perf27.grp` and `perf33.grp` available
+from <https://github.com/hulpke/extraperfect>. `PerfectId` does not need
+these files, except for 61 of the 7344 groups of order 1966080, which it
+identifies by comparison with groups of the library (see
+[How PerfectId works](#how-perfectid-works)); for these, GAP asks for the
+file `perf33.grp`. Install it in the `grp` directory of GAP 4.16, or in the
+`data` directory of the PerfGrp package for later versions of GAP.
+
 All computations are carried out in permutation groups: groups in other
 representations (for example matrix groups or finitely presented groups) are
 first converted with `IsomorphismPermGroup`. For large matrix groups, this
