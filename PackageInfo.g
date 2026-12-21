@@ -6,8 +6,8 @@ SetPackageInfo( rec(
 
 PackageName := "NonsolvGrpIso",
 Subtitle := "Identification and isomorphisms for non-solvable groups",
-Version := "1.3",
-Date := "14/12/2026", # dd/mm/yyyy format
+Version := "1.4",
+Date := "22/12/2026", # dd/mm/yyyy format
 License := "GPL-2.0-or-later",
 
 Persons := [
@@ -37,8 +37,9 @@ IssueTrackerURL := Concatenation( ~.SourceRepository.URL, "/issues" ),
 PackageWWWHome  := "https://heikodietrich.github.io/nonsolvgrpiso/",
 PackageInfoURL  := Concatenation( ~.PackageWWWHome, "PackageInfo.g" ),
 README_URL      := Concatenation( ~.PackageWWWHome, "README.md" ),
-ArchiveURL      := Concatenation( ~.SourceRepository.URL, "/releases/download/v",
-                                  ~.Version, "/nonsolvgrpiso-", ~.Version ),
+ArchiveURL      := Concatenation( ~.SourceRepository.URL,
+                                  "/releases/download/v", ~.Version,
+                                  "/", ~.PackageName, "-", ~.Version ),
 
 ArchiveFormats := ".tar.gz",
 
@@ -56,7 +57,7 @@ groups.",
 PackageDoc := rec(
   BookName  := "NonsolvGrpIso",
   ArchiveURLSubset := ["doc"],
-  HTMLStart := "doc/chap0.html",
+  HTMLStart := "doc/chap0_mj.html",
   PDFFile   := "doc/manual.pdf",
   SixFile   := "doc/manual.six",
   LongTitle := "Identification and isomorphisms for non-solvable groups",

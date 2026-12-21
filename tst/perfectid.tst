@@ -60,7 +60,7 @@ gap> PerfectIdentification(Group(GeneratorsOfGroup(PerfectGroup(491520, 5))));
 [ 491520, 5 ]
 
 # the orders 983040 and 1376256 (separate trees)
-gap> ForAll([[983040,1], [983040,669], [983040,1187], [983040,1880],
+gap> ForAll([[983040,1], [983040,668], [983040,1188], [983040,1880],
 >            [1376256,1], [1376256,13], [1376256,1639]],
 >           x -> PerfectId(Conj(x[1], x[2])) = x);
 true
