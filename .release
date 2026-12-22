@@ -1,0 +1,17 @@
+# Prepares the working tree for building the release archive; it is run by
+# .github/workflows/release.yml before gap-actions/release-pkg, after the
+# manual has been built.  It can also be run by hand in a fresh copy of the
+# package before packing an archive (never in your git clone: it compresses
+# the data files in place and removes this file).
+#
+# The decision trees of PerfectId are stored uncompressed in the git
+# repository; in the release archive they are compressed as much as
+# possible.  GAP reads <file>.gz transparently when <file> is requested.
+set -e
+
+for f in gap/perfectid/trees*_data.g; do
+  echo "compressing $f"
+  libdeflate-gzip -12 -f "$f"
+done
+
+rm -f .release

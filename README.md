@@ -1,4 +1,4 @@
-# NonsolvGrpIso 1.4dev
+# NonsolvGrpIso
 
 *Identification and isomorphisms for non-solvable groups*
 
@@ -110,12 +110,40 @@ The package requires GAP 4.16.1 or later and the following packages:
 * **tomlib**: tables of marks, used by GAP's computation of maximal subgroups
   for some invariants of `PerfectId`.
 
+For reasons of size, the library of perfect groups of GAP 4.16 and of the
+PerfGrp package does not contain the groups of the orders 1376256 and 1966080
+by default; they are in the files `perf27.grp` and `perf33.grp` available
+from <https://github.com/hulpke/extraperfect>. `PerfectId` does not need
+these files, except for 61 of the 7344 groups of order 1966080, which it
+identifies by comparison with groups of the library (see
+[How PerfectId works](#how-perfectid-works)); for these, GAP asks for the
+file `perf33.grp`. Install it in the `grp` directory of GAP 4.16, or in the
+`data` directory of the PerfGrp package for later versions of GAP.
+
 The identification and the isomorphism tests carry out all computations in
 permutation groups: groups in other representations (for example matrix
 groups or finitely presented groups) are first converted with
 `IsomorphismPermGroup`. For large matrix groups, this
 conversion can take considerably longer than the actual identification or
 isomorphism test.
+
+## Installation
+
+The source code is on GitHub at
+<https://github.com/heikodietrich/nonsolvgrpiso>; please report problems
+in its [issue tracker](https://github.com/heikodietrich/nonsolvgrpiso/issues).
+The package homepage <https://heikodietrich.github.io/nonsolvgrpiso/> has
+the current release archive and the
+[manual](https://heikodietrich.github.io/nonsolvgrpiso/doc/chap0_mj.html);
+all releases are listed at
+<https://github.com/heikodietrich/nonsolvgrpiso/releases>.
+
+To install the package, unpack the release archive in the `pkg` folder of
+your GAP installation (or in another folder for GAP packages) and load it
+with `LoadPackage("nonsolvgrpiso");`. The package contains no code that
+needs to be compiled. The manual is included in the release archive; in a
+clone of the git repository it is built with `gap makedoc.g` (this requires
+the package AutoDoc).
 
 ## The class 𝒫
 
@@ -473,20 +501,24 @@ tests return `fail`.
 
 ## References
 
-* [AD] C. Archer and H. Dietrich, *Supplement flags and isomorphisms of non-solvable groups*, https://arxiv.org/abs/2612.17827 (submitted).
+* [AD] C. Archer and H. Dietrich, *Supplement flags and isomorphisms of
+  non-solvable groups*, submitted,
+  [arXiv:2612.17827](https://arxiv.org/abs/2612.17827).
 * [ANUPQ] G. Gamble, W. Nickel, E. O'Brien and M. Horn, *ANUPQ, ANU
   p-Quotient*, Version 3.3.3, 2025, GAP package,
-  https://gap-packages.github.io/anupq/.
+  <https://gap-packages.github.io/anupq/>.
 * [GAP] The GAP Group, *GAP -- Groups, Algorithms, and Programming*,
-  Version 4.16.1, 2026, https://www.gap-system.org.
+  Version 4.16.1, 2026, <https://www.gap-system.org>.
 * [Her69] M. Herzog, *On finite groups with independent cyclic Sylow
-  subgroups*, Pacific J. Math. 29 (1969), 285–293.
+  subgroups*, Pacific J. Math. 29 (1969), 285–293,
+  [doi:10.2140/pjm.1969.29.285](https://doi.org/10.2140/pjm.1969.29.285).
 * [HP89] D. F. Holt and W. Plesken, *Perfect groups*, Oxford Mathematical
   Monographs, The Clarendon Press, Oxford University Press, New York, 1989.
 * [Hul22] A. Hulpke, *The perfect groups of order up to two million*,
-  Math. Comp. 91 (2022), no. 334, 1007–1017.
+  Math. Comp. 91 (2022), no. 334, 1007–1017,
+  [doi:10.1090/mcom/3684](https://doi.org/10.1090/mcom/3684).
 * [PerfGrp] A. Hulpke, *PerfGrp, GAP Library of Finite Perfect Groups*,
-  Version 1.0.0, 2026, GAP package, https://gap-packages.github.io/perfgrp/.
+  Version 1.0.0, 2026, GAP package, <https://gap-packages.github.io/perfgrp/>.
 * [recog] M. Neunhöffer, Á. Seress et al., *recog, A package for constructive
   recognition of permutation and matrix groups*, Version 1.5.1, 2026, GAP
-  package, https://gap-packages.github.io/recog/.
+  package, <https://gap-packages.github.io/recog/>.

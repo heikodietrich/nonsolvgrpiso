@@ -43,6 +43,10 @@ BindGlobal("nsgi_LargeOrders",
   [245760, 344064, 491520, 688128, 983040, 1376256, 1966080]);
 
 ##  The files containing the trees, with the orders whose trees they hold.
+##  The files are stored uncompressed in the git repository; in the release
+##  archives they are compressed with gzip, and GAP reads the compressed
+##  file <file>.gz transparently if <file> does not exist (therefore the
+##  existence of a file is tested with IsReadableFile, not IsExistingFile).
 ##  The orders 983040, 1376256 and 1966080, which have many
 ##  groups, have one file each, separate from the trees for the first four
 ##  orders: identifying a group of one order never reads the files of the
@@ -54,7 +58,7 @@ BindGlobal("nsgi_LargeTreeFiles", [
   ["trees_large_data.g", [245760, 344064, 491520, 688128]],
   ["trees_983040_data.g", [983040]],
   ["trees_1376256_data.g", [1376256]],
-  ["trees_1966080_data.g.gz", [1966080]] ]);
+  ["trees_1966080_data.g", [1966080]] ]);
 
 ##  Session cache: cache.files[i] is the list of tree records in the i-th
 ##  file of nsgi_LargeTreeFiles (unbound until that file has been read).
@@ -76,7 +80,7 @@ BindGlobal("nsgi_LargeFileTrees", function(i)
   local file;
   if not IsBound(nsgi_LargeCache.files[i]) then
     file := nsgi_LargeTreeFilePath(i);
-    if IsExistingFile(file) then
+    if IsReadableFile(file) then
       nsgi_LargeCache.files[i] := ReadAsFunction(file)();
     else
       nsgi_LargeCache.files[i] := [];
@@ -107,7 +111,7 @@ end);
 ##  the tree files).
 BindGlobal("nsgi_LargeCoveredOrders", function()
   return Filtered(nsgi_LargeOrders, n -> nsgi_LargeTreeFileIndex(n) <> fail
-    and IsExistingFile(nsgi_LargeTreeFilePath(nsgi_LargeTreeFileIndex(n))));
+    and IsReadableFile(nsgi_LargeTreeFilePath(nsgi_LargeTreeFileIndex(n))));
 end);
 
 ##  Whether n is one of the orders handled by nsgi_IdentifyLarge.
@@ -1908,15 +1912,12 @@ end);
 ##  rewritten with the trees for its orders (sorted by order); the other
 ##  files are not changed.  The trees are used in the current session.
 BindGlobal("nsgi_LargeWriteTrees", function(trees)
-  local i, ts, file, gz, out, t;
+  local i, ts, file, out, t;
   trees := SortedList(trees, function(a, b) return a.order < b.order; end);
   for i in [1 .. Length(nsgi_LargeTreeFiles)] do
     ts := Filtered(trees, t -> t.order in nsgi_LargeTreeFiles[i][2]);
     if ts <> [] then
       file := nsgi_LargeTreeFilePath(i);
-      # a .gz file is written uncompressed and then compressed with gzip
-      gz := EndsWith(file, ".gz");
-      if gz then file := file{[1 .. Length(file) - 3]}; fi;
       # without formatting: no indentation, which would dominate the size
       out := OutputTextFile(file, false);
       SetPrintFormattingStatus(out, false);
@@ -1931,7 +1932,6 @@ BindGlobal("nsgi_LargeWriteTrees", function(trees)
       od;
       PrintTo(out, "\n];\n");
       CloseStream(out);
-      if gz then Exec(Concatenation("gzip -f ", file)); fi;
       Unbind(nsgi_LargeCache.files[i]);
     fi;
   od;

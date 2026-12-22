@@ -1,6 +1,6 @@
 # Changes in the NonsolvGrpIso package
 
-## Version 1.4dev (unreleased)
+## Version 1.5dev (unreleased)
 
 * New: hybrid groups (Chapter 5 of the manual). A hybrid group represents a
   finite non-solvable group by a perfect permutation group, a solvable pc
@@ -9,6 +9,19 @@
   converts a non-solvable permutation group into a hybrid group. Further new
   functions are `HybridGroupEmbedding` and `HybridGroupSupplementInfo`.
 * New test file `tst/hybrid.tst`.
+
+## Version 1.4 (22/12/2026)
+
+* Packaging changes only, following the conventions of the packages in the
+  gap-packages organisation: the data files are stored uncompressed in the
+  git repository and compressed only in the release archives, which are
+  built with GitHub Actions; the generated manual is no longer kept in the
+  repository; the bibliography and the README contain links (DOIs, URLs);
+  the release archive is now called `NonsolvGrpIso-<version>.tar.gz`.
+* The README and the manual explain that 61 of the groups of order 1966080
+  need the file `perf33.grp` of the library of perfect groups, which is not
+  distributed with GAP by default; the tests no longer need the file
+  `perf27.grp` (groups of order 1376256) if it is not installed.
 
 ## Version 1.3 (14/12/2026)
 
@@ -28,7 +41,7 @@
 ## Version 1.1 (10/12/2026)
 
 * `PerfectId` now also identifies the 7344 perfect groups of order
-  1966080, with a separate decision tree (stored compressed).
+  1966080, with a separate decision tree.
   `PerfectIdRange()` now covers all orders below 2000000, that is, 15768
   groups of 453 orders.
 * `PerfectId_DatabaseTest_large([1966080])` tests this order; it is not
